@@ -16,7 +16,8 @@ h1{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:650}
 h2{font-size:19px;margin:0;font-weight:650;line-height:1.4}
 p{margin:6px 0 12px}
 .sub{color:var(--ink2);font-size:13px;margin:0}
-.lead{max-width:74ch}
+.lead{max-width:74ch;margin-top:12px}
+h2.sec{font-size:17px;margin:36px 0 0}
 ul.lead{padding-left:20px;margin:6px 0 20px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:4px}
@@ -38,6 +39,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
 footer{color:var(--ink2);font-size:12px;margin-top:32px}
 </style></head><body><main>
 <h1>Lean プロジェクトのビルドレポート</h1>
+<p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p class="lead">Lean 4 のプロジェクトを、計算機 RIKYU の計算ノードでソースからビルドした記録です。プロジェクトごとに、工程別の時間・使った計算資源・費用・並列化の分析をまとめています。</p>
 <ul class="lead">
 <li>計算ノードは 1 台あたり Arm（Neoverse-V2）144 コア・メモリ約 1.7 TB です。GPU（1 台に 4 基）は確保するだけで、ビルドには使っていません。</li>
@@ -53,10 +55,24 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 </article>
 <article class="card">
 <div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
-<p class="sub">ソース: tar 配布（8 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-08 実行</p>
+<p class="sub">ソース: <a href="https://www.math.ias.edu/~bhatt/resolutions/">math.ias.edu/~bhatt/resolutions</a>（tar 配布・8 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-08 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">38,409<small>個</small></span></div><div><span class="l">行数</span><span class="v">453 万<small>行</small></span></div><div><span class="l">費用</span><span class="v">6,114<small>円</small></span><span class="d">2 回のビルドの合計</span></div></div>
 <p class="method">方法: 1 ノード。lake build と直接ビルドの 2 通りでビルドして比較</p>
 <div class="tw"><table><thead><tr><th>方法</th><th class="n">ビルド工程の時間</th><th class="n">モジュール / 分</th><th class="n">費用</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 時間 24 分</td><td class="n">188</td><td class="n">4,250 円</td></tr><tr><td>直接ビルド</td><td class="n">1 時間 25 分</td><td class="n">454</td><td class="n">1,864 円</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">レポートを開く →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="openai-ym-20261028/">openai-ym-20261028</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<p class="sub">ソース: <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028">yang-mills-group/OpenAI-YM-20261028</a> @ <code>3456e5e75c</code> ・ Lean 4.32.0 ・ 2026-11-12 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">9,470<small>個</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">2 時間 06 分</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">2,528<small>円</small></span><span class="d">8.4 GPU 時間</span></div></div>
+<p class="method">方法: 1 ノード。lake build</p>
+<p><a class="more" href="openai-ym-20261028/">レポートを開く →</a></p>
+</article>
+<h2 class="sec">別のページで公開しているレポート</h2>
+<article class="card">
+<div class="head"><h2><a href="https://shosonoda.github.io/lean-rh-alpoge/">alpoge-rh</a></h2></div>
+<p class="method">Alpöge による Riemann 予想の Lean 形式証明の独立ビルド報告</p>
+<p class="sub">入手元と環境、ビルド、Comparator による検証の記録です（日本語・英語）。別のページで公開しています。</p>
+<p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>
 </article>
 <footer>最終更新: 2026-12-08</footer>
 </main></body></html>

@@ -5,6 +5,7 @@
   "run": "20261208-031019",
   "date": "2026-12-08 03:10",
   "source": "https://github.com/google-deepmind/formal-papers",
+  "source_note": "",
   "commit": "c28811be41",
   "toolchain": "leanprover/lean4:v4.36.0",
   "modules": 84019,
@@ -27,7 +28,8 @@
   "title": "ias-resolutions ビルドレポート",
   "run": "20261208-030339",
   "date": "2026-12-08 03:03",
-  "source": "tar 配布（8 アーカイブ）",
+  "source": "https://www.math.ias.edu/~bhatt/resolutions/",
+  "source_note": "tar 配布・8 アーカイブ",
   "commit": "",
   "toolchain": "leanprover/lean4:v4.33.1",
   "modules": 38409,
@@ -61,5 +63,29 @@
    }
   ],
   "yen_total": 6114
+ },
+ {
+  "name": "openai-ym-20261028",
+  "title": "OpenAI-YM-20261028 ビルドレポート",
+  "run": "20261112-015929",
+  "date": "2026-11-12 02:15",
+  "source": "https://github.com/yang-mills-group/OpenAI-YM-20261028",
+  "source_note": "",
+  "commit": "3456e5e75c",
+  "toolchain": "leanprover/lean4:v4.32.0",
+  "modules": 9470,
+  "modules_built": 9470,
+  "modules_ext": 0,
+  "lines": 0,
+  "nproc": 144,
+  "nodes_peak": 1,
+  "jobs": 1,
+  "method": "1 ノード。lake build",
+  "job_time_s": 7579.0,
+  "build_wall_s": 5742.47,
+  "yen": 2528,
+  "gpu_h": 8.427777777777777,
+  "status": "ビルド成功（全工程が正常終了）",
+  "status_level": "good"
  }
 ]
