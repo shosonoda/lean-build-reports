@@ -1,0 +1,65 @@
+[
+ {
+  "name": "formal-papers",
+  "title": "formal-papers ビルドレポート",
+  "run": "20261208-031019",
+  "date": "2026-12-08 03:10",
+  "source": "https://github.com/google-deepmind/formal-papers",
+  "commit": "c28811be41",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "modules": 84019,
+  "modules_built": 84019,
+  "modules_ext": 2263,
+  "lines": 80411704,
+  "nproc": 144,
+  "nodes_peak": 6,
+  "jobs": 9,
+  "method": "複数ノードに分割（最大 6 ノード）。core は lake build、シャードは直接ビルド",
+  "job_time_s": 11675.0,
+  "build_wall_s": 20770.67,
+  "yen": 7559,
+  "gpu_h": 25.196666666666665,
+  "status": "本体の全 84,019 モジュールのビルドが完了（途中で失敗・打ち切りになったジョブあり）",
+  "status_level": "good"
+ },
+ {
+  "name": "ias-resolutions",
+  "title": "ias-resolutions ビルドレポート",
+  "run": "20261208-030339",
+  "date": "2026-12-08 03:03",
+  "source": "tar 配布（8 アーカイブ）",
+  "commit": "",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "modules": 38409,
+  "modules_built": 38409,
+  "modules_ext": 0,
+  "lines": 4534001,
+  "nproc": 144,
+  "nodes_peak": 1,
+  "jobs": 1,
+  "method": "1 ノード。lake build と直接ビルドの 2 通りでビルドして比較",
+  "job_time_s": 12730.0,
+  "build_wall_s": 12240.73,
+  "yen": 4250,
+  "gpu_h": 14.165555555555555,
+  "status": "ビルド成功（全工程が正常終了）",
+  "status_level": "good",
+  "compare": [
+   {
+    "label": "lake build",
+    "build_wall_s": 12240.73,
+    "elapsed_s": 12749.0,
+    "yen": 4250,
+    "modules_per_min": 188.26818335180988
+   },
+   {
+    "label": "直接ビルド",
+    "build_wall_s": 5076.83,
+    "elapsed_s": 5591.0,
+    "yen": 1864,
+    "modules_per_min": 453.93286755711733
+   }
+  ],
+  "yen_total": 6114
+ }
+]

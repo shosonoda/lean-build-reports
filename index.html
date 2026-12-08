@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean ビルドレポート</title><style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;
+--border:rgba(11,11,11,.10);--link:#1a62b8;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#f1f1f1}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;
+--ink2:#9c9c9c;--grid:#303030;--border:rgba(255,255,255,.10);--link:#6aaef5;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#242424}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;
+--border:rgba(255,255,255,.10);--link:#6aaef5;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#242424}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 16px 64px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:650}
+h2{font-size:19px;margin:0;font-weight:650;line-height:1.4}
+p{margin:6px 0 12px}
+.sub{color:var(--ink2);font-size:13px;margin:0}
+.lead{max-width:74ch}
+ul.lead{padding-left:20px;margin:6px 0 20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:4px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:1px 10px;border-radius:999px;border:1px solid var(--border)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;margin:14px 0 10px}
+.stats .l{display:block;font-size:12px;color:var(--ink2)}
+.stats .v{display:block;font-size:22px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
+.stats .v small{font-size:13px;font-weight:500;color:var(--ink2);margin-left:3px}
+.stats .d{display:block;font-size:12px;color:var(--ink2)}
+table{border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+th,td{padding:4px 18px 4px 0;border-bottom:1px solid var(--grid);text-align:left}
+th{color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.method{font-size:13.5px;margin:0 0 8px}
+.more{font-weight:600;font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--code);padding:1px 5px;border-radius:4px}
+footer{color:var(--ink2);font-size:12px;margin-top:32px}
+</style></head><body><main>
+<h1>Lean プロジェクトのビルドレポート</h1>
+<p class="lead">Lean 4 のプロジェクトを、計算機 RIKYU の計算ノードでソースからビルドした記録です。プロジェクトごとに、工程別の時間・使った計算資源・費用・並列化の分析をまとめています。</p>
+<ul class="lead">
+<li>計算ノードは 1 台あたり Arm（Neoverse-V2）144 コア・メモリ約 1.7 TB です。GPU（1 台に 4 基）は確保するだけで、ビルドには使っていません。</li>
+<li>費用は GPU 時間への課金（300 円/GPU・時間、税抜）で計算しています。1 ノードを 1 時間使うと 1,200 円です。</li>
+<li>依存パッケージにビルド済みキャッシュを使ったかどうかは、各レポートの「何をビルドしたか」に書いてあります。</li>
+</ul>
+<article class="card">
+<div class="head"><h2><a href="formal-papers/">formal-papers</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>本体の全 84,019 モジュールのビルドが完了（途中で失敗・打ち切りになったジョブあり）</span></div>
+<p class="sub">ソース: <a href="https://github.com/google-deepmind/formal-papers">google-deepmind/formal-papers</a> @ <code>c28811be41</code> ・ Lean 4.36.0 ・ 2026-12-08 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">84,019<small>個</small></span><span class="d">依存パッケージ 2,263 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">8,041 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">3 時間 15 分</span><span class="d">9 ジョブ ・ 最大 6 ノード</span></div><div><span class="l">費用</span><span class="v">7,559<small>円</small></span><span class="d">25.2 GPU 時間</span></div></div>
+<p class="method">方法: 複数ノードに分割（最大 6 ノード）。core は lake build、シャードは直接ビルド</p>
+<p><a class="more" href="formal-papers/">レポートを開く →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<p class="sub">ソース: tar 配布（8 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-08 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">38,409<small>個</small></span></div><div><span class="l">行数</span><span class="v">453 万<small>行</small></span></div><div><span class="l">費用</span><span class="v">6,114<small>円</small></span><span class="d">2 回のビルドの合計</span></div></div>
+<p class="method">方法: 1 ノード。lake build と直接ビルドの 2 通りでビルドして比較</p>
+<div class="tw"><table><thead><tr><th>方法</th><th class="n">ビルド工程の時間</th><th class="n">モジュール / 分</th><th class="n">費用</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 時間 24 分</td><td class="n">188</td><td class="n">4,250 円</td></tr><tr><td>直接ビルド</td><td class="n">1 時間 25 分</td><td class="n">454</td><td class="n">1,864 円</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">レポートを開く →</a></p>
+</article>
+<footer>最終更新: 2026-12-08</footer>
+</main></body></html>
