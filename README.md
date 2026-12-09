@@ -6,6 +6,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 | プロジェクト | 実行日 | 本体のモジュール | 費用 |
 |---|---|---|---|
+| [navier-stokes](https://shosonoda.github.io/lean-build-reports/navier-stokes/) | 2026-12-09 | 2,270 | 425 円 |
 | [formal-papers](https://shosonoda.github.io/lean-build-reports/formal-papers/) | 2026-12-08 | 84,019 | 7,559 円 |
 | [ias-resolutions](https://shosonoda.github.io/lean-build-reports/ias-resolutions/) | 2026-12-08 | 38,409 | 6,114 円 |
 | [openai-ym-20261028](https://shosonoda.github.io/lean-build-reports/openai-ym-20261028/) | 2026-11-12 | 9,470 | 2,528 円 |
