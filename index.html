@@ -23,6 +23,7 @@ ul.lead{padding-left:20px;margin:6px 0 20px}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:4px}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:1px 10px;border-radius:999px;border:1px solid var(--border)}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.scope{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:1px 10px;border-radius:999px;border:1px solid var(--border);color:var(--ink2)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;margin:14px 0 10px}
 .stats .l{display:block;font-size:12px;color:var(--ink2)}
 .stats .v{display:block;font-size:22px;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
@@ -45,44 +46,45 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>計算ノードは 1 台あたり Arm（Neoverse-V2）144 コア・メモリ約 1.7 TB です。GPU（1 台に 4 基）は確保するだけで、ビルドには使っていません。</li>
 <li>費用は GPU 時間への課金（300 円/GPU・時間、税抜）で計算しています。1 ノードを 1 時間使うと 1,200 円です。</li>
 <li>依存パッケージにビルド済みキャッシュを使ったかどうかは、各レポートの「何をビルドしたか」に書いてあります。</li>
+<li>各カードの「範囲」は、その記録がどこまでを含むかです。「ビルドのみ」は、ソースをコンパイルして全モジュールが通ることを確かめた記録で、Comparator（定理の文・使われている公理・証明を、ビルドとは別に検査するツール）による検証は含みません。Comparator まで行ったものは「ビルド ＋ Comparator 検証」と書いています。</li>
 </ul>
 <article class="card">
-<div class="head"><h2><a href="alpoge-rh/">alpoge-rh</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<div class="head"><h2><a href="alpoge-rh/">alpoge-rh</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://alpo.ge/">alpo.ge</a>（tar 配布・1 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-10 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">175,187<small>個</small></span></div><div><span class="l">行数</span><span class="v">1,737 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">45 分 01 秒</span><span class="d">1 ジョブ ・ 最大 8 ノード</span></div><div><span class="l">費用</span><span class="v">7,208<small>円</small></span><span class="d">24.0 GPU 時間</span></div></div>
 <p class="method">方法: 8 ノードの 1 ジョブ。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て）</p>
 <p><a class="more" href="alpoge-rh/">レポートを開く →</a></p>
 </article>
 <article class="card">
-<div class="head"><h2><a href="fermats-last-theorem/">fermats-last-theorem</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<div class="head"><h2><a href="fermats-last-theorem/">fermats-last-theorem</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a> @ <code>6e837e7535</code> ・ Lean 4.33.1 ・ 2026-12-09 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">60,475<small>個</small></span><span class="d">依存パッケージ 8,690 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">1,350 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">3 時間 16 分</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">3,929<small>円</small></span><span class="d">13.1 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。直接ビルド（見本の 200 個は lake build）</p>
 <p><a class="more" href="fermats-last-theorem/">レポートを開く →</a></p>
 </article>
 <article class="card">
-<div class="head"><h2><a href="navier-stokes/">navier-stokes</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<div class="head"><h2><a href="navier-stokes/">navier-stokes</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/tristanbuckmaster/navier-stokes">tristanbuckmaster/navier-stokes</a> @ <code>ad53419de0</code> ・ Lean 4.33.1 ・ 2026-12-09 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">2,270<small>個</small></span></div><div><span class="l">行数</span><span class="v">62 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">21 分 08 秒</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">425<small>円</small></span><span class="d">1.4 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。直接ビルド（見本の 200 個は lake build）</p>
 <p><a class="more" href="navier-stokes/">レポートを開く →</a></p>
 </article>
 <article class="card">
-<div class="head"><h2><a href="formal-papers/">formal-papers</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>本体の全 84,019 モジュールのビルドが完了（途中で失敗・打ち切りになったジョブあり）</span></div>
+<div class="head"><h2><a href="formal-papers/">formal-papers</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>本体の全 84,019 モジュールのビルドが完了（途中で失敗・打ち切りになったジョブあり）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/google-deepmind/formal-papers">google-deepmind/formal-papers</a> @ <code>c28811be41</code> ・ Lean 4.36.0 ・ 2026-12-08 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">84,019<small>個</small></span><span class="d">依存パッケージ 2,263 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">8,041 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">3 時間 15 分</span><span class="d">9 ジョブ ・ 最大 6 ノード</span></div><div><span class="l">費用</span><span class="v">7,559<small>円</small></span><span class="d">25.2 GPU 時間</span></div></div>
 <p class="method">方法: 複数ノードに分割（最大 6 ノード）。core は lake build、シャードは直接ビルド</p>
 <p><a class="more" href="formal-papers/">レポートを開く →</a></p>
 </article>
 <article class="card">
-<div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://www.math.ias.edu/~bhatt/resolutions/">math.ias.edu/~bhatt/resolutions</a>（tar 配布・8 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-08 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">38,409<small>個</small></span></div><div><span class="l">行数</span><span class="v">453 万<small>行</small></span></div><div><span class="l">費用</span><span class="v">6,114<small>円</small></span><span class="d">2 回のビルドの合計</span></div></div>
 <p class="method">方法: 1 ノード。lake build と直接ビルドの 2 通りでビルドして比較</p>
 <div class="tw"><table><thead><tr><th>方法</th><th class="n">ビルド工程の時間</th><th class="n">モジュール / 分</th><th class="n">費用</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 時間 24 分</td><td class="n">188</td><td class="n">4,250 円</td></tr><tr><td>直接ビルド</td><td class="n">1 時間 25 分</td><td class="n">454</td><td class="n">1,864 円</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">レポートを開く →</a></p>
 </article>
 <article class="card">
-<div class="head"><h2><a href="openai-ym-20261028/">openai-ym-20261028</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<div class="head"><h2><a href="openai-ym-20261028/">openai-ym-20261028</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルド ＋ 付属の検証ファイル（Comparator なし）</span></div>
 <p class="sub">ソース: <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028">yang-mills-group/OpenAI-YM-20261028</a> @ <code>3456e5e75c</code> ・ Lean 4.32.0 ・ 2026-11-12 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">9,470<small>個</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">2 時間 06 分</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">2,528<small>円</small></span><span class="d">8.4 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。lake build</p>
@@ -90,7 +92,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 </article>
 <h2 class="sec">別のページで公開しているレポート</h2>
 <article class="card">
-<div class="head"><h2><a href="https://shosonoda.github.io/lean-rh-alpoge/">alpoge-rh（検証の報告）</a></h2></div>
+<div class="head"><h2><a href="https://shosonoda.github.io/lean-rh-alpoge/">alpoge-rh（検証の報告）</a></h2><span class="scope">範囲: ビルド ＋ Comparator 検証</span></div>
 <p class="method">Alpöge による Riemann 予想の Lean 形式証明の独立ビルド報告</p>
 <p class="sub">入手元と環境、ビルド、Comparator による検証の記録です（日本語・英語）。別のページで公開しています。</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>
