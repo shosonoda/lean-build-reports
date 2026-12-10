@@ -47,6 +47,13 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>依存パッケージにビルド済みキャッシュを使ったかどうかは、各レポートの「何をビルドしたか」に書いてあります。</li>
 </ul>
 <article class="card">
+<div class="head"><h2><a href="alpoge-rh/">alpoge-rh</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
+<p class="sub">ソース: <a href="https://alpo.ge/">alpo.ge</a>（tar 配布・1 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-10 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">175,187<small>個</small></span></div><div><span class="l">行数</span><span class="v">1,737 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">45 分 01 秒</span><span class="d">1 ジョブ ・ 最大 8 ノード</span></div><div><span class="l">費用</span><span class="v">7,208<small>円</small></span><span class="d">24.0 GPU 時間</span></div></div>
+<p class="method">方法: 8 ノードの 1 ジョブ。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て）</p>
+<p><a class="more" href="alpoge-rh/">レポートを開く →</a></p>
+</article>
+<article class="card">
 <div class="head"><h2><a href="fermats-last-theorem/">fermats-last-theorem</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></div>
 <p class="sub">ソース: <a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a> @ <code>6e837e7535</code> ・ Lean 4.33.1 ・ 2026-12-09 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">60,475<small>個</small></span><span class="d">依存パッケージ 8,690 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">1,350 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">3 時間 16 分</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">3,929<small>円</small></span><span class="d">13.1 GPU 時間</span></div></div>
@@ -83,7 +90,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 </article>
 <h2 class="sec">別のページで公開しているレポート</h2>
 <article class="card">
-<div class="head"><h2><a href="https://shosonoda.github.io/lean-rh-alpoge/">alpoge-rh</a></h2></div>
+<div class="head"><h2><a href="https://shosonoda.github.io/lean-rh-alpoge/">alpoge-rh（検証の報告）</a></h2></div>
 <p class="method">Alpöge による Riemann 予想の Lean 形式証明の独立ビルド報告</p>
 <p class="sub">入手元と環境、ビルド、Comparator による検証の記録です（日本語・英語）。別のページで公開しています。</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>

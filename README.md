@@ -6,6 +6,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 | プロジェクト | 実行日 | 本体のモジュール | 費用 |
 |---|---|---|---|
+| [alpoge-rh](https://shosonoda.github.io/lean-build-reports/alpoge-rh/) | 2026-12-10 | 175,187 | 7,208 円 |
 | [fermats-last-theorem](https://shosonoda.github.io/lean-build-reports/fermats-last-theorem/) | 2026-12-09 | 60,475 | 3,929 円 |
 | [navier-stokes](https://shosonoda.github.io/lean-build-reports/navier-stokes/) | 2026-12-09 | 2,270 | 425 円 |
 | [formal-papers](https://shosonoda.github.io/lean-build-reports/formal-papers/) | 2026-12-08 | 84,019 | 7,559 円 |
@@ -15,7 +16,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 別のページで公開しているレポート:
 
-- [alpoge-rh](https://shosonoda.github.io/lean-rh-alpoge/) — Alpöge による Riemann 予想の Lean 形式証明の独立ビルド報告
+- [alpoge-rh（検証の報告）](https://shosonoda.github.io/lean-rh-alpoge/) — Alpöge による Riemann 予想の Lean 形式証明の独立ビルド報告
 
 連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ sho.sonoda@riken.jp
 
