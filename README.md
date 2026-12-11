@@ -6,6 +6,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 | プロジェクト | 実行日 | 本体のモジュール | 費用 | 範囲 |
 |---|---|---|---|---|
+| [openai-math](https://shosonoda.github.io/lean-build-reports/openai-math/) | 2026-12-11 | 191,169 | 19,015 円 | ビルドのみ |
 | [mathlib4](https://shosonoda.github.io/lean-build-reports/mathlib4/) | 2026-12-10 | 8,769 | 397 円 | ビルドのみ |
 | [alpoge-rh](https://shosonoda.github.io/lean-build-reports/alpoge-rh/) | 2026-12-10 | 175,187 | 7,208 円 | ビルドのみ |
 | [fermats-last-theorem](https://shosonoda.github.io/lean-build-reports/fermats-last-theorem/) | 2026-12-09 | 60,475 | 3,929 円 | ビルドのみ |
