@@ -49,6 +49,13 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>各カードの「範囲」は、その記録がどこまでを含むかです。「ビルドのみ」は、ソースをコンパイルして全モジュールが通ることを確かめた記録で、Comparator（定理の文・使われている公理・証明を、ビルドとは別に検査するツール）による検証は含みません。Comparator まで行ったものは「ビルド ＋ Comparator 検証」と書いています。</li>
 </ul>
 <article class="card">
+<div class="head"><h2><a href="symmetric-q-stability-lean/">symmetric-q-stability-lean</a></h2><span class="status"><span class="dot" style="background:var(--warn)"></span>本体 656,221 モジュール中 656,220 をビルド（最終定理を含む）。うち 5 個は設定かソースの変更が必要だった。未ビルドの 1 個は検査用のモジュールで、対象から外した</span><span class="scope">範囲: ビルド ＋ 作者のバックボーン検証（Comparator なし）</span></div>
+<p class="sub">ソース: <a href="https://github.com/google-research/symmetric-q-stability-lean">google-research/symmetric-q-stability-lean</a> @ <code>d891d0d792</code> ・ Lean 4.33.1 ・ 2026-12-12 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">656,221<small>個</small></span></div><div><span class="l">行数</span><span class="v">178,195 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">15 時間 20 分</span><span class="d">1 ジョブ ・ 最大 18 ノード</span></div><div><span class="l">費用</span><span class="v">331,098<small>円</small></span><span class="d">1103.7 GPU 時間</span></div></div>
+<p class="method">方法: 18 ノードの 1 ジョブ。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て）</p>
+<p><a class="more" href="symmetric-q-stability-lean/">レポートを開く →</a></p>
+</article>
+<article class="card">
 <div class="head"><h2><a href="openai-math/">openai-math</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（本体の全 191,169 モジュールをビルド。途中で止まった区間は、続きから再開）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/openai/math">openai/math</a> @ <code>231fff3d84</code> ・ Lean 4.34.1 ・ 2026-12-11 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">191,169<small>個</small></span><span class="d">依存パッケージ 1,601 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">3,326 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">11 時間 09 分</span><span class="d">9 ジョブ ・ 最大 2 ノード</span></div><div><span class="l">費用</span><span class="v">19,015<small>円</small></span><span class="d">63.4 GPU 時間</span></div></div>
@@ -111,5 +118,5 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">入手元と環境、ビルド、Comparator による検証の記録です（日本語・英語）。別のページで公開しています。</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>
 </article>
-<footer>最終更新: 2026-12-12</footer>
+<footer>最終更新: 2026-12-13</footer>
 </main></body></html>
