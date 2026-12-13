@@ -2,11 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lean ビルドレポート</title><style>
 :root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;
---border:rgba(11,11,11,.10);--link:#1a62b8;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#f1f1f1}
+--border:rgba(11,11,11,.10);--link:#1a62b8;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#f1f1f1;--axis:#c2c2c2;--s1:#257de0}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;
---ink2:#9c9c9c;--grid:#303030;--border:rgba(255,255,255,.10);--link:#6aaef5;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#242424}}
+--ink2:#9c9c9c;--grid:#303030;--border:rgba(255,255,255,.10);--link:#6aaef5;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#242424;--axis:#474747;--s1:#338ced}}
 :root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;
---border:rgba(255,255,255,.10);--link:#6aaef5;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#242424}
+--border:rgba(255,255,255,.10);--link:#6aaef5;--good:#0aac23;--warn:#e0a000;--crit:#dc3c3d;--code:#242424;--axis:#474747;--s1:#338ced}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
 main{max-width:920px;margin:0 auto;padding:28px 16px 64px}
@@ -39,7 +39,26 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .more+.more{margin-left:20px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--code);padding:1px 5px;border-radius:4px}
 footer{color:var(--ink2);font-size:12px;margin-top:32px}
-</style></head><body><main>
+.group{border-left:3px solid var(--grid);padding:2px 0 2px 16px;margin:26px 0}
+.group>.ghead{margin:0 0 -4px}
+.group>.ghead h2{font-size:16px}
+.group>.ghead p{font-size:13px;color:var(--ink2);margin:2px 0 0;max-width:74ch}
+.group>.card:last-child{margin-bottom:6px}
+
+.langbar{max-width:920px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:13px}
+.langbar+main{padding-top:10px}
+.langbar .ll{appearance:none;background:none;border:0;padding:2px 2px;font:inherit;color:var(--ink2);cursor:pointer}
+.langbar .ll.on{color:var(--ink);font-weight:650}
+.langbar .sw{appearance:none;position:relative;width:38px;height:22px;border-radius:11px;border:0;padding:0;background:var(--axis);cursor:pointer;flex:none}
+.langbar .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.langbar .sw[aria-checked="true"]{background:var(--s1)}
+.langbar .sw[aria-checked="true"]::after{transform:translateX(16px)}
+.langbar button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.langbar .sw::after{transition:none}}
+@media print{.langbar{display:none}}
+</style></head><body>
+<div class="langbar" role="group" aria-label="Language / 言語"><button type="button" class="ll on" data-l="ja" lang="ja">日本語</button><button type="button" class="sw" id="langsw" role="switch" aria-checked="false" aria-label="English"></button><button type="button" class="ll" data-l="en" lang="en">English</button></div>
+<main lang="ja">
 <h1>Lean プロジェクトのビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p class="lead">Lean 4 のプロジェクトを、計算機 RIKYU の計算ノードでソースからビルドした記録です。プロジェクトごとに、工程別の時間・使った計算資源・費用・並列化の分析をまとめています。</p>
@@ -120,4 +139,135 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>
 </article>
 <footer>最終更新: 2026-12-13</footer>
-</main></body></html>
+</main>
+<template id="alt-en">
+<h1>Build reports of Lean projects</h1>
+<p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
+<p class="lead">Records of building Lean 4 projects from source on the compute nodes of the RIKYU supercomputer. For each project, the report gives the time by phase, the compute resources used, the cost, and an analysis of parallelism.</p>
+<ul class="lead">
+<li>Each compute node has 144 Arm (Neoverse-V2) cores and about 1.7 TB of memory. The GPUs (4 per node) are only allocated; the builds do not use them.</li>
+<li>Costs are computed from the charge for GPU time (300 JPY per GPU-hour, before tax). One node for one hour costs 1,200 JPY.</li>
+<li>Whether prebuilt caches were used for dependency packages is stated under “What was built” in each report.</li>
+<li>The “Scope” on each card says how far the record goes. “Build only” means that the source was compiled and all modules were confirmed to build; it does not include verification with Comparator (a tool that checks the theorem statements, the axioms used and the proofs, separately from the build). Records that include it are marked “Build + Comparator verification”.</li>
+</ul>
+<article class="card">
+<div class="head"><h2><a href="symmetric-q-stability-lean/">symmetric-q-stability-lean</a></h2><span class="status"><span class="dot" style="background:var(--warn)"></span>Built 656,220 of 656,221 project modules (including the final theorem). Five of them needed a change of settings or source. The one module not built is a checking module and was excluded</span><span class="scope">Scope: Build + the authors&#x27; backbone check (no Comparator)</span></div>
+<p class="sub">Source: <a href="https://github.com/google-research/symmetric-q-stability-lean">google-research/symmetric-q-stability-lean</a> @ <code>d891d0d792</code> · Lean 4.33.1 · run on 2026-12-12</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">656,221</span></div><div><span class="l">Lines</span><span class="v">1.78 B</span></div><div><span class="l">Time the jobs were running</span><span class="v">15 h 20 min</span><span class="d">1 job · up to 18 nodes</span></div><div><span class="l">Cost</span><span class="v">331,098<small>JPY</small></span><span class="d">1103.7 GPU-hours</span></div></div>
+<p class="method">Method: One job on 18 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes)</p>
+<p><a class="more" href="symmetric-q-stability-lean/">Open the report →</a><a class="more" href="symmetric-q-stability-lean/proofnet.html">Open the proof network →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="openai-math/">openai-math</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 191,169 project modules built; segments stopped midway were resumed from where they stopped)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/openai/math">openai/math</a> @ <code>231fff3d84</code> · Lean 4.34.1 · run on 2026-12-11</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">191,169</span><span class="d">plus 1,601 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">33.3 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">11 h 09 min</span><span class="d">9 jobs · up to 2 nodes</span></div><div><span class="l">Cost</span><span class="v">19,015<small>JPY</small></span><span class="d">63.4 GPU-hours</span></div></div>
+<p class="method">Method: Up to 2 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes; run in 6 segments, each continuing from the artifacts of the previous one)</p>
+<p><a class="more" href="openai-math/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="mathlib4/">mathlib4</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/leanprover-community/mathlib4">leanprover-community/mathlib4</a> @ <code>58222e8614</code> · Lean 4.37.0-rc2 · run on 2026-12-10</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">8,769</span><span class="d">plus 218 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">2.4 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">19 min 46 s</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">397<small>JPY</small></span><span class="d">1.3 GPU-hours</span></div></div>
+<p class="method">Method: 1 node, direct build (the 200 sample modules with lake build)</p>
+<p><a class="more" href="mathlib4/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="alpoge-rh/">alpoge-rh</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://alpo.ge/">alpo.ge</a> (tar distribution, 1 archive) · Lean 4.33.1 · run on 2026-12-10</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">175,187</span></div><div><span class="l">Lines</span><span class="v">17.4 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">45 min 01 s</span><span class="d">1 job · up to 8 nodes</span></div><div><span class="l">Cost</span><span class="v">7,208<small>JPY</small></span><span class="d">24.0 GPU-hours</span></div></div>
+<p class="method">Method: One job on 8 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes)</p>
+<p><a class="more" href="alpoge-rh/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="fermats-last-theorem/">fermats-last-theorem</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a> @ <code>6e837e7535</code> · Lean 4.33.1 · run on 2026-12-09</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">60,475</span><span class="d">plus 8,690 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">13.5 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">3 h 16 min</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">3,929<small>JPY</small></span><span class="d">13.1 GPU-hours</span></div></div>
+<p class="method">Method: 1 node, direct build (the 200 sample modules with lake build)</p>
+<p><a class="more" href="fermats-last-theorem/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="navier-stokes/">navier-stokes</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/tristanbuckmaster/navier-stokes">tristanbuckmaster/navier-stokes</a> @ <code>ad53419de0</code> · Lean 4.33.1 · run on 2026-12-09</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">2,270</span></div><div><span class="l">Lines</span><span class="v">0.62 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">21 min 08 s</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">425<small>JPY</small></span><span class="d">1.4 GPU-hours</span></div></div>
+<p class="method">Method: 1 node, direct build (the 200 sample modules with lake build)</p>
+<p><a class="more" href="navier-stokes/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="formal-papers/">formal-papers</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>All 84,019 project modules built (some jobs failed or were cut off along the way)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/google-deepmind/formal-papers">google-deepmind/formal-papers</a> @ <code>c28811be41</code> · Lean 4.36.0 · run on 2026-12-08</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">84,019</span><span class="d">plus 2,263 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">80.4 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">3 h 15 min</span><span class="d">9 jobs · up to 6 nodes</span></div><div><span class="l">Cost</span><span class="v">7,559<small>JPY</small></span><span class="d">25.2 GPU-hours</span></div></div>
+<p class="method">Method: Split across nodes (up to 6 nodes), core with lake build, shards with direct build</p>
+<p><a class="more" href="formal-papers/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://www.math.ias.edu/~bhatt/resolutions/">math.ias.edu/~bhatt/resolutions</a> (tar distribution, 8 archives) · Lean 4.33.1 · run on 2026-12-08</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">38,409</span></div><div><span class="l">Lines</span><span class="v">4.5 M</span></div><div><span class="l">Cost</span><span class="v">6,114<small>JPY</small></span><span class="d">total of 2 builds</span></div></div>
+<p class="method">Method: 1 node. Built in two ways, lake build and direct build, and compared</p>
+<div class="tw"><table><thead><tr><th>Method</th><th class="n">Build-phase time</th><th class="n">Modules / min</th><th class="n">Cost</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 h 24 min</td><td class="n">188</td><td class="n">4,250 JPY</td></tr><tr><td>direct build</td><td class="n">1 h 25 min</td><td class="n">454</td><td class="n">1,864 JPY</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">Open the report →</a></p>
+</article>
+<article class="card">
+<div class="head"><h2><a href="openai-ym-20261028/">openai-ym-20261028</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build + bundled verification files (no Comparator)</span></div>
+<p class="sub">Source: <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028">yang-mills-group/OpenAI-YM-20261028</a> @ <code>3456e5e75c</code> · Lean 4.32.0 · run on 2026-11-12</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">9,470</span></div><div><span class="l">Time the jobs were running</span><span class="v">2 h 06 min</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">2,528<small>JPY</small></span><span class="d">8.4 GPU-hours</span></div></div>
+<p class="method">Method: 1 node, lake build</p>
+<p><a class="more" href="openai-ym-20261028/">Open the report →</a></p>
+</article>
+<h2 class="sec">Reports published on other pages</h2>
+<article class="card">
+<div class="head"><h2><a href="https://shosonoda.github.io/lean-rh-alpoge/">alpoge-rh (verification report)</a></h2><span class="scope">Scope: Build + Comparator verification</span></div>
+<p class="method">Independent build report of Alpöge&#x27;s Lean formal proof of the Riemann hypothesis</p>
+<p class="sub">A record of the provenance and environment, the build, and the verification with Comparator (in Japanese and English). Published on a separate page.</p>
+<p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">Open the report (a separate page) →</a></p>
+</article>
+<footer>Last updated: 2026-12-13</footer>
+</template>
+<script>const TITLES = {"ja": "Lean ビルドレポート", "en": "Lean build reports"};
+/* 言語の切り替え。優先順位: URL の ?lang= → 前回このサイトで選んだ言語 → ブラウザの言語 (日本語でなければ英語) */
+const rblLang = (function () {
+  const LANGS = ['ja', 'en'];
+  let cur = null, applyFn = null;
+  function initial() {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem('rbl-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    return /^ja\b/i.test(navigator.language || 'ja') ? 'ja' : 'en';
+  }
+  function relink(l) {      // サイト内のリンク (相対 URL) に、今の言語を引き継ぐ
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (!h || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h)) return;
+      const m = h.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+      const p = new URLSearchParams(m[2] || ''); p.set('lang', l);
+      a.setAttribute('href', m[1] + '?' + p.toString() + (m[3] || ''));
+    });
+  }
+  function set(l, byUser) {
+    if (!LANGS.includes(l) || l === cur) return;
+    cur = l;
+    document.documentElement.lang = l;
+    const sw = document.getElementById('langsw'); if (sw) sw.setAttribute('aria-checked', String(l === 'en'));
+    document.querySelectorAll('.langbar [data-l]').forEach(e => e.classList.toggle('on', e.dataset.l === l));
+    if (applyFn) applyFn(l);
+    relink(l);
+    if (byUser) {
+      try { localStorage.setItem('rbl-lang', l); } catch (e) {}
+      try { const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {}
+    }
+  }
+  function start(apply) {   // apply(lang): ページの中身をその言語にする関数
+    applyFn = apply;
+    const sw = document.getElementById('langsw');
+    if (sw) sw.addEventListener('click', () => set(cur === 'en' ? 'ja' : 'en', true));
+    document.querySelectorAll('.langbar [data-l]').forEach(e => e.addEventListener('click', () => set(e.dataset.l, true)));
+    set(initial(), false);
+    if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }
+  return { start: start, set: set, get: () => cur, relink: relink };
+})();
+
+const mainEl = document.querySelector('main');
+const PAGE = { ja: mainEl.innerHTML, en: document.getElementById('alt-en').innerHTML };
+let shown = 'ja';
+rblLang.start(l => { if (l !== shown) { mainEl.innerHTML = PAGE[l]; mainEl.lang = l; shown = l; } document.title = TITLES[l]; });
+</script></body></html>
