@@ -6,7 +6,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 | プロジェクト | 実行日 | 本体のモジュール | 費用 | 範囲 |
 |---|---|---|---|---|
-| [symmetric-q-stability-lean](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/) | 2026-12-12 | 656,221 | 331,098 円 | ビルド ＋ 作者のバックボーン検証（Comparator なし） |
+| [symmetric-q-stability-lean](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/) ・ [証明ネットワーク](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/proofnet.html) | 2026-12-12 | 656,221 | 331,098 円 | ビルド ＋ 作者のバックボーン検証（Comparator なし） |
 | [openai-math](https://shosonoda.github.io/lean-build-reports/openai-math/) | 2026-12-11 | 191,169 | 19,015 円 | ビルドのみ |
 | [mathlib4](https://shosonoda.github.io/lean-build-reports/mathlib4/) | 2026-12-10 | 8,769 | 397 円 | ビルドのみ |
 | [alpoge-rh](https://shosonoda.github.io/lean-build-reports/alpoge-rh/) | 2026-12-10 | 175,187 | 7,208 円 | ビルドのみ |

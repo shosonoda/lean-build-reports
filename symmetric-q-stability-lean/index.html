@@ -33,6 +33,8 @@ p{margin:6px 0 12px}
 .kpi .d{font-size:12px;color:var(--ink2)}
 .hero .v{font-size:48px;line-height:1.1}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface)}
+.related{font-size:14px;margin:10px 0 14px}
+.related a{font-weight:600}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
@@ -76,6 +78,7 @@ li{margin:3px 0}
 <h1>symmetric-q-stability-lean</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--warn)"></span>本体 656,221 モジュール中 656,220 をビルド（最終定理を含む）。うち 5 個は設定かソースの変更が必要だった。未ビルドの 1 個は検査用のモジュールで、対象から外した</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（モジュールと定数の依存グラフの統計と可視化）</p>
 <div class="lead"><p>Google Research が公開している Lean 4 の形式化 <a href="https://github.com/google-research/symmetric-q-stability-lean">google-research/symmetric-q-stability-lean</a>（v1.0.0、コミット <code>d891d0d</code>、Lean 4.33.1）を、RIKYU の計算ノードでビルドした記録です。対称 q-安定性予想（q ∈ [1/2, 9]）の形式化で、656,221 モジュール、ソースは 182 GB（約 17.8 億行）あります。大半は機械生成の数値証明書で、Lean のカーネルが 1 つずつ検査します。2026-12-12〜13 の実行で、最終定理のモジュール <code>YuQ9.Headline</code> を含む 656,220 個をビルドしました。残る 1 個は検査用のモジュールで、対象から外しています。</p>
 <ul>
 <li><b>18 ノード（2,592 コア）の 1 つのジョブで 15 時間 20 分、費用は 331,098 円でした。</b> このほかに、見積りのための予行が 6 回で 6,470 円かかっています。モジュールごとの時間の合計は 32,231 時間（144 コアのノードで 224 ノード時間分）です。</li>

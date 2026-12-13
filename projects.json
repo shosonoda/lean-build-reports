@@ -22,7 +22,10 @@
   "gpu_h": 1103.66,
   "status": "本体 656,221 モジュール中 656,220 をビルド（最終定理を含む）。うち 5 個は設定かソースの変更が必要だった。未ビルドの 1 個は検査用のモジュールで、対象から外した",
   "status_level": "warn",
-  "comparator": false
+  "comparator": false,
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "openai-math",
