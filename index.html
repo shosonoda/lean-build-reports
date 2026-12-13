@@ -68,6 +68,13 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>依存パッケージにビルド済みキャッシュを使ったかどうかは、各レポートの「何をビルドしたか」に書いてあります。</li>
 <li>各カードの「範囲」は、その記録がどこまでを含むかです。「ビルドのみ」は、ソースをコンパイルして全モジュールが通ることを確かめた記録で、Comparator（定理の文・使われている公理・証明を、ビルドとは別に検査するツール）による検証は含みません。Comparator まで行ったものは「ビルド ＋ Comparator 検証」と書いています。</li>
 </ul>
+<article class="card">
+<div class="head"><h2><a href="cfsg/">cfsg</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（本体の全 229,751 モジュールをビルド。計算ノードの障害で打ち切られた区間が 1 つあり、その分はやり直し）</span><span class="scope">範囲: ビルドのみ</span></div>
+<p class="sub">ソース: <a href="https://github.com/AxiomMath/CFSG">AxiomMath/CFSG</a> @ <code>b74053fde8</code> ・ Lean 4.36.0 ・ 2026-12-13 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">229,751<small>個</small></span><span class="d">依存パッケージ 1,941 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">4,345 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">5 時間 40 分</span><span class="d">6 ジョブ ・ 最大 4 ノード</span></div><div><span class="l">費用</span><span class="v">24,285<small>円</small></span><span class="d">81.0 GPU 時間</span></div></div>
+<p class="method">方法: 最大 4 ノード。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て。途中の成果物を引き継ぎながら 2 区間に分けて実行）。ほかに、計算ノードの障害で打ち切られてやり直した区間が 1 つ</p>
+<p><a class="more" href="cfsg/">レポートを開く →</a></p>
+</article>
 <section class="group"><div class="ghead"><h2>openai/math</h2><p>同じリポジトリ openai/math の、2 つの時点のビルドです。2026-12-11 に全体（12 月 4 日のコミット、191,169 モジュール）をビルドし、2026-12-13 に、12 月 12 日の更新で追加された 12 本の論文の形式化（22,359 モジュール）を、前回の成果物を引き継いでビルドしました。</p></div>
 <article class="card">
 <div class="head"><h2><a href="openai-math-20261212/">openai-math-20261212</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（対象の 22,359 モジュール。20,056 個をコンパイル、2,303 個は以前のビルドの成果物を使用）</span><span class="scope">範囲: ビルドのみ</span></div>
@@ -159,6 +166,13 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>Whether prebuilt caches were used for dependency packages is stated under “What was built” in each report.</li>
 <li>The “Scope” on each card says how far the record goes. “Build only” means that the source was compiled and all modules were confirmed to build; it does not include verification with Comparator (a tool that checks the theorem statements, the axioms used and the proofs, separately from the build). Records that include it are marked “Build + Comparator verification”.</li>
 </ul>
+<article class="card">
+<div class="head"><h2><a href="cfsg/">cfsg</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 229,751 project modules built; 1 segment was cut off by a compute-node failure and redone)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/AxiomMath/CFSG">AxiomMath/CFSG</a> @ <code>b74053fde8</code> · Lean 4.36.0 · run on 2026-12-13</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">229,751</span><span class="d">plus 1,941 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">43.5 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">5 h 40 min</span><span class="d">6 jobs · up to 4 nodes</span></div><div><span class="l">Cost</span><span class="v">24,285<small>JPY</small></span><span class="d">81.0 GPU-hours</span></div></div>
+<p class="method">Method: Up to 4 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes; run in 2 segments, each continuing from the artifacts of the previous one). In addition, 1 segment was cut off by a compute-node failure and redone</p>
+<p><a class="more" href="cfsg/">Open the report →</a></p>
+</article>
 <section class="group"><div class="ghead"><h2>openai/math</h2><p>Two builds of the same repository, openai/math, at different commits: the whole repository (the December 4 commit, 191,169 modules) on 2026-12-11, and the formalizations of the 12 manuscripts added in the December 12 update (22,359 modules) on 2026-12-13, continuing from the artifacts of the first build.</p></div>
 <article class="card">
 <div class="head"><h2><a href="openai-math-20261212/">openai-math-20261212</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (22,359 target modules: 20,056 compiled, 2,303 reuse the artifacts of an earlier build)</span><span class="scope">Scope: Build only</span></div>

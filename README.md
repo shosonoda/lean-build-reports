@@ -6,6 +6,7 @@ Site: https://shosonoda.github.io/lean-build-reports/?lang=en (switch between Ja
 
 | Project | Run date | Project modules | Cost | Scope |
 |---|---|---|---|---|
+| [cfsg](https://shosonoda.github.io/lean-build-reports/cfsg/) | 2026-12-13 | 229,751 | 24,285 JPY | Build only |
 | [openai-math-20261212](https://shosonoda.github.io/lean-build-reports/openai-math-20261212/) | 2026-12-13 | 22,359 | 2,565 JPY | Build only |
 | [openai-math](https://shosonoda.github.io/lean-build-reports/openai-math/) | 2026-12-11 | 191,169 | 19,015 JPY | Build only |
 | [symmetric-q-stability-lean](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/) · [proof network](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/proofnet.html) | 2026-12-12 | 656,221 | 331,098 JPY | Build + the authors' backbone check (no Comparator) |
@@ -40,6 +41,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 | プロジェクト | 実行日 | 本体のモジュール | 費用 | 範囲 |
 |---|---|---|---|---|
+| [cfsg](https://shosonoda.github.io/lean-build-reports/cfsg/) | 2026-12-13 | 229,751 | 24,285 円 | ビルドのみ |
 | [openai-math-20261212](https://shosonoda.github.io/lean-build-reports/openai-math-20261212/) | 2026-12-13 | 22,359 | 2,565 円 | ビルドのみ |
 | [openai-math](https://shosonoda.github.io/lean-build-reports/openai-math/) | 2026-12-11 | 191,169 | 19,015 円 | ビルドのみ |
 | [symmetric-q-stability-lean](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/) ・ [証明ネットワーク](https://shosonoda.github.io/lean-build-reports/symmetric-q-stability-lean/proofnet.html) | 2026-12-12 | 656,221 | 331,098 円 | ビルド ＋ 作者のバックボーン検証（Comparator なし） |
