@@ -133,7 +133,9 @@ li{margin:3px 0}
 <div class="card"><h3>ファイルの大きさと所要時間</h3><p class="sub">ソース行数の帯ごとの集計。右端は 1 プロセス秒あたりに処理した行数</p><div class="tw"><table><thead><tr><th>行数</th><th class="n">モジュール</th><th class="n">行数の合計</th><th class="n">合計 (時間)</th><th class="n">中央値</th><th class="n">行 / 秒</th></tr></thead><tbody><tr><td>0–99 行</td><td class="n">35,764</td><td class="n">1,273,051</td><td class="n">99.2</td><td class="n">9.6 秒</td><td class="n">4</td></tr><tr><td>100–249 行</td><td class="n">10,973</td><td class="n">1,772,338</td><td class="n">49.4</td><td class="n">13.3 秒</td><td class="n">10</td></tr><tr><td>250–499 行</td><td class="n">6,912</td><td class="n">2,455,277</td><td class="n">51.7</td><td class="n">18.8 秒</td><td class="n">13</td></tr><tr><td>500–999 行</td><td class="n">4,585</td><td class="n">3,204,532</td><td class="n">59.1</td><td class="n">28.5 秒</td><td class="n">15</td></tr><tr><td>1000–1999 行</td><td class="n">1,605</td><td class="n">2,098,390</td><td class="n">36.2</td><td class="n">47.1 秒</td><td class="n">16</td></tr><tr><td>2000–4999 行</td><td class="n">477</td><td class="n">1,388,226</td><td class="n">16.1</td><td class="n">69.2 秒</td><td class="n">24</td></tr><tr><td>5000 行以上</td><td class="n">159</td><td class="n">1,307,515</td><td class="n">8.6</td><td class="n">153.9 秒</td><td class="n">42</td></tr></tbody></table></div></div>
 <p class="note">全体の処理速度: 13,499,329 行 ÷ CPU 336.1 時間 = <b>11.2 行 / CPU 秒</b>（1 モジュール平均 195 行 ・ 17.5 CPU 秒）。</p>
 <h2>6. 警告とエラー</h2>
-<div class="card"><div class="tw"><table><thead><tr><th>種別</th><th class="n">件数</th></tr></thead><tbody><tr><td>warning を含む行</td><td class="n">290,628</td></tr><tr><td>error を含む行</td><td class="n">0</td></tr></tbody></table></div>
+<div class="card"><div class="tw"><table><thead><tr><th>種別</th><th class="n">件数</th></tr></thead><tbody><tr><td>warning を含む行</td><td class="n">290,628</td></tr><tr><td>error を含む行</td><td class="n">0</td></tr><tr><td><code>PANIC</code> を含む行（Lean の内部メッセージ。エラーとは別に数える）</td><td class="n">120（5 モジュール）</td></tr></tbody></table></div>
+<h3 style="margin-top:14px"><code>PANIC</code> の表示</h3><p class="sub">Lean 本体（コンパイラのコード生成など）が標準エラーに出す内部メッセージ。これが出た 5 モジュールは、どれも終了コード 0 でコンパイルが終わり、成果物ができている。同じモジュールを複数のジョブがビルドしたときは、1 回ぶんだけを数えている</p><div class="tw"><table><thead><tr><th>メッセージ</th><th class="n">行数</th></tr></thead><tbody><tr><td><code>Lean.Expr.appArg!: application expected</code></td><td class="n">60</td></tr><tr><td><code>Lean.Expr.appFn!: application expected</code></td><td class="n">60</td></tr></tbody></table></div>
+<details><summary>PANIC を出したモジュール（行数の多い順、先頭 5 個）</summary><div class="tw"><table><thead><tr><th>モジュール</th><th class="n">行数</th></tr></thead><tbody><tr><td><code>P2M.Sol.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_iotaDeg_comp</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_iDeg_comp</code></td><td class="n">24</td></tr></tbody></table></div></details>
 <h3 style="margin-top:14px">リンタ別の警告数（上位）</h3><div class="tw"><table><thead><tr><th>リンタ</th><th class="n">件数</th></tr></thead><tbody><tr><td><code>linter.style.haveILetI</code></td><td class="n">162,067</td></tr><tr><td><code>linter.unusedVariables</code></td><td class="n">48,437</td></tr><tr><td><code>linter.unusedSectionVars</code></td><td class="n">9,880</td></tr><tr><td><code>linter.unusedSimpArgs</code></td><td class="n">8,877</td></tr><tr><td><code>linter.unusedTactic</code></td><td class="n">5,366</td></tr><tr><td><code>linter.unreachableTactic</code></td><td class="n">3,850</td></tr><tr><td><code>linter.overlappingInstances</code></td><td class="n">1,092</td></tr><tr><td><code>linter.unnecessarySeqFocus</code></td><td class="n">844</td></tr><tr><td><code>linter.ambiguousOpen</code></td><td class="n">818</td></tr><tr><td><code>linter.unnecessarySimpa</code></td><td class="n">541</td></tr><tr><td><code>linter.dupNamespace</code></td><td class="n">270</td></tr><tr><td><code>linter.defProp</code></td><td class="n">102</td></tr></tbody></table></div>
 </div>
 <h2>7. lean プロセス単位の計測（直接ビルド）</h2>
@@ -193,7 +195,9 @@ li{margin:3px 0}
 <div class="card"><h3>File size and time</h3><p class="sub">Aggregated by band of source lines. The rightmost column is the number of lines processed per process-second</p><div class="tw"><table><thead><tr><th>Lines</th><th class="n">Modules</th><th class="n">Total lines</th><th class="n">Total (h)</th><th class="n">Median</th><th class="n">Lines / s</th></tr></thead><tbody><tr><td>0–99 lines</td><td class="n">35,764</td><td class="n">1,273,051</td><td class="n">99.2</td><td class="n">9.6 s</td><td class="n">4</td></tr><tr><td>100–249 lines</td><td class="n">10,973</td><td class="n">1,772,338</td><td class="n">49.4</td><td class="n">13.3 s</td><td class="n">10</td></tr><tr><td>250–499 lines</td><td class="n">6,912</td><td class="n">2,455,277</td><td class="n">51.7</td><td class="n">18.8 s</td><td class="n">13</td></tr><tr><td>500–999 lines</td><td class="n">4,585</td><td class="n">3,204,532</td><td class="n">59.1</td><td class="n">28.5 s</td><td class="n">15</td></tr><tr><td>1000–1999 lines</td><td class="n">1,605</td><td class="n">2,098,390</td><td class="n">36.2</td><td class="n">47.1 s</td><td class="n">16</td></tr><tr><td>2000–4999 lines</td><td class="n">477</td><td class="n">1,388,226</td><td class="n">16.1</td><td class="n">69.2 s</td><td class="n">24</td></tr><tr><td>≥ 5000 lines</td><td class="n">159</td><td class="n">1,307,515</td><td class="n">8.6</td><td class="n">153.9 s</td><td class="n">42</td></tr></tbody></table></div></div>
 <p class="note">Overall processing speed: 13,499,329 lines ÷ 336.1 CPU-hours = <b>11.2 lines per CPU-second</b> (on average 195 lines and 17.5 CPU-seconds per module).</p>
 <h2>6. Warnings and errors</h2>
-<div class="card"><div class="tw"><table><thead><tr><th>Kind</th><th class="n">Count</th></tr></thead><tbody><tr><td>Lines containing warning</td><td class="n">290,628</td></tr><tr><td>Lines containing error</td><td class="n">0</td></tr></tbody></table></div>
+<div class="card"><div class="tw"><table><thead><tr><th>Kind</th><th class="n">Count</th></tr></thead><tbody><tr><td>Lines containing warning</td><td class="n">290,628</td></tr><tr><td>Lines containing error</td><td class="n">0</td></tr><tr><td>Lines containing <code>PANIC</code> (internal messages of Lean, counted separately from errors)</td><td class="n">120 (in 5 modules)</td></tr></tbody></table></div>
+<h3 style="margin-top:14px"><code>PANIC</code> messages</h3><p class="sub">Internal messages that Lean itself (for example the code generator of the compiler) prints to standard error. All 5 modules that printed them finished compiling with exit code 0 and produced their artifacts. When several jobs built the same module, it is counted once</p><div class="tw"><table><thead><tr><th>Message</th><th class="n">Lines</th></tr></thead><tbody><tr><td><code>Lean.Expr.appArg!: application expected</code></td><td class="n">60</td></tr><tr><td><code>Lean.Expr.appFn!: application expected</code></td><td class="n">60</td></tr></tbody></table></div>
+<details><summary>Modules that printed PANIC (by number of lines, first 5)</summary><div class="tw"><table><thead><tr><th>Module</th><th class="n">Lines</th></tr></thead><tbody><tr><td><code>P2M.Sol.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_iotaDeg_comp</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime</code></td><td class="n">24</td></tr><tr><td><code>P2M.Sol.S_CohCarrier_iDeg_comp</code></td><td class="n">24</td></tr></tbody></table></div></details>
 <h3 style="margin-top:14px">Warnings by linter (top)</h3><div class="tw"><table><thead><tr><th>Linter</th><th class="n">Count</th></tr></thead><tbody><tr><td><code>linter.style.haveILetI</code></td><td class="n">162,067</td></tr><tr><td><code>linter.unusedVariables</code></td><td class="n">48,437</td></tr><tr><td><code>linter.unusedSectionVars</code></td><td class="n">9,880</td></tr><tr><td><code>linter.unusedSimpArgs</code></td><td class="n">8,877</td></tr><tr><td><code>linter.unusedTactic</code></td><td class="n">5,366</td></tr><tr><td><code>linter.unreachableTactic</code></td><td class="n">3,850</td></tr><tr><td><code>linter.overlappingInstances</code></td><td class="n">1,092</td></tr><tr><td><code>linter.unnecessarySeqFocus</code></td><td class="n">844</td></tr><tr><td><code>linter.ambiguousOpen</code></td><td class="n">818</td></tr><tr><td><code>linter.unnecessarySimpa</code></td><td class="n">541</td></tr><tr><td><code>linter.dupNamespace</code></td><td class="n">270</td></tr><tr><td><code>linter.defProp</code></td><td class="n">102</td></tr></tbody></table></div>
 </div>
 <h2>7. Measurements per lean process (direct build)</h2>
@@ -302,9 +306,9 @@ function line(id, pts, key, unit, opts) { // 時系列 (1 系列)。十字線 + 
   const data = pts.filter(p => p[key] != null); if (!data.length) { el.textContent = T.nodata; return; }
   el.replaceChildren();
   let ymax = Math.max(...data.map(p => p[key]), opts.ymin || 1); const st = nice(ymax); ymax = Math.ceil(ymax / st) * st;
-  const W = Math.max(300, el.clientWidth || 960), H = 210, L = Math.max(46, 14 + 6.6 * fInt(ymax).length), R = 12, T = 10, Bm = 26, pw = W - L - R, ph = H - T - Bm;
+  const W = Math.max(300, el.clientWidth || 960), H = 210, L = Math.max(46, 14 + 6.6 * fInt(ymax).length), R = 12, Tp = 10, Bm = 26, pw = W - L - R, ph = H - Tp - Bm;     // T は文言の表なので、上の余白は Tp
   const x0 = 0, x1 = Math.max(D.wall_c || 0, ...data.map(p => p.x), 1);
-  const X = t => L + pw * (t - x0) / (x1 - x0), Y = v => T + ph * (1 - v / ymax);
+  const X = t => L + pw * (t - x0) / (x1 - x0), Y = v => Tp + ph * (1 - v / ymax);
   const ns = 'http://www.w3.org/2000/svg', S = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': opts.label || '' });
   svg.style.display = 'block'; svg.style.maxWidth = '100%';
@@ -315,7 +319,7 @@ function line(id, pts, key, unit, opts) { // 時系列 (1 系列)。十字線 + 
     const tx = S('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }); tx.textContent = fInt(v); svg.appendChild(tx);
   }
   if (D.xticks) {             // 待ちを詰めた軸: 目盛りは時刻、詰めた区間は帯で示す
-    (D.gaps || []).forEach(g => svg.appendChild(S('rect', { x: X(g.x0), y: T, width: Math.max(1, X(g.x1) - X(g.x0)), height: ph, fill: 'url(#hatch)' })));
+    (D.gaps || []).forEach(g => svg.appendChild(S('rect', { x: X(g.x0), y: Tp, width: Math.max(1, X(g.x1) - X(g.x0)), height: ph, fill: 'url(#hatch)' })));
     const every = W < 600 ? 2 : 1;
     D.xticks.forEach((k, i) => { if (i % every) return; const tx = S('text', { x: X(k.x), y: H - 8, 'text-anchor': 'middle' }); tx.textContent = k.label; svg.appendChild(tx); });
   } else {
@@ -332,10 +336,10 @@ function line(id, pts, key, unit, opts) { // 時系列 (1 系列)。十字線 + 
     svg.appendChild(S('path', { d: d + `L${X(r[r.length - 1].x).toFixed(1)} ${Y(0)}L${X(r[0].x).toFixed(1)} ${Y(0)}Z`, fill: 'var(--wash)' }));
     svg.appendChild(S('path', { d: d, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
   });
-  const ch = S('line', { y1: T, y2: T + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+  const ch = S('line', { y1: Tp, y2: Tp + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
   const dot = S('circle', { r: 4, fill: 'var(--s1)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' });
   svg.appendChild(ch); svg.appendChild(dot);
-  const hit = S('rect', { x: L, y: T, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+  const hit = S('rect', { x: L, y: Tp, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
   hit.addEventListener('pointermove', ev => {
     const r = svg.getBoundingClientRect(); const t = x0 + (x1 - x0) * ((ev.clientX - r.left) * W / r.width - L) / pw;
     let b = data[0]; for (const p of data) if (Math.abs(p.x - t) < Math.abs(b.x - t)) b = p;
@@ -350,10 +354,10 @@ function multiline(id, sers, unit, opts) { // 時系列 (2〜4 系列)。凡例�
   const el = document.getElementById(id); if (!el) return; opts = opts || {};
   sers = sers.filter(s => s.pts && s.pts.length); if (!sers.length) { el.textContent = T.nodata; return; }
   el.replaceChildren();
-  const W = Math.max(300, el.clientWidth || 960), H = 240, L = 54, R = 14, T = 10, Bm = 26, pw = W - L - R, ph = H - T - Bm;
+  const W = Math.max(300, el.clientWidth || 960), H = 240, L = 54, R = 14, Tp = 10, Bm = 26, pw = W - L - R, ph = H - Tp - Bm;
   const x1 = Math.max(...sers.map(s => s.pts[s.pts.length - 1].t), 1);
   let ymax = Math.max(...sers.map(s => Math.max(...s.pts.map(p => p.v))), 1); const st = nice(ymax); ymax = Math.ceil(ymax / st) * st;
-  const X = t => L + pw * t / x1, Y = v => T + ph * (1 - v / ymax);
+  const X = t => L + pw * t / x1, Y = v => Tp + ph * (1 - v / ymax);
   const ns = 'http://www.w3.org/2000/svg', S = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': opts.label || '' });
   svg.style.display = 'block'; svg.style.maxWidth = '100%';
@@ -373,9 +377,9 @@ function multiline(id, sers, unit, opts) { // 時系列 (2〜4 系列)。凡例�
     svg.appendChild(S('circle', { cx: X(e.t), cy: Y(e.v), r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2 }));
     const dot = S('circle', { r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }); dots.push(dot);
   });
-  const ch = S('line', { y1: T, y2: T + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+  const ch = S('line', { y1: Tp, y2: Tp + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
   svg.appendChild(ch); dots.forEach(d => svg.appendChild(d));
-  const hit = S('rect', { x: L, y: T, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+  const hit = S('rect', { x: L, y: Tp, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
   hit.addEventListener('pointermove', ev => {
     const r = svg.getBoundingClientRect(); const t = Math.max(0, Math.min(x1, x1 * ((ev.clientX - r.left) * W / r.width - L) / pw));
     ch.setAttribute('x1', X(t)); ch.setAttribute('x2', X(t)); ch.setAttribute('visibility', 'visible');
@@ -398,8 +402,9 @@ function gantt(id, jobs, t0, total) {
   const col = { build: 'var(--s1)', cache: 'var(--s2)', setup: 'var(--s3)', snap: 'var(--s4)', verify: 'var(--s5)', other: 'var(--mute)' };
   const names = D.cat_label;
   const g = $('div', 'gantt');
+  const lw = Math.min(230, Math.max(110, 7 * Math.max(...jobs.map(j => (j.label + (j.node ? ' (' + j.node + ')' : '')).length))));    // ラベルの欄の幅 (長いラベルに合わせる)
   jobs.forEach(j => {
-    const r = $('div', 'gr'); const lab = $('div', '', j.label + (j.node ? ' (' + j.node + ')' : '')); lab.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    const r = $('div', 'gr'); r.style.gridTemplateColumns = lw + 'px 1fr'; const lab = $('div', '', j.label + (j.node ? ' (' + j.node + ')' : '')); lab.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     const tr = $('div', 'gt');
     j.segs.forEach(s => {
       const e = $('div', 'seg'); e.tabIndex = 0;
@@ -411,7 +416,7 @@ function gantt(id, jobs, t0, total) {
     (D.gaps || []).forEach(gp => { const e = $('div', 'gap'); e.style.left = (100 * gp.x0 / total) + '%'; e.style.width = (100 * (gp.x1 - gp.x0) / total) + '%'; tr.appendChild(e); });
     r.appendChild(lab); r.appendChild(tr); g.appendChild(r);
   });
-  const r = $('div', 'gr'); r.appendChild($('div')); const ax = $('div', 'ax');
+  const r = $('div', 'gr'); r.style.gridTemplateColumns = lw + 'px 1fr'; r.appendChild($('div')); const ax = $('div', 'ax');
   if (D.xticks) D.xticks.forEach(k => { const s = $('span', '', k.label); s.style.left = (100 * k.x / total) + '%'; ax.appendChild(s); });
   else {
     const span = total / 60, stepm = [1, 2, 5, 10, 15, 20, 30, 60, 120, 240].find(s => span / s <= 9) || 480;

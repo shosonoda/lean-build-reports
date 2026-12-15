@@ -300,9 +300,9 @@ function line(id, pts, key, unit, opts) { // 時系列 (1 系列)。十字線 + 
   const data = pts.filter(p => p[key] != null); if (!data.length) { el.textContent = T.nodata; return; }
   el.replaceChildren();
   let ymax = Math.max(...data.map(p => p[key]), opts.ymin || 1); const st = nice(ymax); ymax = Math.ceil(ymax / st) * st;
-  const W = Math.max(300, el.clientWidth || 960), H = 210, L = Math.max(46, 14 + 6.6 * fInt(ymax).length), R = 12, T = 10, Bm = 26, pw = W - L - R, ph = H - T - Bm;
+  const W = Math.max(300, el.clientWidth || 960), H = 210, L = Math.max(46, 14 + 6.6 * fInt(ymax).length), R = 12, Tp = 10, Bm = 26, pw = W - L - R, ph = H - Tp - Bm;     // T は文言の表なので、上の余白は Tp
   const x0 = 0, x1 = Math.max(D.wall_c || 0, ...data.map(p => p.x), 1);
-  const X = t => L + pw * (t - x0) / (x1 - x0), Y = v => T + ph * (1 - v / ymax);
+  const X = t => L + pw * (t - x0) / (x1 - x0), Y = v => Tp + ph * (1 - v / ymax);
   const ns = 'http://www.w3.org/2000/svg', S = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': opts.label || '' });
   svg.style.display = 'block'; svg.style.maxWidth = '100%';
@@ -313,7 +313,7 @@ function line(id, pts, key, unit, opts) { // 時系列 (1 系列)。十字線 + 
     const tx = S('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }); tx.textContent = fInt(v); svg.appendChild(tx);
   }
   if (D.xticks) {             // 待ちを詰めた軸: 目盛りは時刻、詰めた区間は帯で示す
-    (D.gaps || []).forEach(g => svg.appendChild(S('rect', { x: X(g.x0), y: T, width: Math.max(1, X(g.x1) - X(g.x0)), height: ph, fill: 'url(#hatch)' })));
+    (D.gaps || []).forEach(g => svg.appendChild(S('rect', { x: X(g.x0), y: Tp, width: Math.max(1, X(g.x1) - X(g.x0)), height: ph, fill: 'url(#hatch)' })));
     const every = W < 600 ? 2 : 1;
     D.xticks.forEach((k, i) => { if (i % every) return; const tx = S('text', { x: X(k.x), y: H - 8, 'text-anchor': 'middle' }); tx.textContent = k.label; svg.appendChild(tx); });
   } else {
@@ -330,10 +330,10 @@ function line(id, pts, key, unit, opts) { // 時系列 (1 系列)。十字線 + 
     svg.appendChild(S('path', { d: d + `L${X(r[r.length - 1].x).toFixed(1)} ${Y(0)}L${X(r[0].x).toFixed(1)} ${Y(0)}Z`, fill: 'var(--wash)' }));
     svg.appendChild(S('path', { d: d, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
   });
-  const ch = S('line', { y1: T, y2: T + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+  const ch = S('line', { y1: Tp, y2: Tp + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
   const dot = S('circle', { r: 4, fill: 'var(--s1)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' });
   svg.appendChild(ch); svg.appendChild(dot);
-  const hit = S('rect', { x: L, y: T, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+  const hit = S('rect', { x: L, y: Tp, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
   hit.addEventListener('pointermove', ev => {
     const r = svg.getBoundingClientRect(); const t = x0 + (x1 - x0) * ((ev.clientX - r.left) * W / r.width - L) / pw;
     let b = data[0]; for (const p of data) if (Math.abs(p.x - t) < Math.abs(b.x - t)) b = p;
@@ -348,10 +348,10 @@ function multiline(id, sers, unit, opts) { // 時系列 (2〜4 系列)。凡例�
   const el = document.getElementById(id); if (!el) return; opts = opts || {};
   sers = sers.filter(s => s.pts && s.pts.length); if (!sers.length) { el.textContent = T.nodata; return; }
   el.replaceChildren();
-  const W = Math.max(300, el.clientWidth || 960), H = 240, L = 54, R = 14, T = 10, Bm = 26, pw = W - L - R, ph = H - T - Bm;
+  const W = Math.max(300, el.clientWidth || 960), H = 240, L = 54, R = 14, Tp = 10, Bm = 26, pw = W - L - R, ph = H - Tp - Bm;
   const x1 = Math.max(...sers.map(s => s.pts[s.pts.length - 1].t), 1);
   let ymax = Math.max(...sers.map(s => Math.max(...s.pts.map(p => p.v))), 1); const st = nice(ymax); ymax = Math.ceil(ymax / st) * st;
-  const X = t => L + pw * t / x1, Y = v => T + ph * (1 - v / ymax);
+  const X = t => L + pw * t / x1, Y = v => Tp + ph * (1 - v / ymax);
   const ns = 'http://www.w3.org/2000/svg', S = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': opts.label || '' });
   svg.style.display = 'block'; svg.style.maxWidth = '100%';
@@ -371,9 +371,9 @@ function multiline(id, sers, unit, opts) { // 時系列 (2〜4 系列)。凡例�
     svg.appendChild(S('circle', { cx: X(e.t), cy: Y(e.v), r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2 }));
     const dot = S('circle', { r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }); dots.push(dot);
   });
-  const ch = S('line', { y1: T, y2: T + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+  const ch = S('line', { y1: Tp, y2: Tp + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
   svg.appendChild(ch); dots.forEach(d => svg.appendChild(d));
-  const hit = S('rect', { x: L, y: T, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+  const hit = S('rect', { x: L, y: Tp, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
   hit.addEventListener('pointermove', ev => {
     const r = svg.getBoundingClientRect(); const t = Math.max(0, Math.min(x1, x1 * ((ev.clientX - r.left) * W / r.width - L) / pw));
     ch.setAttribute('x1', X(t)); ch.setAttribute('x2', X(t)); ch.setAttribute('visibility', 'visible');
@@ -396,8 +396,9 @@ function gantt(id, jobs, t0, total) {
   const col = { build: 'var(--s1)', cache: 'var(--s2)', setup: 'var(--s3)', snap: 'var(--s4)', verify: 'var(--s5)', other: 'var(--mute)' };
   const names = D.cat_label;
   const g = $('div', 'gantt');
+  const lw = Math.min(230, Math.max(110, 7 * Math.max(...jobs.map(j => (j.label + (j.node ? ' (' + j.node + ')' : '')).length))));    // ラベルの欄の幅 (長いラベルに合わせる)
   jobs.forEach(j => {
-    const r = $('div', 'gr'); const lab = $('div', '', j.label + (j.node ? ' (' + j.node + ')' : '')); lab.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    const r = $('div', 'gr'); r.style.gridTemplateColumns = lw + 'px 1fr'; const lab = $('div', '', j.label + (j.node ? ' (' + j.node + ')' : '')); lab.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     const tr = $('div', 'gt');
     j.segs.forEach(s => {
       const e = $('div', 'seg'); e.tabIndex = 0;
@@ -409,7 +410,7 @@ function gantt(id, jobs, t0, total) {
     (D.gaps || []).forEach(gp => { const e = $('div', 'gap'); e.style.left = (100 * gp.x0 / total) + '%'; e.style.width = (100 * (gp.x1 - gp.x0) / total) + '%'; tr.appendChild(e); });
     r.appendChild(lab); r.appendChild(tr); g.appendChild(r);
   });
-  const r = $('div', 'gr'); r.appendChild($('div')); const ax = $('div', 'ax');
+  const r = $('div', 'gr'); r.style.gridTemplateColumns = lw + 'px 1fr'; r.appendChild($('div')); const ax = $('div', 'ax');
   if (D.xticks) D.xticks.forEach(k => { const s = $('span', '', k.label); s.style.left = (100 * k.x / total) + '%'; ax.appendChild(s); });
   else {
     const span = total / 60, stepm = [1, 2, 5, 10, 15, 20, 30, 60, 120, 240].find(s => span / s <= 9) || 480;
