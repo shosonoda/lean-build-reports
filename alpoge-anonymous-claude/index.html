@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>alpoge-anonymous-claude ビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（15 プロジェクトの全 100,481 モジュールをビルド）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>このレポートは、Andrew Sutherland 氏（MIT）の検証ページ <a href="https://math.mit.edu/~drew/alpoge-anon-claude/">Verification of the Alpöge–Anonymous–Claude Lean proofs</a> で配布されている Lean のソース（2026 年 12 月 12 日に受領されたもの。14 個の tar.gz、計 225 MB）を、RIKYU の計算ノードでビルドした記録です。2026-12-15 09:47 の実行で、15 個のプロジェクトの全 100,481 モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>配布物は 15 個の独立した Lean プロジェクトです。</b> 14 個のアーカイブをまとめて展開すると、<code>project-01</code>〜<code>project-13</code>、<code>project-zeros</code>、<code>project-zilber-pink</code> の 15 個の Lake パッケージになります。どれも Lean v4.34.1 と同じ版の Mathlib（d13f23b7）だけに依存し、互いには依存しません。検証ページによれば、これらは 2026 年 12 月 7 日に公開された 41 個の命題の証明で、命題の証明が依存する範囲は合計 100,327 モジュール・14,577,554 行です。このレポートでは、各プロジェクトのライブラリに入る .lean ファイルをすべて（100,481 個・14,588,931 行）ビルドしました。</li>
@@ -178,6 +179,7 @@ li{margin:3px 0}
 <h1>alpoge-anonymous-claude build report</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 100,481 modules of the 15 projects built)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This report records a build, on RIKYU compute nodes, of the Lean sources distributed on the verification page <a href="https://math.mit.edu/~drew/alpoge-anon-claude/">Verification of the Alpöge–Anonymous–Claude Lean proofs</a> by Andrew Sutherland (MIT): the sources as received on 12 December 2026, 14 tar.gz files, 225 MB in total. In the run of 2026-12-15 09:47, all 100,481 modules of the 15 projects were built without errors.</p>
 <ul>
 <li><b>The distribution consists of 15 independent Lean projects.</b> Unpacked together, the 14 archives give 15 Lake packages: <code>project-01</code> to <code>project-13</code>, <code>project-zeros</code> and <code>project-zilber-pink</code>. Each depends only on Lean v4.34.1 and the same revision of Mathlib (d13f23b7), and none depends on another. According to the verification page, they are proofs of the 41 statements published on 7 December 2026, and the modules that those proofs depend on come to 100,327 modules and 14,577,554 lines. This report built every .lean file in the libraries of each project (100,481 files, 14,588,931 lines).</li>

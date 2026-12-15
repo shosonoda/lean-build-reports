@@ -47,7 +47,10 @@
    "status": "Build succeeded (all 100,481 modules of the 15 projects built)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "cfsg",
