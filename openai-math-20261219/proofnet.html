@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openai/math 2026-12-14・19 追加分の証明ネットワーク</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;
+--border:rgba(11,11,11,.10);--s1:#257de0;--s2:#f47230;--s3:#00b894;--mute:#9a9a9a;--wash:rgba(37,125,224,.10);--code:#f1f1f1;--link:#1a62b8;
+--q0:#f1f1f1;--q1:#cce3fd;--q2:#9dc8f7;--q3:#519ced;--q4:#2370cd;--q5:#0e3d7e;--qt:#ffffff}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;
+--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--mute:#6f6f6f;
+--wash:rgba(51,140,237,.14);--code:#242424;--link:#6aaef5;--q0:#242424;--q1:#0e3d7e;--q2:#1757ac;--q3:#257de0;--q4:#6aabf1;--q5:#b6d5f8;--qt:#0b0b0b}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
+--border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--mute:#6f6f6f;--wash:rgba(51,140,237,.14);--code:#242424;--link:#6aaef5;
+--q0:#242424;--q1:#0e3d7e;--q2:#1757ac;--q3:#257de0;--q4:#6aabf1;--q5:#b6d5f8;--qt:#0b0b0b}
+*{box-sizing:border-box}
+a{color:var(--link)}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;line-height:1.3;margin:0 0 4px;font-weight:650}
+h2{font-size:19px;margin:44px 0 6px;font-weight:650}
+h3{font-size:15px;margin:0 0 2px;font-weight:650}
+p{margin:6px 0 12px}
+.sub{color:var(--ink2);font-size:13px;margin:0}
+.lead{max-width:80ch}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:14px 0}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--ink2)}
+.kpi .v{font-size:24px;font-weight:650;line-height:1.25}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--ink2);margin-left:3px}
+.kpi .d{font-size:12px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{white-space:normal;min-width:3.4em}
+th{word-break:auto-phrase}
+tr.gs>td{border-top:2px solid var(--axis)}
+.tw{overflow-x:auto}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+code.nw,td.nw{white-space:nowrap}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink2);margin:6px 0 8px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;max-width:100%;height:auto}
+svg text{fill:var(--ink2);font-size:11px;font-family:inherit}
+svg text.ink{fill:var(--ink)}
+svg text.b{fill:var(--ink);font-weight:650;font-size:12px}
+svg .tick{font-variant-numeric:tabular-nums}
+.tt{position:fixed;z-index:20;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px;
+padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.18);max-width:460px;display:none}
+.tt b{font-weight:650}
+.tt .k{color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2)}
+.heat{width:100%;table-layout:fixed}
+.heat td,.heat th{text-align:center;padding:5px 0;font-size:12px;font-variant-numeric:tabular-nums;border:2px solid var(--surface);overflow:hidden}
+.heat th:first-child{width:104px}
+.heat th{font-weight:600}
+.heat th.r{text-align:right;padding-right:6px;white-space:nowrap}
+.heat td.h0{background:var(--q0);color:var(--ink2)}.heat td.h1{background:var(--q1)}.heat td.h2{background:var(--q2)}.heat td.h3{background:var(--q3)}
+.heat td.h4{background:var(--q4);color:var(--qt)}.heat td.h5{background:var(--q5);color:var(--qt)}
+.heat td.dg{color:var(--mute)}
+.hl{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+/* 狭い画面: 列の多い表と、長い名前 (code) のある表は、列をつぶさずにカードの中で横にスクロールさせる */
+@media (max-width:700px){
+.tw>table:has(td code){min-width:520px}
+.tw>table:has(th:nth-child(6)){min-width:620px}
+.tw>table:has(th:nth-child(8)){min-width:860px}
+.tw>table.heat{min-width:470px}
+}
+
+.langbar{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:13px}
+.langbar+main{padding-top:10px}
+.langbar .ll{appearance:none;background:none;border:0;padding:2px 2px;font:inherit;color:var(--ink2);cursor:pointer}
+.langbar .ll.on{color:var(--ink);font-weight:650}
+.langbar .sw{appearance:none;position:relative;width:38px;height:22px;border-radius:11px;border:0;padding:0;background:var(--axis);cursor:pointer;flex:none}
+.langbar .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.langbar .sw[aria-checked="true"]{background:var(--s1)}
+.langbar .sw[aria-checked="true"]::after{transform:translateX(16px)}
+.langbar button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.langbar .sw::after{transition:none}}
+@media print{.langbar{display:none}}
+</style></head><body>
+<div class="langbar" role="group" aria-label="Language / 言語"><button type="button" class="ll on" data-l="ja" lang="ja">日本語</button><button type="button" class="sw" id="langsw" role="switch" aria-checked="false" aria-label="English"></button><button type="button" class="ll" data-l="en" lang="en">English</button></div>
+<main lang="ja">
+
+<h1>openai/math 2026-12-14・19 追加分の証明ネットワーク</h1>
+<p class="sub"><a href="https://github.com/openai/math">openai/math</a> に 2026 年 12 月 14 日と 19 日に追加された 8 つの主結果（コミット <code>25d68c07</code>）の Lean コードの構造です。
+モジュールの import グラフと、定理・定義の依存グラフを見ます。RIKYU でビルドしました。ビルドの記録は<a href="./">ビルドレポート</a>にあります。</p>
+
+<p class="lead" style="margin-top:16px">2 回の更新で 8 本の論文が追加されました。Lean の形式化は、6 つのファイルで 8 つの主結果を述べています。
+Beal 予想と Fermat の最終定理、ℚ 上の楕円曲線の Birch–Swinnerton-Dyer 階数予想、Tate–Shafarevich 群の有限性（ℚ 上の楕円曲線、数体上のアーベル多様体）、
+大域関数体上の BSD 公式、2 次元以下での因子の Tate 予想（有理係数と整係数）です。
+ビルドでは、この 6 ファイルの import 閉包をコンパイルしました。リポジトリの 235,180 モジュールのうち <b>20,505</b> モジュールです。このページでは、そのコードがどう組み立てられているかを見ます。</p>
+
+<div class="kpis">
+<div class="kpi"><div class="l">モジュール</div><div class="v">20,505</div><div class="d">今回の 2 回の更新で追加 18,781、以前からあるもの 1,724</div></div>
+<div class="kpi"><div class="l">Lean の行数</div><div class="v">3,050,210</div><div class="d">ソース 119 MB</div></div>
+<div class="kpi"><div class="l">import の連鎖の最長</div><div class="v">174<small>段</small></div><div class="d">モジュールの間の import は 55,401 本</div></div>
+<div class="kpi"><div class="l">コンパイル時間（モジュールの合計）</div><div class="v">65.7<small>時間</small></div><div class="d">144 コアの 1 ノードで</div></div>
+</div>
+
+<h2 id="results">1. 8 つの主結果と、そのモジュール</h2>
+<p class="lead">主結果ごとに、そのファイルが直接または間接に import するモジュール（import 閉包）が必要です。閉包の大きさは大きく違います。
+BSD 階数予想は 14,694 モジュールを必要とし、そのうち 10,672 個はほかの結果に使われません。Beal 予想は 925 モジュールです。
+関数体の 3 つの結果が必要とする 3,585 モジュールのうち、3,333 個（93%）はほかの閉包に入りません。</p>
+<div class="card"><div class="tw"><table><thead><tr><th>主結果</th><th>ファイル</th><th class="n">import 閉包のモジュール</th><th class="n">うち今回の追加</th><th class="n">この閉包だけにあるもの</th>
+<th class="n">行数</th><th class="n">深さ（段）</th><th class="n">コンパイル時間（時間）</th></tr></thead><tbody>
+<tr><td>Beal 予想</td><td><code>NumberTheory.<wbr>Beal.<wbr>GCD</code></td><td class="n">925</td><td class="n">659</td><td class="n">0</td><td class="n">176,366</td><td class="n">58</td><td class="n">2.7</td></tr>
+<tr><td>Fermat の最終定理</td><td><code>NumberTheory.<wbr>Beal.<wbr>FermatLastTheorem</code></td><td class="n">926</td><td class="n">660</td><td class="n">1</td><td class="n">176,406</td><td class="n">59</td><td class="n">2.7</td></tr>
+<tr><td>ℚ 上の楕円曲線の BSD 階数予想</td><td><code>NumberTheory.<wbr>BSD.<wbr>WeakBSD</code></td><td class="n">14,694</td><td class="n">14,154</td><td class="n">10,672</td><td class="n">2,088,968</td><td class="n">174</td><td class="n">47.0</td></tr>
+<tr><td>ℚ 上の楕円曲線の Tate–Shafarevich 群の有限性</td><td><code>NumberTheory.<wbr>ShaFiniteness.<wbr>Comparator</code></td><td class="n">4,946</td><td class="n">4,691</td><td class="n">130</td><td class="n">632,242</td><td class="n">104</td><td class="n">17.6</td></tr>
+<tr><td>数体上のアーベル多様体の Tate–Shafarevich 群の有限性</td><td><code>NumberTheory.<wbr>ShaAV.<wbr>Comparator</code></td><td class="n">5,493</td><td class="n">5,238</td><td class="n">694</td><td class="n">694,620</td><td class="n">105</td><td class="n">19.2</td></tr>
+<tr><td>大域関数体上の BSD 公式と Ш の有限性<br>因子の Tate 予想（2 次元以下、有理係数）<br>因子の Tate 予想（2 次元以下、整係数）</td><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>Comparator</code></td><td class="n">3,585</td><td class="n">2,224</td><td class="n">3,333</td><td class="n">736,815</td><td class="n">50</td><td class="n">11.8</td></tr>
+</tbody></table></div>
+<p class="note">コンパイル時間は、閉包のモジュールの合計です。関数体の 3 つの結果は同じファイルにあります。</p></div>
+<div class="card"><h3>どの閉包がモジュールを共有しているか</h3>
+<p class="sub">各行がファイルの組（黒丸）で、棒は、ちょうどその組の閉包に入るモジュールの数です。</p>
+<div id="upset"></div></div>
+
+<h2 id="modules">2. モジュールの import グラフ</h2>
+<p class="lead">20,505 モジュールは、名前の先頭の 3 段（<code>OAI.NumberTheory.RankCircuits</code> など。このページでは先頭の <code>OAI.</code> を省いて書きます）で 44 の分野に分かれます。
+図では、円が分野、大きさがモジュール数で、線は一方の分野のモジュールがもう一方の分野のモジュールを import していることを表します。
+分野は、そのモジュールが import の連鎖の中でどれだけ深い位置にあるかの順に、左から右へ並べています。</p>
+<div class="card"><h3>分野のネットワーク</h3>
+<p class="sub">25 モジュール未満の分野は 1 つの節点にまとめています。円に触れると、その分野が import する先（青）と、import される元（橙）が分かります。
+内側の濃い円の面積（円全体に対する比）は、その分野のモジュールのうち今回の追加の割合です。</p>
+<div id="net"></div></div>
+<div class="card"><h3>分野</h3>
+<div class="tw"><table><thead><tr><th>分野</th><th class="n">モジュール</th><th class="n">うち今回の追加</th><th class="n">行数</th><th class="n">コンパイル時間（時間）</th><th class="n">深さ</th></tr></thead><tbody>
+<tr><td><code class="nw">NumberTheory.BSD.RADCOM</code></td><td class="n">6,384</td><td class="n">6,384</td><td class="n">1,016,336</td><td class="n">17.6</td><td class="n">0〜172</td></tr>
+<tr><td><code class="nw">NumberTheory.RankCircuits</code></td><td class="n">4,691</td><td class="n">4,691</td><td class="n">582,462</td><td class="n">16.5</td><td class="n">0〜144</td></tr>
+<tr><td><code class="nw">NumberTheory.EllipticRank</code></td><td class="n">2,124</td><td class="n">2,124</td><td class="n">214,770</td><td class="n">8.4</td><td class="n">0〜146</td></tr>
+<tr><td><code class="nw">NumberTheory.Transcendence</code></td><td class="n">1,930</td><td class="n">309</td><td class="n">531,676</td><td class="n">6.8</td><td class="n">0〜33</td></tr>
+<tr><td><code class="nw">AlgebraicGeometry.FunctionFieldBSD</code></td><td class="n">1,595</td><td class="n">1,595</td><td class="n">184,897</td><td class="n">4.7</td><td class="n">0〜49</td></tr>
+<tr><td><code class="nw">NumberTheory.ShaFiniteness</code></td><td class="n">1,154</td><td class="n">1,154</td><td class="n">127,341</td><td class="n">3.7</td><td class="n">0〜103</td></tr>
+<tr><td><code class="nw">NumberTheory.HeckeWeil</code></td><td class="n">840</td><td class="n">840</td><td class="n">121,578</td><td class="n">2.7</td><td class="n">0〜67</td></tr>
+<tr><td><code class="nw">NumberTheory.ShaAV</code></td><td class="n">686</td><td class="n">686</td><td class="n">74,715</td><td class="n">2.0</td><td class="n">0〜104</td></tr>
+<tr><td><code class="nw">NumberTheory.Beal</code></td><td class="n">655</td><td class="n">655</td><td class="n">98,128</td><td class="n">1.9</td><td class="n">0〜58</td></tr>
+<tr><td><code class="nw">AlgebraicGeometry.Resolution</code></td><td class="n">111</td><td class="n">111</td><td class="n">30,004</td><td class="n">0.3</td><td class="n">0〜31</td></tr>
+<tr><td><code class="nw">NumberTheory.ExtendedRiemannHypothesis</code></td><td class="n">86</td><td class="n">0</td><td class="n">11,701</td><td class="n">0.2</td><td class="n">0〜18</td></tr>
+<tr><td><code class="nw">Analysis.Nonarchimedean</code></td><td class="n">62</td><td class="n">62</td><td class="n">15,113</td><td class="n">0.2</td><td class="n">0〜11</td></tr>
+<tr><td><code class="nw">RingTheory.Frobenius</code></td><td class="n">34</td><td class="n">34</td><td class="n">9,007</td><td class="n">0.1</td><td class="n">0〜8</td></tr>
+<tr><td><code class="nw">RingTheory.LogValuation</code></td><td class="n">30</td><td class="n">26</td><td class="n">6,346</td><td class="n">0.1</td><td class="n">0〜5</td></tr>
+<tr><td>ほかの 30 分野</td><td class="n">123</td><td class="n">110</td><td class="n">26,136</td><td class="n">0.5</td><td class="n">0〜173</td></tr>
+</tbody></table></div></div>
+<div class="grid2">
+<div class="card"><h3>深さごとのモジュール数</h3>
+<p class="sub">深さ 4 段ごとのモジュール数（対数）。深さ 0 は、今回のコードのほかのモジュールを import しないモジュールです。</p>
+<div class="legend"><span><i style="background:var(--q2)"></i>全モジュール</span><span><i style="background:var(--q4)"></i>今回の追加</span></div>
+<div id="sil"></div></div>
+<div class="card"><h3>次数分布</h3>
+<p class="sub">1 つのモジュールは平均して今回のコードのモジュールを 2.7 個 import します（最大 72 個）。最も多く import されるモジュールは 109 個から import されています。</p>
+<div id="deg"></div></div>
+</div>
+<div class="card"><h3>最長の鎖に沿って</h3>
+<p class="sub">import の連鎖の最長は 174 モジュールで、<code>NumberTheory.BSD.WeakBSD</code> で終わります。曲線は、鎖の上の各モジュールが依存するモジュールの数です。</p>
+<div id="chain"></div></div>
+<div class="grid2">
+<div class="card"><h3>最も多く import されるモジュール</h3>
+<div class="tw"><table><thead><tr><th>モジュール</th><th class="n">import される数</th><th class="n">それに依存するモジュール</th><th class="n">深さ</th><th class="n">行数</th></tr></thead><tbody>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length.<wbr>Product</code></td><td class="n">109</td><td class="n">1,613</td><td class="n">8</td><td class="n">90</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Maps.<wbr>TotalTensor</code></td><td class="n">101</td><td class="n">892</td><td class="n">13</td><td class="n">130</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length.<wbr>Basic</code></td><td class="n">84</td><td class="n">2,515</td><td class="n">6</td><td class="n">300</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Geo.<wbr>Smooth.<wbr>DimensionSmooth</code></td><td class="n">77</td><td class="n">628</td><td class="n">9</td><td class="n">370</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Tensor.<wbr>Reg</code></td><td class="n">71</td><td class="n">1,481</td><td class="n">12</td><td class="n">295</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length.<wbr>Map</code></td><td class="n">66</td><td class="n">1,003</td><td class="n">11</td><td class="n">144</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Coh.<wbr>Saturation</code></td><td class="n">64</td><td class="n">1,335</td><td class="n">13</td><td class="n">391</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Slope.<wbr>BundleLaw</code></td><td class="n">60</td><td class="n">677</td><td class="n">15</td><td class="n">89</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Pencil.<wbr>Core</code></td><td class="n">59</td><td class="n">567</td><td class="n">6</td><td class="n">109</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length</code></td><td class="n">58</td><td class="n">3,556</td><td class="n">3</td><td class="n">229</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>コンパイルに最も時間のかかったモジュール</h3>
+<div class="tw"><table><thead><tr><th>モジュール</th><th class="n">時間</th><th class="n">行数</th><th class="n">それに依存するモジュール</th></tr></thead><tbody>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Et.<wbr>CohomologyComparison</code></td><td class="n">9 分 11 秒</td><td class="n">259</td><td class="n">15</td></tr>
+<tr><td><code>ArithmeticGeometry.<wbr>FunctionField.<wbr>EtaleCohomology</code></td><td class="n">7 分 42 秒</td><td class="n">129</td><td class="n">23</td></tr>
+<tr><td><code>NumberTheory.<wbr>Beal.<wbr>Pair.<wbr>Verify</code></td><td class="n">4 分 25 秒</td><td class="n">26</td><td class="n">5</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>CellularTrace.<wbr>Packet</code></td><td class="n">4 分 11 秒</td><td class="n">121</td><td class="n">6</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>PeriodRelations.<wbr>Crystalline.<wbr>ProperComparison</code></td><td class="n">4 分 07 秒</td><td class="n">425</td><td class="n">34</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Geo.<wbr>Log.<wbr>DR</code></td><td class="n">3 分 59 秒</td><td class="n">225</td><td class="n">196</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>StatementComparison.<wbr>Adic</code></td><td class="n">3 分 39 秒</td><td class="n">72</td><td class="n">9</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Deep.<wbr>Artin.<wbr>Cross</code></td><td class="n">2 分 40 秒</td><td class="n">441</td><td class="n">10</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Geo.<wbr>Log.<wbr>TheoryPairing</code></td><td class="n">2 分 32 秒</td><td class="n">177</td><td class="n">47</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>CompactSupportCohomology.<wbr>TopGeom</code></td><td class="n">2 分 26 秒</td><td class="n">130</td><td class="n">5</td></tr>
+</tbody></table></div></div>
+</div>
+
+<h2 id="consts">3. 定理と定義のグラフ</h2>
+<p class="lead">モジュールは 1 つのファイルです。その中にあるのが Lean の<b>定数</b>（定理・定義・帰納型など）です。ここでは定数を節点とし、
+A の主張か証明に B が現れるとき A → B の辺を引きます。グラフは、ビルドの直後にコンパイル済みのファイル（<code>.olean</code>）から読み取りました。
+主結果の 6 ファイルの環境には 31,771 モジュール・1,461,785 個の定数があり、そのうち今回のコードのものは 20,505 モジュール・<b>654,153</b> 個です
+（残りは Mathlib、ほかの依存パッケージ、Lean 本体）。</p>
+<div class="kpis">
+<div class="kpi"><div class="l">今回のコードに書かれた定数</div><div class="v">499,125</div><div class="d">定理 322,046・定義 136,376・帰納型など 40,703。ほかに Lean が作る補助の定数が 155,028 個</div></div>
+<div class="kpi"><div class="l">今回のコードからの参照</div><div class="v">28,879,793</div><div class="d">今回のコードの中 10,509,857、Mathlib など外へ 18,369,936（64%）</div></div>
+<div class="kpi"><div class="l">参照の連鎖の最長</div><div class="v">243<small>段</small></div><div class="d">今回のコードの中だけ。14 モジュールを通る</div></div>
+<div class="kpi"><div class="l">8 つの定理が使う公理</div><div class="v" style="font-size:19px">標準の 3 つだけ</div><div class="d">下の表を参照</div></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>定数の種類</h3>
+<p class="sub">補助の定数は、Lean が自動で作るもの（<code>_proof_1</code>・<code>match_1</code>・等式の補題など）です。「書かれたもの」はそれ以外で、
+帰納型の構成子と再帰子も、宣言の一部としてここに数えています。</p>
+<div class="tw"><table><thead><tr><th>種類</th><th class="n">書かれたもの</th><th class="n">補助</th><th class="n">計</th></tr></thead><tbody>
+<tr><td>定理</td><td class="n">322,046</td><td class="n">117,055</td><td class="n">439,101</td></tr>
+<tr><td>定義</td><td class="n">136,376</td><td class="n">37,942</td><td class="n">174,318</td></tr>
+<tr><td>帰納型</td><td class="n">12,972</td><td class="n">0</td><td class="n">12,972</td></tr>
+<tr><td>構成子</td><td class="n">14,455</td><td class="n">0</td><td class="n">14,455</td></tr>
+<tr><td>再帰子</td><td class="n">12,972</td><td class="n">0</td><td class="n">12,972</td></tr>
+<tr><td>opaque</td><td class="n">304</td><td class="n">31</td><td class="n">335</td></tr>
+<tr class="gs"><td>計</td><td class="n">499,125</td><td class="n">155,028</td><td class="n">654,153</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>分野ごと</h3>
+<p class="sub">書かれた定数の多い順に 12 分野。定理と定義は書かれたものの数で、証明項は補助の定理のものも含みます。
+「錐に入る」は、書かれた定数のうち、どれかの主結果が依存しているものの割合です。</p>
+<div class="tw"><table><thead><tr><th style="width:42%">分野</th><th class="n">定理</th><th class="n">定義</th><th class="n">補助</th><th class="n">証明項（10⁶ 節点）</th><th class="n">錐に入る（%）</th></tr></thead><tbody>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM</code></td><td class="n">113,838</td><td class="n">42,178</td><td class="n">41,695</td><td class="n">72.7</td><td class="n">75</td></tr>
+<tr><td><code>NumberTheory.<wbr>RankCircuits</code></td><td class="n">61,807</td><td class="n">29,190</td><td class="n">34,218</td><td class="n">97.7</td><td class="n">74</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence</code></td><td class="n">58,078</td><td class="n">23,296</td><td class="n">29,618</td><td class="n">44.9</td><td class="n">43</td></tr>
+<tr><td><code>NumberTheory.<wbr>EllipticRank</code></td><td class="n">22,138</td><td class="n">12,388</td><td class="n">12,859</td><td class="n">56.5</td><td class="n">80</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD</code></td><td class="n">15,114</td><td class="n">6,806</td><td class="n">8,608</td><td class="n">18.5</td><td class="n">78</td></tr>
+<tr><td><code>NumberTheory.<wbr>HeckeWeil</code></td><td class="n">12,772</td><td class="n">7,990</td><td class="n">7,849</td><td class="n">16.6</td><td class="n">64</td></tr>
+<tr><td><code>NumberTheory.<wbr>ShaFiniteness</code></td><td class="n">13,390</td><td class="n">5,033</td><td class="n">6,422</td><td class="n">12.9</td><td class="n">80</td></tr>
+<tr><td><code>NumberTheory.<wbr>Beal</code></td><td class="n">9,922</td><td class="n">4,608</td><td class="n">6,764</td><td class="n">9.0</td><td class="n">78</td></tr>
+<tr><td><code>NumberTheory.<wbr>ShaAV</code></td><td class="n">6,183</td><td class="n">2,383</td><td class="n">3,422</td><td class="n">7.9</td><td class="n">79</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>Resolution</code></td><td class="n">2,057</td><td class="n">734</td><td class="n">852</td><td class="n">3.0</td><td class="n">77</td></tr>
+<tr><td><code>Analysis.<wbr>Nonarchimedean</code></td><td class="n">1,637</td><td class="n">386</td><td class="n">743</td><td class="n">1.3</td><td class="n">60</td></tr>
+<tr><td><code>NumberTheory.<wbr>ExtendedRiemannHypothesis</code></td><td class="n">1,026</td><td class="n">319</td><td class="n">454</td><td class="n">0.7</td><td class="n">51</td></tr>
+</tbody></table></div></div>
+</div>
+
+<h3 style="margin-top:26px">8 つの主結果の依存の錐</h3>
+<p class="lead">定理の依存の錐は、その定理から参照をたどって届く全体、つまり証明が最終的に使っている定理と定義のすべてです。
+8 つの定理のどれも、依存の錐に入る公理は <code>Classical.choice</code>・<code>Quot.sound</code>・<code>propext</code> の 3 つだけでした（Lean の標準の公理。<code>sorryAx</code> も、プロジェクトが足した公理もありません）。今回のコードに書かれた定数 499,125 個のうち、少なくとも 1 つの主結果の錐に入るのは 345,821 個（69%）です。
+残りの 153,304 個（31%）は、ファイルと一緒にコンパイルされますが、8 つの証明のどれにも使われていません。</p>
+<div class="card"><div class="tw"><table><thead><tr><th style="min-width:24em">主結果</th><th class="n">錐に入る今回のコードの定理</th><th class="n">定義</th><th class="n">モジュール</th><th class="n">この錐だけにあるもの</th>
+<th class="n">外の定数（Mathlib など）</th><th class="n">うち定理</th><th class="n">深さ（段）</th><th class="n">主張の下にある今回のコードの定義</th></tr></thead><tbody>
+<tr><td>Beal 予想<br><code>BealConjecture.<wbr>beal_conjecture</code></td><td class="n">13,566</td><td class="n">5,067</td><td class="n">903</td><td class="n">0</td><td class="n">101,469</td><td class="n">80,151</td><td class="n">116</td><td class="n">1</td></tr>
+<tr><td>Fermat の最終定理<br><code>OAI.<wbr>NumberTheory.<wbr>Beal.<wbr>fermatLastTheorem</code></td><td class="n">13,567</td><td class="n">5,067</td><td class="n">904</td><td class="n">1</td><td class="n">101,470</td><td class="n">80,151</td><td class="n">117</td><td class="n">0</td></tr>
+<tr><td>ℚ 上の楕円曲線の BSD 階数予想<br><code>WeierstrassCurve.<wbr>Affine.<wbr>Rat.<wbr>weakBSD</code></td><td class="n">187,259</td><td class="n">53,451</td><td class="n">14,390</td><td class="n">195,229</td><td class="n">149,770</td><td class="n">119,216</td><td class="n">243</td><td class="n">2</td></tr>
+<tr><td>ℚ 上の楕円曲線の Tate–Shafarevich 群の有限性<br><code>WeierstrassCurve.<wbr>Affine.<wbr>Rat.<wbr>finite_tateShafarevich</code></td><td class="n">52,742</td><td class="n">20,219</td><td class="n">4,708</td><td class="n">3,383</td><td class="n">109,453</td><td class="n">86,871</td><td class="n">224</td><td class="n">4</td></tr>
+<tr><td>数体上のアーベル多様体の Tate–Shafarevich 群の有限性<br><code>SAV.<wbr>AbVar.<wbr>finite_tateShafarevich</code></td><td class="n">54,916</td><td class="n">20,801</td><td class="n">5,134</td><td class="n">7,371</td><td class="n">119,775</td><td class="n">94,233</td><td class="n">226</td><td class="n">11</td></tr>
+<tr><td>大域関数体上の BSD 公式と Ш の有限性<br><code>OAI.<wbr>ArithmeticGeometry.<wbr>FunctionField.<wbr>Comparator.<wbr>birch_swinnerton_dyer</code></td><td class="n">39,454</td><td class="n">13,157</td><td class="n">3,148</td><td class="n">15,186</td><td class="n">137,247</td><td class="n">106,791</td><td class="n">139</td><td class="n">112</td></tr>
+<tr><td>因子の Tate 予想（2 次元以下、有理係数）<br><code>OAI.<wbr>ArithmeticGeometry.<wbr>FunctionField.<wbr>Comparator.<wbr>tate_divisors_surface</code></td><td class="n">29,185</td><td class="n">9,362</td><td class="n">2,079</td><td class="n">14</td><td class="n">132,034</td><td class="n">102,439</td><td class="n">137</td><td class="n">50</td></tr>
+<tr><td>因子の Tate 予想（2 次元以下、整係数）<br><code>OAI.<wbr>ArithmeticGeometry.<wbr>FunctionField.<wbr>Comparator.<wbr>tate_divisors_surface_integral</code></td><td class="n">29,179</td><td class="n">9,357</td><td class="n">2,077</td><td class="n">3</td><td class="n">132,034</td><td class="n">102,439</td><td class="n">135</td><td class="n">47</td></tr>
+<tr class="gs"><td>8 つの和集合</td><td class="n">248,658</td><td class="n">72,431</td><td class="n">19,813</td><td class="n">-</td><td class="n">178,073</td><td class="n">141,794</td><td class="n">243</td><td class="n">-</td></tr>
+</tbody></table></div>
+<p class="note">今回のコードの個数は、補助の定数を除いたものです（外の定数はすべて数えます）。「モジュール」は、錐に入る定数を持つ今回のコードのモジュールの数です。
+「この錐だけにあるもの」は、今回のコードに書かれた定数（定理と定義以外の種類も含む）のうち、ほかの主結果の錐に入らないものの数です。「深さ」は、その定理から始まる、今回のコードの中の参照の連鎖の最長です。
+最後の列は、主張（型）だけの錐です。定理が何を述べているかを知るために読む必要のある、今回のコードの定義の数に当たります。</p>
+<details><summary>公理、主張の大きさ、錐全体の大きさ</summary>
+<div class="tw"><table><thead><tr><th>主結果</th><th>錐に入る公理</th><th class="n">主張（式の節点の数）</th><th class="n">錐の全体（定数の数）</th></tr></thead><tbody>
+<tr><td>Beal 予想</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">1</td><td class="n">128,357</td></tr>
+<tr><td>Fermat の最終定理</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">1</td><td class="n">128,359</td></tr>
+<tr><td>ℚ 上の楕円曲線の BSD 階数予想</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">21</td><td class="n">470,764</td></tr>
+<tr><td>ℚ 上の楕円曲線の Tate–Shafarevich 群の有限性</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">99</td><td class="n">210,076</td></tr>
+<tr><td>数体上のアーベル多様体の Tate–Shafarevich 群の有限性</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">119</td><td class="n">224,267</td></tr>
+<tr><td>大域関数体上の BSD 公式と Ш の有限性</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">980</td><td class="n">213,239</td></tr>
+<tr><td>因子の Tate 予想（2 次元以下、有理係数）</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">698</td><td class="n">186,717</td></tr>
+<tr><td>因子の Tate 予想（2 次元以下、整係数）</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">597</td><td class="n">186,696</td></tr>
+</tbody></table></div></details></div>
+<div class="grid2">
+<div class="card"><h3>錐どうしの重なり</h3>
+<p class="sub">各マス: 行の錐（今回のコードに書かれた定数）のうち、列の錐にも入るものの割合（%）。</p>
+<div class="tw"><table class="heat"><thead><tr><th style="width:131px"></th><th>Beal</th><th>FLT</th><th>BSD</th><th>Ш<br>楕円曲線</th><th>Ш<br>アーベル多様体</th><th>関数体 BSD</th><th>Tate ℚ</th><th>Tate ℤ</th></tr></thead><tbody><tr><th class="r">Beal</th><td class="h5 dg" title="19,872 / 19,872">100</td><td class="h5" title="19,872 / 19,872">100</td><td class="h2" title="6,397 / 19,872">32</td><td class="h2" title="6,236 / 19,872">31</td><td class="h2" title="6,236 / 19,872">31</td><td class="h1" title="4,596 / 19,872">23</td><td class="h1" title="4,596 / 19,872">23</td><td class="h1" title="4,596 / 19,872">23</td></tr>
+<tr><th class="r">FLT</th><td class="h5" title="19,872 / 19,873">&gt;99</td><td class="h5 dg" title="19,873 / 19,873">100</td><td class="h2" title="6,397 / 19,873">32</td><td class="h2" title="6,236 / 19,873">31</td><td class="h2" title="6,236 / 19,873">31</td><td class="h1" title="4,596 / 19,873">23</td><td class="h1" title="4,596 / 19,873">23</td><td class="h1" title="4,596 / 19,873">23</td></tr>
+<tr><th class="r">BSD</th><td class="h0" title="6,397 / 260,019">2</td><td class="h0" title="6,397 / 260,019">2</td><td class="h5 dg" title="260,019 / 260,019">100</td><td class="h1" title="63,745 / 260,019">25</td><td class="h1" title="62,776 / 260,019">24</td><td class="h0" title="5,426 / 260,019">2</td><td class="h0" title="5,377 / 260,019">2</td><td class="h0" title="5,377 / 260,019">2</td></tr>
+<tr><th class="r">Ш（楕円曲線）</th><td class="h1" title="6,236 / 77,930">8</td><td class="h1" title="6,236 / 77,930">8</td><td class="h4" title="63,745 / 77,930">82</td><td class="h5 dg" title="77,930 / 77,930">100</td><td class="h4" title="73,573 / 77,930">94</td><td class="h1" title="4,535 / 77,930">6</td><td class="h1" title="4,535 / 77,930">6</td><td class="h1" title="4,535 / 77,930">6</td></tr>
+<tr><th class="r">Ш（アーベル多様体）</th><td class="h1" title="6,236 / 80,949">8</td><td class="h1" title="6,236 / 80,949">8</td><td class="h4" title="62,776 / 80,949">78</td><td class="h4" title="73,573 / 80,949">91</td><td class="h5 dg" title="80,949 / 80,949">100</td><td class="h1" title="4,516 / 80,949">6</td><td class="h1" title="4,516 / 80,949">6</td><td class="h1" title="4,516 / 80,949">6</td></tr>
+<tr><th class="r">関数体 BSD</th><td class="h1" title="4,596 / 56,148">8</td><td class="h1" title="4,596 / 56,148">8</td><td class="h1" title="5,426 / 56,148">10</td><td class="h1" title="4,535 / 56,148">8</td><td class="h1" title="4,516 / 56,148">8</td><td class="h5 dg" title="56,148 / 56,148">100</td><td class="h3" title="40,913 / 56,148">73</td><td class="h3" title="40,911 / 56,148">73</td></tr>
+<tr><th class="r">Tate ℚ</th><td class="h1" title="4,596 / 41,029">11</td><td class="h1" title="4,596 / 41,029">11</td><td class="h1" title="5,377 / 41,029">13</td><td class="h1" title="4,535 / 41,029">11</td><td class="h1" title="4,516 / 41,029">11</td><td class="h5" title="40,913 / 41,029">&gt;99</td><td class="h5 dg" title="41,029 / 41,029">100</td><td class="h5" title="41,013 / 41,029">&gt;99</td></tr>
+<tr><th class="r">Tate ℤ</th><td class="h1" title="4,596 / 41,016">11</td><td class="h1" title="4,596 / 41,016">11</td><td class="h1" title="5,377 / 41,016">13</td><td class="h1" title="4,535 / 41,016">11</td><td class="h1" title="4,516 / 41,016">11</td><td class="h5" title="40,911 / 41,016">&gt;99</td><td class="h5" title="41,013 / 41,016">&gt;99</td><td class="h5 dg" title="41,016 / 41,016">100</td></tr></tbody></table></div></div>
+<div class="card"><h3>1 つの定数が、いくつの主結果に使われているか</h3>
+<p class="sub">今回のコードに書かれた定数のうち、少なくとも 1 つの錐に入るもの。</p>
+<div id="cmult"></div></div>
+</div>
+<div class="card"><h3>どの組の主結果が定数を共有しているか</h3>
+<p class="sub">各行が主結果の組（黒丸）で、棒は、今回のコードに書かれた定数のうち、ちょうどその組の錐に入るものの数です。定数の多い順に 18 組を示しています（ほかに 6 組、計 26 個）。</p>
+<div id="cupset"></div></div>
+
+<h3 style="margin-top:26px">グラフの形</h3>
+<p class="lead">ここの図は、補助の定数も含めた、今回のコードの全定数 654,153 個が対象です。</p>
+<div class="grid2">
+<div class="card"><h3>次数分布</h3>
+<p class="sub">1 つの定数は平均して、今回のコードの定数を 16.1 個、外の定数を 28.1 個参照しています。最も多く参照される定数は、54,022 個の定数から参照されています。</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>参照する数（今回のコードの中）</span><span><i style="background:var(--s2)"></i>参照される数（今回のコードの中）</span><span><i style="background:var(--s3)"></i>参照する数（Mathlib など外へ）</span></div>
+<div id="cdeg"></div></div>
+<div class="card"><h3>証明と主張の大きさ</h3>
+<p class="sub">式の節点の数（定理 439,101 個）。証明項の中央値は 219、99 パーセンタイルは 7,993、最大は 618,285 です。</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>証明項</span><span><i style="background:var(--s2)"></i>主張（型）</span></div>
+<div id="csize"></div></div>
+</div>
+<div class="card"><h3>深さごとの定数の数</h3>
+<p class="sub">深さ 3 段ごとの定数の数（対数）。深さ 0 は、今回のコードのほかの定数を参照しない定数です。</p>
+<div id="cdepth"></div></div>
+
+<h3 style="margin-top:26px">Mathlib とほかのパッケージから使っているもの</h3>
+<p class="lead">今回のコードの定数は、外の定数 42,810 個を直接参照しています。参照の数は 18,369,936 で、その 63% は Mathlib へのものです。</p>
+<div class="grid2">
+<div class="card"><h3>パッケージ別</h3>
+<p class="sub">今回のコードが直接参照しているパッケージ。1 つ目の % は、そのパッケージの定数のうち参照されているものの割合、2 つ目の % は、外への参照の全体に占める割合です。</p>
+<div class="tw"><table><thead><tr><th>パッケージ</th><th class="n">環境にある定数</th><th class="n">直接参照しているもの</th><th class="n">%</th><th class="n">参照の数</th><th class="n">%</th></tr></thead><tbody>
+<tr><td><code class="nw">Mathlib</code></td><td class="n">580,199</td><td class="n">38,422</td><td class="n">6.6</td><td class="n">11,496,841</td><td class="n">62.6</td></tr>
+<tr><td><code class="nw">Init</code></td><td class="n">66,187</td><td class="n">3,350</td><td class="n">5.1</td><td class="n">6,822,090</td><td class="n">37.1</td></tr>
+<tr><td><code class="nw">Lean</code></td><td class="n">90,335</td><td class="n">923</td><td class="n">1.0</td><td class="n">42,170</td><td class="n">0.2</td></tr>
+<tr><td><code class="nw">Batteries</code></td><td class="n">10,176</td><td class="n">61</td><td class="n">0.6</td><td class="n">5,910</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Std</code></td><td class="n">51,496</td><td class="n">47</td><td class="n">0.1</td><td class="n">2,850</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Qq</code></td><td class="n">633</td><td class="n">4</td><td class="n">0.6</td><td class="n">70</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Aesop</code></td><td class="n">6,495</td><td class="n">1</td><td class="n">0.0</td><td class="n">2</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Plausible</code></td><td class="n">618</td><td class="n">1</td><td class="n">0.2</td><td class="n">2</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">ValuedFieldTheory</code></td><td class="n">14</td><td class="n">1</td><td class="n">7.1</td><td class="n">1</td><td class="n">0.0</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>主結果ごとの、錐に入る外の定数（パッケージ別）</h3>
+<p class="sub">各主結果の依存の錐に入る、各パッケージの定数の数（直接の参照だけでなく、たどって届くすべて）。</p>
+<div class="tw"><table><thead><tr><th>主結果</th><th class="n">Mathlib</th><th class="n">Init</th><th class="n">Batteries</th><th class="n">Std</th><th class="n">Aesop</th><th class="n">Lean</th><th class="n">ValuedFieldTheory</th></tr></thead><tbody><tr><td>Beal</td><td class="n">92,688</td><td class="n">8,561</td><td class="n">216</td><td class="n">-</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>FLT</td><td class="n">92,689</td><td class="n">8,561</td><td class="n">216</td><td class="n">-</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>BSD</td><td class="n">140,461</td><td class="n">9,066</td><td class="n">234</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>Ш（楕円曲線）</td><td class="n">100,645</td><td class="n">8,586</td><td class="n">218</td><td class="n">-</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>Ш（アーベル多様体）</td><td class="n">110,964</td><td class="n">8,585</td><td class="n">217</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>関数体 BSD</td><td class="n">128,506</td><td class="n">8,496</td><td class="n">233</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td>Tate ℚ</td><td class="n">123,352</td><td class="n">8,441</td><td class="n">232</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>Tate ℤ</td><td class="n">123,352</td><td class="n">8,441</td><td class="n">232</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr></tbody></table></div></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>最も多く参照される今回のコードの定数</h3>
+<p class="sub">その定数を参照している、今回のコードの定数の数。</p>
+<div class="tw"><table><thead><tr><th>定数</th><th>種類</th><th>モジュール</th><th class="n" style="white-space:nowrap">参照元の数</th></tr></thead><tbody>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Obj.<wbr>El</code></td><td class="nw">定義</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Boot</code></td><td class="n">54,022</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet</code></td><td class="nw">帰納型</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">46,267</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet.<wbr>Ob</code></td><td class="nw">定義</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">44,798</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>fixed</code></td><td class="nw">定義</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Boot</code></td><td class="n">42,766</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Coh</code></td><td class="nw">帰納型</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Coh.<wbr>Defs</code></td><td class="n">39,452</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Scale</code></td><td class="nw">帰納型</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Scale</code></td><td class="n">31,692</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet.<wbr>Cut</code></td><td class="nw">帰納型</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">31,589</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>HMat</code></td><td class="nw">帰納型</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>HMat.<wbr>Defs</code></td><td class="n">27,690</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet.<wbr>Arr</code></td><td class="nw">帰納型</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">27,198</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>XL.<wbr>North.<wbr>instFieldQB</code></td><td class="nw">定義</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>XL.<wbr>North.<wbr>Sky</code></td><td class="n">26,698</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Coh.<wbr>C</code></td><td class="nw">定義</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Coh.<wbr>Defs</code></td><td class="n">25,480</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>KB</code></td><td class="nw">定義</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>KB</code></td><td class="n">24,768</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>最も多く参照される外の定理</h3>
+<p class="sub">その定理を直接参照している、今回のコードの定数の数。</p>
+<div class="tw"><table><thead><tr><th>定理</th><th>種類</th><th>モジュール</th><th class="n" style="white-space:nowrap">参照元の数</th></tr></thead><tbody>
+<tr><td><code>congrArg</code></td><td class="nw">定理</td><td><code>Init.<wbr>Prelude</code></td><td class="n">160,035</td></tr>
+<tr><td><code>Eq.<wbr>symm</code></td><td class="nw">定理</td><td><code>Init.<wbr>Prelude</code></td><td class="n">96,477</td></tr>
+<tr><td><code>Eq.<wbr>trans</code></td><td class="nw">定理</td><td><code>Init.<wbr>Prelude</code></td><td class="n">79,852</td></tr>
+<tr><td><code>congrFun&#x27;</code></td><td class="nw">定理</td><td><code>Init.<wbr>Prelude</code></td><td class="n">50,915</td></tr>
+<tr><td><code>of_eq_true</code></td><td class="nw">定理</td><td><code>Init.<wbr>SimpLemmas</code></td><td class="n">43,429</td></tr>
+<tr><td><code>Nat.<wbr>instNeZeroSucc</code></td><td class="nw">定理</td><td><code>Init.<wbr>Data.<wbr>Nat.<wbr>Basic</code></td><td class="n">38,362</td></tr>
+<tr><td><code>Iff.<wbr>mpr</code></td><td class="nw">定理</td><td><code>Init.<wbr>Core</code></td><td class="n">37,828</td></tr>
+<tr><td><code>eq_self</code></td><td class="nw">定理</td><td><code>Init.<wbr>SimpLemmas</code></td><td class="n">35,125</td></tr>
+<tr><td><code>congr</code></td><td class="nw">定理</td><td><code>Init.<wbr>Prelude</code></td><td class="n">34,620</td></tr>
+<tr><td><code>Nat.<wbr>instAtLeastTwoHAddOfNat</code></td><td class="nw">定理</td><td><code>Mathlib.<wbr>Data.<wbr>Nat.<wbr>Init</code></td><td class="n">33,344</td></tr>
+<tr><td><code>Iff.<wbr>mp</code></td><td class="nw">定理</td><td><code>Init.<wbr>Core</code></td><td class="n">32,622</td></tr>
+<tr><td><code>And.<wbr>left</code></td><td class="nw">定理</td><td><code>Init.<wbr>Prelude</code></td><td class="n">26,428</td></tr>
+</tbody></table></div></div>
+</div>
+<div class="card"><h3>最も大きい証明項</h3>
+<div class="tw"><table><thead><tr><th>定理</th><th>種類</th><th>モジュール</th><th class="n">証明項（節点の数）</th></tr></thead><tbody>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Igneous.<wbr>MostTiles.<wbr>ravg_approx</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Bell.<wbr>Majority</code></td><td class="n">618,285</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Dynamo.<wbr>Zoom.<wbr>Voice.<wbr>Regular.<wbr>with_price</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Dynamo.<wbr>WithPrice</code></td><td class="n">485,366</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Igneous.<wbr>Playbill.<wbr>negotiate</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Lantern.<wbr>Consortium</code></td><td class="n">376,552</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>HeckeWeil.<wbr>Flats.<wbr>Diag.<wbr>gather_cost</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>HeckeWeil.<wbr>Flats.<wbr>Diag.<wbr>Gather</code></td><td class="n">346,364</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>EC.<wbr>Model.<wbr>dx_mul</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>EC.<wbr>FiniteMetric</code></td><td class="n">328,335</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Square.<wbr>Slot.<wbr>Warm.<wbr>dual</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Lens.<wbr>Mass</code></td><td class="n">315,085</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Step.<wbr>light_good</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Lights</code></td><td class="n">290,507</td></tr>
+<tr><td><code>_private.<wbr>OAI.<wbr>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Speed.<wbr>0.<wbr>OAI.<wbr>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Recipe.<wbr>Path.<wbr>speed.<wbr>_proof_1_1</code></td><td class="nw">定理</td><td><code>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Speed</code></td><td class="n">259,148</td></tr>
+</tbody></table></div></div>
+
+<h2 id="method">方法と注意</h2>
+<div class="card"><ul class="lead" style="margin:0;padding-left:20px">
+<li>範囲は、リポジトリの目録（<code>lean/formalization.yaml</code>）が 12 月 14 日と 19 日に追加した 8 つの結果に対して挙げている 6 ファイルの、<code>OAI</code> ライブラリの中での import 閉包です。
+2 回の更新で追加されたモジュールのうち、この閉包の外にあるものは、このページに入っていません。</li>
+<li>import グラフは、ソースファイルのヘッダから読みました。深さは、そのモジュールの下にある import の連鎖の最長の段数で、今回のコードのモジュールだけを数えます（Mathlib は数えません）。</li>
+<li>定数のグラフは、ビルドのジョブの中で、コンパイル済みのファイルから抽出しました（主結果の 6 ファイルを根にして、その import 閉包の環境を読む）。
+参照は、定数の型と値（証明項）に現れる定数です。型と値の両方に現れても 1 本と数えます。互いに参照し合う定数の組（12,988 組、最大 23 個）は、深さの計算では 1 つにまとめています。</li>
+<li>公理の一覧は、定理から参照をたどって届く定数のうち、種類が公理のものです（<code>#print axioms</code> と同じ考え方）。リポジトリが各主結果に指定している許可された公理（<code>propext</code>・<code>Quot.sound</code>・<code>Classical.choice</code>）と比べました。
+Comparator による検証（主張が指定どおりであることの確認）は、この記録の範囲に入っていません。</li>
+<li>同じ名前の定数が複数のモジュールにある場合（Lean が必要になったモジュールで作る補助の定数）、最初に読んだモジュールのものとして数えています（4,238 個）。</li>
+<li>8 つの錐は、主結果のファイルごとにその import 閉包だけを読んで抽出し直したグラフ（6 個）でも計算して比べ、錐に入る定数の集合・各定数の型と値（証明項）・参照・公理が 8 つとも完全に一致することを確かめました（違いは、Lean が必要になったモジュールで作る定理（<code>eq_1</code>・<code>congr_simp</code> など。錐ごとに 6〜62 個）がどのモジュールのものとして記録されるかだけで、3 節の錐の表の「モジュール」が最大 10、今回のコードと外の内訳が最大 2 個ずれます）。</li>
+<li>時間は RIKYU でのビルド（1 ノード、Arm 144 コア）のものです。<a href="./">ビルドレポート</a>を参照してください。</li>
+</ul></div>
+
+</main>
+<template id="alt-en">
+
+<h1>Proof network of the openai/math additions of December 14 and 19, 2026</h1>
+<p class="sub">The structure of the Lean code behind the eight main results added to <a href="https://github.com/openai/math">openai/math</a> on December 14 and 19, 2026 (commit <code>25d68c07</code>):
+the import graph of the modules and the graph of theorems and definitions. Built on RIKYU; the build itself is recorded in the <a href="./">build report</a>.</p>
+
+<p class="lead" style="margin-top:16px">The two updates added eight manuscripts. The Lean formalization states eight main results in six files: Beal's conjecture and Fermat's Last Theorem,
+the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over ℚ, finiteness of Tate–Shafarevich groups (elliptic curves over ℚ; abelian varieties over number fields),
+the full BSD formula over global function fields, and the Tate conjecture for divisors in dimension at most two (rational and integral coefficients).
+The build compiled the import closure of those six files: <b>20,505</b> modules out of the 235,180 in the repository. This page looks at how that code is organized.</p>
+
+<div class="kpis">
+<div class="kpi"><div class="l">Modules</div><div class="v">20,505</div><div class="d">18,781 added in these two updates, 1,724 from earlier ones</div></div>
+<div class="kpi"><div class="l">Lines of Lean</div><div class="v">3,050,210</div><div class="d">119 MB of source</div></div>
+<div class="kpi"><div class="l">Longest chain of imports</div><div class="v">174<small>levels</small></div><div class="d">55,401 imports between the modules</div></div>
+<div class="kpi"><div class="l">Compile time, summed over modules</div><div class="v">65.7<small>h</small></div><div class="d">on one 144-core node</div></div>
+</div>
+
+<h2 id="results">1. The eight main results and their modules</h2>
+<p class="lead">Each main result needs the modules its file imports, directly or indirectly (the import closure). The closures differ greatly in size:
+the BSD rank conjecture needs 14,694 modules, of which 10,672 are used by no other result, while Beal's conjecture needs 925.
+Of the 3,585 modules needed by the three function-field results, 3,333 (93%) are in no other closure.</p>
+<div class="card"><div class="tw"><table><thead><tr><th>Main result</th><th>File</th><th class="n">Modules in the import closure</th><th class="n">of which added in these updates</th><th class="n">Only in this closure</th>
+<th class="n">Lines</th><th class="n">Depth (levels)</th><th class="n">Compile time (h)</th></tr></thead><tbody>
+<tr><td>Beal&#x27;s conjecture</td><td><code>NumberTheory.<wbr>Beal.<wbr>GCD</code></td><td class="n">925</td><td class="n">659</td><td class="n">0</td><td class="n">176,366</td><td class="n">58</td><td class="n">2.7</td></tr>
+<tr><td>Fermat&#x27;s Last Theorem</td><td><code>NumberTheory.<wbr>Beal.<wbr>FermatLastTheorem</code></td><td class="n">926</td><td class="n">660</td><td class="n">1</td><td class="n">176,406</td><td class="n">59</td><td class="n">2.7</td></tr>
+<tr><td>BSD rank conjecture for elliptic curves over ℚ</td><td><code>NumberTheory.<wbr>BSD.<wbr>WeakBSD</code></td><td class="n">14,694</td><td class="n">14,154</td><td class="n">10,672</td><td class="n">2,088,968</td><td class="n">174</td><td class="n">47.0</td></tr>
+<tr><td>Finiteness of Ш for elliptic curves over ℚ</td><td><code>NumberTheory.<wbr>ShaFiniteness.<wbr>Comparator</code></td><td class="n">4,946</td><td class="n">4,691</td><td class="n">130</td><td class="n">632,242</td><td class="n">104</td><td class="n">17.6</td></tr>
+<tr><td>Finiteness of Ш for abelian varieties over number fields</td><td><code>NumberTheory.<wbr>ShaAV.<wbr>Comparator</code></td><td class="n">5,493</td><td class="n">5,238</td><td class="n">694</td><td class="n">694,620</td><td class="n">105</td><td class="n">19.2</td></tr>
+<tr><td>Full BSD formula and finiteness of Ш over global function fields<br>Tate conjecture for divisors (dimension ≤ 2, rational coefficients)<br>Tate conjecture for divisors (dimension ≤ 2, integral coefficients)</td><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>Comparator</code></td><td class="n">3,585</td><td class="n">2,224</td><td class="n">3,333</td><td class="n">736,815</td><td class="n">50</td><td class="n">11.8</td></tr>
+</tbody></table></div>
+<p class="note">Compile time is the sum over the modules of the closure. The three function-field results are stated in the same file.</p></div>
+<div class="card"><h3>Which closures share modules</h3>
+<p class="sub">Each row is a set of files (filled dots); the bar is the number of modules that are in exactly those closures.</p>
+<div id="upset"></div></div>
+
+<h2 id="modules">2. The import graph of the modules</h2>
+<p class="lead">The 20,505 modules fall into 44 areas by name (the first three components, such as <code>OAI.NumberTheory.RankCircuits</code>; this page writes the names without the leading <code>OAI.</code>).
+In the figure each circle is an area, its size the number of modules, and a line means that modules of one area import modules of the other.
+Areas are placed from left to right by how deep their modules sit in the import chains.</p>
+<div class="card"><h3>Network of areas</h3>
+<p class="sub">Areas with fewer than 25 modules are merged into one node. Hover over a circle to see its imports (blue) and the areas that import it (orange).
+The darker inner disc covers the same fraction of the circle as the share of its modules that were added in these updates.</p>
+<div id="net"></div></div>
+<div class="card"><h3>Areas</h3>
+<div class="tw"><table><thead><tr><th>Area</th><th class="n">Modules</th><th class="n">of which added in these updates</th><th class="n">Lines</th><th class="n">Compile time (h)</th><th class="n">Depth</th></tr></thead><tbody>
+<tr><td><code class="nw">NumberTheory.BSD.RADCOM</code></td><td class="n">6,384</td><td class="n">6,384</td><td class="n">1,016,336</td><td class="n">17.6</td><td class="n">0–172</td></tr>
+<tr><td><code class="nw">NumberTheory.RankCircuits</code></td><td class="n">4,691</td><td class="n">4,691</td><td class="n">582,462</td><td class="n">16.5</td><td class="n">0–144</td></tr>
+<tr><td><code class="nw">NumberTheory.EllipticRank</code></td><td class="n">2,124</td><td class="n">2,124</td><td class="n">214,770</td><td class="n">8.4</td><td class="n">0–146</td></tr>
+<tr><td><code class="nw">NumberTheory.Transcendence</code></td><td class="n">1,930</td><td class="n">309</td><td class="n">531,676</td><td class="n">6.8</td><td class="n">0–33</td></tr>
+<tr><td><code class="nw">AlgebraicGeometry.FunctionFieldBSD</code></td><td class="n">1,595</td><td class="n">1,595</td><td class="n">184,897</td><td class="n">4.7</td><td class="n">0–49</td></tr>
+<tr><td><code class="nw">NumberTheory.ShaFiniteness</code></td><td class="n">1,154</td><td class="n">1,154</td><td class="n">127,341</td><td class="n">3.7</td><td class="n">0–103</td></tr>
+<tr><td><code class="nw">NumberTheory.HeckeWeil</code></td><td class="n">840</td><td class="n">840</td><td class="n">121,578</td><td class="n">2.7</td><td class="n">0–67</td></tr>
+<tr><td><code class="nw">NumberTheory.ShaAV</code></td><td class="n">686</td><td class="n">686</td><td class="n">74,715</td><td class="n">2.0</td><td class="n">0–104</td></tr>
+<tr><td><code class="nw">NumberTheory.Beal</code></td><td class="n">655</td><td class="n">655</td><td class="n">98,128</td><td class="n">1.9</td><td class="n">0–58</td></tr>
+<tr><td><code class="nw">AlgebraicGeometry.Resolution</code></td><td class="n">111</td><td class="n">111</td><td class="n">30,004</td><td class="n">0.3</td><td class="n">0–31</td></tr>
+<tr><td><code class="nw">NumberTheory.ExtendedRiemannHypothesis</code></td><td class="n">86</td><td class="n">0</td><td class="n">11,701</td><td class="n">0.2</td><td class="n">0–18</td></tr>
+<tr><td><code class="nw">Analysis.Nonarchimedean</code></td><td class="n">62</td><td class="n">62</td><td class="n">15,113</td><td class="n">0.2</td><td class="n">0–11</td></tr>
+<tr><td><code class="nw">RingTheory.Frobenius</code></td><td class="n">34</td><td class="n">34</td><td class="n">9,007</td><td class="n">0.1</td><td class="n">0–8</td></tr>
+<tr><td><code class="nw">RingTheory.LogValuation</code></td><td class="n">30</td><td class="n">26</td><td class="n">6,346</td><td class="n">0.1</td><td class="n">0–5</td></tr>
+<tr><td>The other 30 areas</td><td class="n">123</td><td class="n">110</td><td class="n">26,136</td><td class="n">0.5</td><td class="n">0–173</td></tr>
+</tbody></table></div></div>
+<div class="grid2">
+<div class="card"><h3>Modules by depth</h3>
+<p class="sub">Modules per 4 levels of depth (log). A module at depth 0 imports no other module of this code.</p>
+<div class="legend"><span><i style="background:var(--q2)"></i>All modules</span><span><i style="background:var(--q4)"></i>Added in these updates</span></div>
+<div id="sil"></div></div>
+<div class="card"><h3>Degree distribution</h3>
+<p class="sub">A module imports 2.7 modules of this code on average (at most 72); the most imported one is imported by 109.</p>
+<div id="deg"></div></div>
+</div>
+<div class="card"><h3>Along the longest chain</h3>
+<p class="sub">The longest chain of imports has 174 modules and ends at <code>NumberTheory.BSD.WeakBSD</code>. The curve shows how many modules each module on the chain depends on.</p>
+<div id="chain"></div></div>
+<div class="grid2">
+<div class="card"><h3>Most imported modules</h3>
+<div class="tw"><table><thead><tr><th>Module</th><th class="n">Imported by</th><th class="n">Modules that depend on it</th><th class="n">Depth</th><th class="n">Lines</th></tr></thead><tbody>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length.<wbr>Product</code></td><td class="n">109</td><td class="n">1,613</td><td class="n">8</td><td class="n">90</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Maps.<wbr>TotalTensor</code></td><td class="n">101</td><td class="n">892</td><td class="n">13</td><td class="n">130</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length.<wbr>Basic</code></td><td class="n">84</td><td class="n">2,515</td><td class="n">6</td><td class="n">300</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Geo.<wbr>Smooth.<wbr>DimensionSmooth</code></td><td class="n">77</td><td class="n">628</td><td class="n">9</td><td class="n">370</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Tensor.<wbr>Reg</code></td><td class="n">71</td><td class="n">1,481</td><td class="n">12</td><td class="n">295</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length.<wbr>Map</code></td><td class="n">66</td><td class="n">1,003</td><td class="n">11</td><td class="n">144</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Coh.<wbr>Saturation</code></td><td class="n">64</td><td class="n">1,335</td><td class="n">13</td><td class="n">391</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Slope.<wbr>BundleLaw</code></td><td class="n">60</td><td class="n">677</td><td class="n">15</td><td class="n">89</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Pencil.<wbr>Core</code></td><td class="n">59</td><td class="n">567</td><td class="n">6</td><td class="n">109</td></tr>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Length</code></td><td class="n">58</td><td class="n">3,556</td><td class="n">3</td><td class="n">229</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Modules that took longest to compile</h3>
+<div class="tw"><table><thead><tr><th>Module</th><th class="n">Time</th><th class="n">Lines</th><th class="n">Modules that depend on it</th></tr></thead><tbody>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Et.<wbr>CohomologyComparison</code></td><td class="n">9 min 11 s</td><td class="n">259</td><td class="n">15</td></tr>
+<tr><td><code>ArithmeticGeometry.<wbr>FunctionField.<wbr>EtaleCohomology</code></td><td class="n">7 min 42 s</td><td class="n">129</td><td class="n">23</td></tr>
+<tr><td><code>NumberTheory.<wbr>Beal.<wbr>Pair.<wbr>Verify</code></td><td class="n">4 min 25 s</td><td class="n">26</td><td class="n">5</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>CellularTrace.<wbr>Packet</code></td><td class="n">4 min 11 s</td><td class="n">121</td><td class="n">6</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>PeriodRelations.<wbr>Crystalline.<wbr>ProperComparison</code></td><td class="n">4 min 07 s</td><td class="n">425</td><td class="n">34</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Geo.<wbr>Log.<wbr>DR</code></td><td class="n">3 min 59 s</td><td class="n">225</td><td class="n">196</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>StatementComparison.<wbr>Adic</code></td><td class="n">3 min 39 s</td><td class="n">72</td><td class="n">9</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Deep.<wbr>Artin.<wbr>Cross</code></td><td class="n">2 min 40 s</td><td class="n">441</td><td class="n">10</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence.<wbr>Geo.<wbr>Log.<wbr>TheoryPairing</code></td><td class="n">2 min 32 s</td><td class="n">177</td><td class="n">47</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD.<wbr>CompactSupportCohomology.<wbr>TopGeom</code></td><td class="n">2 min 26 s</td><td class="n">130</td><td class="n">5</td></tr>
+</tbody></table></div></div>
+</div>
+
+<h2 id="consts">3. The graph of theorems and definitions</h2>
+<p class="lead">A module is a file. Inside the files are the <b>constants</b> of Lean: theorems, definitions, inductive types and so on. Here the nodes are the constants,
+and there is an edge A → B when the statement or the proof of A mentions B. The graph was read from the compiled files (<code>.olean</code>) right after the build:
+the environment of the six main-result files holds 1,461,785 constants in 31,771 modules, of which <b>654,153</b> constants in 20,505 modules belong to this code
+(the rest is Mathlib, the other dependency packages and Lean itself).</p>
+<div class="kpis">
+<div class="kpi"><div class="l">Constants written in this code</div><div class="v">499,125</div><div class="d">322,046 theorems, 136,376 definitions, 40,703 inductive types etc.; plus 155,028 auxiliary constants made by Lean</div></div>
+<div class="kpi"><div class="l">References from this code</div><div class="v">28,879,793</div><div class="d">10,509,857 inside this code, 18,369,936 (64%) to Mathlib etc.</div></div>
+<div class="kpi"><div class="l">Longest chain of references</div><div class="v">243<small>levels</small></div><div class="d">inside this code; it runs through 14 modules</div></div>
+<div class="kpi"><div class="l">Axioms under the eight theorems</div><div class="v" style="font-size:19px">the 3 standard ones</div><div class="d">see the table below</div></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Kinds of constants</h3>
+<p class="sub">Auxiliary constants are those Lean creates by itself (<code>_proof_1</code>, <code>match_1</code>, equation lemmas, …). “Written” is everything else;
+the constructors and the recursor of an inductive type are counted there, as parts of its declaration.</p>
+<div class="tw"><table><thead><tr><th>Kind</th><th class="n">Written</th><th class="n">Auxiliary</th><th class="n">Total</th></tr></thead><tbody>
+<tr><td>Theorems</td><td class="n">322,046</td><td class="n">117,055</td><td class="n">439,101</td></tr>
+<tr><td>Definitions</td><td class="n">136,376</td><td class="n">37,942</td><td class="n">174,318</td></tr>
+<tr><td>Inductive types</td><td class="n">12,972</td><td class="n">0</td><td class="n">12,972</td></tr>
+<tr><td>Constructors</td><td class="n">14,455</td><td class="n">0</td><td class="n">14,455</td></tr>
+<tr><td>Recursors</td><td class="n">12,972</td><td class="n">0</td><td class="n">12,972</td></tr>
+<tr><td>opaque</td><td class="n">304</td><td class="n">31</td><td class="n">335</td></tr>
+<tr class="gs"><td>Total</td><td class="n">499,125</td><td class="n">155,028</td><td class="n">654,153</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>By area</h3>
+<p class="sub">The 12 areas with the most written constants. Theorems and definitions are the written ones; proof terms include those of auxiliary theorems.
+“In a cone” is the share of the written constants that some main result depends on.</p>
+<div class="tw"><table><thead><tr><th style="width:42%">Area</th><th class="n">Theorems</th><th class="n">Definitions</th><th class="n">Auxiliary</th><th class="n">Proof terms (10⁶ nodes)</th><th class="n">In a cone (%)</th></tr></thead><tbody>
+<tr><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM</code></td><td class="n">113,838</td><td class="n">42,178</td><td class="n">41,695</td><td class="n">72.7</td><td class="n">75</td></tr>
+<tr><td><code>NumberTheory.<wbr>RankCircuits</code></td><td class="n">61,807</td><td class="n">29,190</td><td class="n">34,218</td><td class="n">97.7</td><td class="n">74</td></tr>
+<tr><td><code>NumberTheory.<wbr>Transcendence</code></td><td class="n">58,078</td><td class="n">23,296</td><td class="n">29,618</td><td class="n">44.9</td><td class="n">43</td></tr>
+<tr><td><code>NumberTheory.<wbr>EllipticRank</code></td><td class="n">22,138</td><td class="n">12,388</td><td class="n">12,859</td><td class="n">56.5</td><td class="n">80</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>FunctionFieldBSD</code></td><td class="n">15,114</td><td class="n">6,806</td><td class="n">8,608</td><td class="n">18.5</td><td class="n">78</td></tr>
+<tr><td><code>NumberTheory.<wbr>HeckeWeil</code></td><td class="n">12,772</td><td class="n">7,990</td><td class="n">7,849</td><td class="n">16.6</td><td class="n">64</td></tr>
+<tr><td><code>NumberTheory.<wbr>ShaFiniteness</code></td><td class="n">13,390</td><td class="n">5,033</td><td class="n">6,422</td><td class="n">12.9</td><td class="n">80</td></tr>
+<tr><td><code>NumberTheory.<wbr>Beal</code></td><td class="n">9,922</td><td class="n">4,608</td><td class="n">6,764</td><td class="n">9.0</td><td class="n">78</td></tr>
+<tr><td><code>NumberTheory.<wbr>ShaAV</code></td><td class="n">6,183</td><td class="n">2,383</td><td class="n">3,422</td><td class="n">7.9</td><td class="n">79</td></tr>
+<tr><td><code>AlgebraicGeometry.<wbr>Resolution</code></td><td class="n">2,057</td><td class="n">734</td><td class="n">852</td><td class="n">3.0</td><td class="n">77</td></tr>
+<tr><td><code>Analysis.<wbr>Nonarchimedean</code></td><td class="n">1,637</td><td class="n">386</td><td class="n">743</td><td class="n">1.3</td><td class="n">60</td></tr>
+<tr><td><code>NumberTheory.<wbr>ExtendedRiemannHypothesis</code></td><td class="n">1,026</td><td class="n">319</td><td class="n">454</td><td class="n">0.7</td><td class="n">51</td></tr>
+</tbody></table></div></div>
+</div>
+
+<h3 style="margin-top:26px">Dependency cones of the eight main results</h3>
+<p class="lead">The dependency cone of a theorem is everything reached from it by following references: all the theorems and definitions the proof ultimately uses.
+For each of the eight theorems, the only axioms in the dependency cone are <code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code> (the standard axioms of Lean; no <code>sorryAx</code> and no axiom added by the project). Of the 499,125 constants written in this code, 345,821 (69%) are in the cone of at least one main result;
+the other 153,304 (31%) are compiled with the files but not used by any of the eight proofs.</p>
+<div class="card"><div class="tw"><table><thead><tr><th style="min-width:24em">Main result</th><th class="n">Theorems of this code in the cone</th><th class="n">Definitions</th><th class="n">Modules</th><th class="n">Only in this cone</th>
+<th class="n">Constants outside (Mathlib etc.)</th><th class="n">of which theorems</th><th class="n">Depth (levels)</th><th class="n">Definitions of this code under the statement</th></tr></thead><tbody>
+<tr><td>Beal&#x27;s conjecture<br><code>BealConjecture.<wbr>beal_conjecture</code></td><td class="n">13,566</td><td class="n">5,067</td><td class="n">903</td><td class="n">0</td><td class="n">101,469</td><td class="n">80,151</td><td class="n">116</td><td class="n">1</td></tr>
+<tr><td>Fermat&#x27;s Last Theorem<br><code>OAI.<wbr>NumberTheory.<wbr>Beal.<wbr>fermatLastTheorem</code></td><td class="n">13,567</td><td class="n">5,067</td><td class="n">904</td><td class="n">1</td><td class="n">101,470</td><td class="n">80,151</td><td class="n">117</td><td class="n">0</td></tr>
+<tr><td>BSD rank conjecture for elliptic curves over ℚ<br><code>WeierstrassCurve.<wbr>Affine.<wbr>Rat.<wbr>weakBSD</code></td><td class="n">187,259</td><td class="n">53,451</td><td class="n">14,390</td><td class="n">195,229</td><td class="n">149,770</td><td class="n">119,216</td><td class="n">243</td><td class="n">2</td></tr>
+<tr><td>Finiteness of Ш for elliptic curves over ℚ<br><code>WeierstrassCurve.<wbr>Affine.<wbr>Rat.<wbr>finite_tateShafarevich</code></td><td class="n">52,742</td><td class="n">20,219</td><td class="n">4,708</td><td class="n">3,383</td><td class="n">109,453</td><td class="n">86,871</td><td class="n">224</td><td class="n">4</td></tr>
+<tr><td>Finiteness of Ш for abelian varieties over number fields<br><code>SAV.<wbr>AbVar.<wbr>finite_tateShafarevich</code></td><td class="n">54,916</td><td class="n">20,801</td><td class="n">5,134</td><td class="n">7,371</td><td class="n">119,775</td><td class="n">94,233</td><td class="n">226</td><td class="n">11</td></tr>
+<tr><td>Full BSD formula and finiteness of Ш over global function fields<br><code>OAI.<wbr>ArithmeticGeometry.<wbr>FunctionField.<wbr>Comparator.<wbr>birch_swinnerton_dyer</code></td><td class="n">39,454</td><td class="n">13,157</td><td class="n">3,148</td><td class="n">15,186</td><td class="n">137,247</td><td class="n">106,791</td><td class="n">139</td><td class="n">112</td></tr>
+<tr><td>Tate conjecture for divisors (dimension ≤ 2, rational coefficients)<br><code>OAI.<wbr>ArithmeticGeometry.<wbr>FunctionField.<wbr>Comparator.<wbr>tate_divisors_surface</code></td><td class="n">29,185</td><td class="n">9,362</td><td class="n">2,079</td><td class="n">14</td><td class="n">132,034</td><td class="n">102,439</td><td class="n">137</td><td class="n">50</td></tr>
+<tr><td>Tate conjecture for divisors (dimension ≤ 2, integral coefficients)<br><code>OAI.<wbr>ArithmeticGeometry.<wbr>FunctionField.<wbr>Comparator.<wbr>tate_divisors_surface_integral</code></td><td class="n">29,179</td><td class="n">9,357</td><td class="n">2,077</td><td class="n">3</td><td class="n">132,034</td><td class="n">102,439</td><td class="n">135</td><td class="n">47</td></tr>
+<tr class="gs"><td>Union of the eight</td><td class="n">248,658</td><td class="n">72,431</td><td class="n">19,813</td><td class="n">-</td><td class="n">178,073</td><td class="n">141,794</td><td class="n">243</td><td class="n">-</td></tr>
+</tbody></table></div>
+<p class="note">Counts for this code exclude auxiliary constants; constants outside are counted in full. “Modules” are the modules of this code with a constant in the cone.
+“Only in this cone” counts the written constants of this code (of every kind, not only theorems and definitions) that are in the cone of no other main result. “Depth” is the longest chain of references inside this code that starts at the theorem.
+The last column is the cone of the statement alone (its type): the definitions of this code one has to read to know what the theorem says.</p>
+<details><summary>Axioms, size of the statement, and size of the whole cone</summary>
+<div class="tw"><table><thead><tr><th>Main result</th><th>Axioms in the cone</th><th class="n">Statement (expression nodes)</th><th class="n">Whole cone (constants)</th></tr></thead><tbody>
+<tr><td>Beal&#x27;s conjecture</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">1</td><td class="n">128,357</td></tr>
+<tr><td>Fermat&#x27;s Last Theorem</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">1</td><td class="n">128,359</td></tr>
+<tr><td>BSD rank conjecture for elliptic curves over ℚ</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">21</td><td class="n">470,764</td></tr>
+<tr><td>Finiteness of Ш for elliptic curves over ℚ</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">99</td><td class="n">210,076</td></tr>
+<tr><td>Finiteness of Ш for abelian varieties over number fields</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">119</td><td class="n">224,267</td></tr>
+<tr><td>Full BSD formula and finiteness of Ш over global function fields</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">980</td><td class="n">213,239</td></tr>
+<tr><td>Tate conjecture for divisors (dimension ≤ 2, rational coefficients)</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">698</td><td class="n">186,717</td></tr>
+<tr><td>Tate conjecture for divisors (dimension ≤ 2, integral coefficients)</td><td><code class="nw">Classical.choice</code> <code class="nw">Quot.sound</code> <code class="nw">propext</code></td><td class="n">597</td><td class="n">186,696</td></tr>
+</tbody></table></div></details></div>
+<div class="grid2">
+<div class="card"><h3>How much the cones overlap</h3>
+<p class="sub">Each cell: the share (%) of the row's cone (written constants of this code) that is also in the column's cone.</p>
+<div class="tw"><table class="heat"><thead><tr><th style="width:58px"></th><th>Beal</th><th>FLT</th><th>BSD</th><th>Ш (EC)</th><th>Ш (AV)</th><th>FF BSD</th><th>Tate ℚ</th><th>Tate ℤ</th></tr></thead><tbody><tr><th class="r">Beal</th><td class="h5 dg" title="19,872 / 19,872">100</td><td class="h5" title="19,872 / 19,872">100</td><td class="h2" title="6,397 / 19,872">32</td><td class="h2" title="6,236 / 19,872">31</td><td class="h2" title="6,236 / 19,872">31</td><td class="h1" title="4,596 / 19,872">23</td><td class="h1" title="4,596 / 19,872">23</td><td class="h1" title="4,596 / 19,872">23</td></tr>
+<tr><th class="r">FLT</th><td class="h5" title="19,872 / 19,873">&gt;99</td><td class="h5 dg" title="19,873 / 19,873">100</td><td class="h2" title="6,397 / 19,873">32</td><td class="h2" title="6,236 / 19,873">31</td><td class="h2" title="6,236 / 19,873">31</td><td class="h1" title="4,596 / 19,873">23</td><td class="h1" title="4,596 / 19,873">23</td><td class="h1" title="4,596 / 19,873">23</td></tr>
+<tr><th class="r">BSD</th><td class="h0" title="6,397 / 260,019">2</td><td class="h0" title="6,397 / 260,019">2</td><td class="h5 dg" title="260,019 / 260,019">100</td><td class="h1" title="63,745 / 260,019">25</td><td class="h1" title="62,776 / 260,019">24</td><td class="h0" title="5,426 / 260,019">2</td><td class="h0" title="5,377 / 260,019">2</td><td class="h0" title="5,377 / 260,019">2</td></tr>
+<tr><th class="r">Ш (EC)</th><td class="h1" title="6,236 / 77,930">8</td><td class="h1" title="6,236 / 77,930">8</td><td class="h4" title="63,745 / 77,930">82</td><td class="h5 dg" title="77,930 / 77,930">100</td><td class="h4" title="73,573 / 77,930">94</td><td class="h1" title="4,535 / 77,930">6</td><td class="h1" title="4,535 / 77,930">6</td><td class="h1" title="4,535 / 77,930">6</td></tr>
+<tr><th class="r">Ш (AV)</th><td class="h1" title="6,236 / 80,949">8</td><td class="h1" title="6,236 / 80,949">8</td><td class="h4" title="62,776 / 80,949">78</td><td class="h4" title="73,573 / 80,949">91</td><td class="h5 dg" title="80,949 / 80,949">100</td><td class="h1" title="4,516 / 80,949">6</td><td class="h1" title="4,516 / 80,949">6</td><td class="h1" title="4,516 / 80,949">6</td></tr>
+<tr><th class="r">FF BSD</th><td class="h1" title="4,596 / 56,148">8</td><td class="h1" title="4,596 / 56,148">8</td><td class="h1" title="5,426 / 56,148">10</td><td class="h1" title="4,535 / 56,148">8</td><td class="h1" title="4,516 / 56,148">8</td><td class="h5 dg" title="56,148 / 56,148">100</td><td class="h3" title="40,913 / 56,148">73</td><td class="h3" title="40,911 / 56,148">73</td></tr>
+<tr><th class="r">Tate ℚ</th><td class="h1" title="4,596 / 41,029">11</td><td class="h1" title="4,596 / 41,029">11</td><td class="h1" title="5,377 / 41,029">13</td><td class="h1" title="4,535 / 41,029">11</td><td class="h1" title="4,516 / 41,029">11</td><td class="h5" title="40,913 / 41,029">&gt;99</td><td class="h5 dg" title="41,029 / 41,029">100</td><td class="h5" title="41,013 / 41,029">&gt;99</td></tr>
+<tr><th class="r">Tate ℤ</th><td class="h1" title="4,596 / 41,016">11</td><td class="h1" title="4,596 / 41,016">11</td><td class="h1" title="5,377 / 41,016">13</td><td class="h1" title="4,535 / 41,016">11</td><td class="h1" title="4,516 / 41,016">11</td><td class="h5" title="40,911 / 41,016">&gt;99</td><td class="h5" title="41,013 / 41,016">&gt;99</td><td class="h5 dg" title="41,016 / 41,016">100</td></tr></tbody></table></div></div>
+<div class="card"><h3>By how many main results a constant is used</h3>
+<p class="sub">Constants written in this code that are in at least one cone.</p>
+<div id="cmult"></div></div>
+</div>
+<div class="card"><h3>Which sets of main results share constants</h3>
+<p class="sub">Each row is a set of main results (filled dots); the bar is the number of written constants of this code that are in exactly those cones. Shown: the 18 largest sets. Not shown: 6 other sets with 26 constants in all.</p>
+<div id="cupset"></div></div>
+
+<h3 style="margin-top:26px">Shape of the graph</h3>
+<p class="lead">The figures in this part cover all 654,153 constants of this code, auxiliary ones included.</p>
+<div class="grid2">
+<div class="card"><h3>Degree distribution</h3>
+<p class="sub">A constant refers to 16.1 constants of this code and 28.1 outside on average. The most referenced one is referenced by 54,022 constants.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>References made (inside this code)</span><span><i style="background:var(--s2)"></i>Times referenced (inside this code)</span><span><i style="background:var(--s3)"></i>References made (to Mathlib etc.)</span></div>
+<div id="cdeg"></div></div>
+<div class="card"><h3>Size of proofs and statements</h3>
+<p class="sub">Number of nodes of the expression, for the 439,101 theorems. The median proof term has 219 nodes, the 99th percentile 7,993, the largest 618,285.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>Proof term</span><span><i style="background:var(--s2)"></i>Statement (type)</span></div>
+<div id="csize"></div></div>
+</div>
+<div class="card"><h3>Constants by depth</h3>
+<p class="sub">Constants per 3 levels of depth (log). Depth 0 is a constant that refers to nothing else in this code.</p>
+<div id="cdepth"></div></div>
+
+<h3 style="margin-top:26px">What is used from Mathlib and the other packages</h3>
+<p class="lead">The constants of this code refer directly to 42,810 distinct constants outside it, with 18,369,936 references; 63% of these references go to Mathlib.</p>
+<div class="grid2">
+<div class="card"><h3>By package</h3>
+<p class="sub">Packages this code refers to directly. The first % is the share of the package's constants that are referenced; the second is the share of all references to outside.</p>
+<div class="tw"><table><thead><tr><th>Package</th><th class="n">Constants in the environment</th><th class="n">Referenced directly</th><th class="n">%</th><th class="n">References</th><th class="n">%</th></tr></thead><tbody>
+<tr><td><code class="nw">Mathlib</code></td><td class="n">580,199</td><td class="n">38,422</td><td class="n">6.6</td><td class="n">11,496,841</td><td class="n">62.6</td></tr>
+<tr><td><code class="nw">Init</code></td><td class="n">66,187</td><td class="n">3,350</td><td class="n">5.1</td><td class="n">6,822,090</td><td class="n">37.1</td></tr>
+<tr><td><code class="nw">Lean</code></td><td class="n">90,335</td><td class="n">923</td><td class="n">1.0</td><td class="n">42,170</td><td class="n">0.2</td></tr>
+<tr><td><code class="nw">Batteries</code></td><td class="n">10,176</td><td class="n">61</td><td class="n">0.6</td><td class="n">5,910</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Std</code></td><td class="n">51,496</td><td class="n">47</td><td class="n">0.1</td><td class="n">2,850</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Qq</code></td><td class="n">633</td><td class="n">4</td><td class="n">0.6</td><td class="n">70</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Aesop</code></td><td class="n">6,495</td><td class="n">1</td><td class="n">0.0</td><td class="n">2</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">Plausible</code></td><td class="n">618</td><td class="n">1</td><td class="n">0.2</td><td class="n">2</td><td class="n">0.0</td></tr>
+<tr><td><code class="nw">ValuedFieldTheory</code></td><td class="n">14</td><td class="n">1</td><td class="n">7.1</td><td class="n">1</td><td class="n">0.0</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Constants outside this code in each cone, by package</h3>
+<p class="sub">Number of constants of each package in the dependency cone of each main result (everything reached, not only what is referenced directly).</p>
+<div class="tw"><table><thead><tr><th>Main result</th><th class="n">Mathlib</th><th class="n">Init</th><th class="n">Batteries</th><th class="n">Std</th><th class="n">Aesop</th><th class="n">Lean</th><th class="n">ValuedFieldTheory</th></tr></thead><tbody><tr><td>Beal</td><td class="n">92,688</td><td class="n">8,561</td><td class="n">216</td><td class="n">-</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>FLT</td><td class="n">92,689</td><td class="n">8,561</td><td class="n">216</td><td class="n">-</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>BSD</td><td class="n">140,461</td><td class="n">9,066</td><td class="n">234</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>Ш (EC)</td><td class="n">100,645</td><td class="n">8,586</td><td class="n">218</td><td class="n">-</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>Ш (AV)</td><td class="n">110,964</td><td class="n">8,585</td><td class="n">217</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>FF BSD</td><td class="n">128,506</td><td class="n">8,496</td><td class="n">233</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td>Tate ℚ</td><td class="n">123,352</td><td class="n">8,441</td><td class="n">232</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr>
+<tr><td>Tate ℤ</td><td class="n">123,352</td><td class="n">8,441</td><td class="n">232</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">-</td></tr></tbody></table></div></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Most referenced constants of this code</h3>
+<p class="sub">The number of constants of this code that refer to it.</p>
+<div class="tw"><table><thead><tr><th>Constant</th><th>Kind</th><th>Module</th><th class="n" style="white-space:nowrap">Referenced by</th></tr></thead><tbody>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Obj.<wbr>El</code></td><td class="nw">def</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Boot</code></td><td class="n">54,022</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet</code></td><td class="nw">inductive</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">46,267</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet.<wbr>Ob</code></td><td class="nw">def</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">44,798</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>fixed</code></td><td class="nw">def</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Boot</code></td><td class="n">42,766</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Coh</code></td><td class="nw">inductive</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Coh.<wbr>Defs</code></td><td class="n">39,452</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Scale</code></td><td class="nw">inductive</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>NSA.<wbr>Scale</code></td><td class="n">31,692</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet.<wbr>Cut</code></td><td class="nw">inductive</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">31,589</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>HMat</code></td><td class="nw">inductive</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>HMat.<wbr>Defs</code></td><td class="n">27,690</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Sheet.<wbr>Arr</code></td><td class="nw">inductive</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Cat.<wbr>Defs</code></td><td class="n">27,198</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>XL.<wbr>North.<wbr>instFieldQB</code></td><td class="nw">def</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>XL.<wbr>North.<wbr>Sky</code></td><td class="n">26,698</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>Coh.<wbr>C</code></td><td class="nw">def</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>C03.<wbr>Coh.<wbr>Defs</code></td><td class="n">25,480</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>KB</code></td><td class="nw">def</td><td><code>NumberTheory.<wbr>BSD.<wbr>RADCOM.<wbr>KB</code></td><td class="n">24,768</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3>Most referenced theorems outside this code</h3>
+<p class="sub">The number of constants of this code that refer to it directly.</p>
+<div class="tw"><table><thead><tr><th>Theorem</th><th>Kind</th><th>Module</th><th class="n" style="white-space:nowrap">Referenced by</th></tr></thead><tbody>
+<tr><td><code>congrArg</code></td><td class="nw">thm</td><td><code>Init.<wbr>Prelude</code></td><td class="n">160,035</td></tr>
+<tr><td><code>Eq.<wbr>symm</code></td><td class="nw">thm</td><td><code>Init.<wbr>Prelude</code></td><td class="n">96,477</td></tr>
+<tr><td><code>Eq.<wbr>trans</code></td><td class="nw">thm</td><td><code>Init.<wbr>Prelude</code></td><td class="n">79,852</td></tr>
+<tr><td><code>congrFun&#x27;</code></td><td class="nw">thm</td><td><code>Init.<wbr>Prelude</code></td><td class="n">50,915</td></tr>
+<tr><td><code>of_eq_true</code></td><td class="nw">thm</td><td><code>Init.<wbr>SimpLemmas</code></td><td class="n">43,429</td></tr>
+<tr><td><code>Nat.<wbr>instNeZeroSucc</code></td><td class="nw">thm</td><td><code>Init.<wbr>Data.<wbr>Nat.<wbr>Basic</code></td><td class="n">38,362</td></tr>
+<tr><td><code>Iff.<wbr>mpr</code></td><td class="nw">thm</td><td><code>Init.<wbr>Core</code></td><td class="n">37,828</td></tr>
+<tr><td><code>eq_self</code></td><td class="nw">thm</td><td><code>Init.<wbr>SimpLemmas</code></td><td class="n">35,125</td></tr>
+<tr><td><code>congr</code></td><td class="nw">thm</td><td><code>Init.<wbr>Prelude</code></td><td class="n">34,620</td></tr>
+<tr><td><code>Nat.<wbr>instAtLeastTwoHAddOfNat</code></td><td class="nw">thm</td><td><code>Mathlib.<wbr>Data.<wbr>Nat.<wbr>Init</code></td><td class="n">33,344</td></tr>
+<tr><td><code>Iff.<wbr>mp</code></td><td class="nw">thm</td><td><code>Init.<wbr>Core</code></td><td class="n">32,622</td></tr>
+<tr><td><code>And.<wbr>left</code></td><td class="nw">thm</td><td><code>Init.<wbr>Prelude</code></td><td class="n">26,428</td></tr>
+</tbody></table></div></div>
+</div>
+<div class="card"><h3>Largest proof terms</h3>
+<div class="tw"><table><thead><tr><th>Theorem</th><th>Kind</th><th>Module</th><th class="n">Proof term (nodes)</th></tr></thead><tbody>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Igneous.<wbr>MostTiles.<wbr>ravg_approx</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Bell.<wbr>Majority</code></td><td class="n">618,285</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Dynamo.<wbr>Zoom.<wbr>Voice.<wbr>Regular.<wbr>with_price</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Dynamo.<wbr>WithPrice</code></td><td class="n">485,366</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Igneous.<wbr>Playbill.<wbr>negotiate</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Lantern.<wbr>Consortium</code></td><td class="n">376,552</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>HeckeWeil.<wbr>Flats.<wbr>Diag.<wbr>gather_cost</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>HeckeWeil.<wbr>Flats.<wbr>Diag.<wbr>Gather</code></td><td class="n">346,364</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>EC.<wbr>Model.<wbr>dx_mul</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>EC.<wbr>FiniteMetric</code></td><td class="n">328,335</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>RankCircuits.<wbr>Square.<wbr>Slot.<wbr>Warm.<wbr>dual</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>RankCircuits.<wbr>Lens.<wbr>Mass</code></td><td class="n">315,085</td></tr>
+<tr><td><code>OAI.<wbr>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Step.<wbr>light_good</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Lights</code></td><td class="n">290,507</td></tr>
+<tr><td><code>_private.<wbr>OAI.<wbr>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Speed.<wbr>0.<wbr>OAI.<wbr>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Recipe.<wbr>Path.<wbr>speed.<wbr>_proof_1_1</code></td><td class="nw">thm</td><td><code>NumberTheory.<wbr>EllipticRank.<wbr>Geo.<wbr>Speed</code></td><td class="n">259,148</td></tr>
+</tbody></table></div></div>
+
+<h2 id="method">Method and notes</h2>
+<div class="card"><ul class="lead" style="margin:0;padding-left:20px">
+<li>The scope is the import closure, inside the repository's <code>OAI</code> library, of the six files that the repository's catalog (<code>lean/formalization.yaml</code>) lists for the eight results added on December 14 and 19.
+Of the modules added by the two updates, those outside this closure are not part of this page.</li>
+<li>The import graph was read from the headers of the source files; depth is the length of the longest chain of imports below a module, counting only modules of this code (not Mathlib).</li>
+<li>The graph of constants was extracted from the compiled files inside the build job (the six main-result files are the roots; the environment of their import closure is read).
+A reference is a constant that occurs in the type or the value (proof term) of another; one that occurs in both counts once. Groups of mutually referring constants (12,988 groups, the largest with 23) are merged when depth is computed.</li>
+<li>The list of axioms is the set of constants of kind “axiom” reached from the theorem by following references (the same idea as <code>#print axioms</code>). It was compared with the permitted axioms the repository specifies for each main result (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>).
+Verification with Comparator (checking that the statements are the specified ones) is outside the scope of this record.</li>
+<li>When constants with the same name exist in several modules (auxiliary constants that Lean creates in the module that first needs them), they are counted as belonging to the module read first (4,238 constants).</li>
+<li>As a cross-check, each cone was also computed from a separate extraction that reads only the import closure of that result’s file (6 extractions): all eight cones have exactly the same constants, with the same types, values (proof terms), references and axioms; the only difference is the module to which theorems that Lean generates in whichever module first needs them (<code>eq_1</code>, <code>congr_simp</code> and the like; 6–62 per cone) are attributed, which changes the “Modules” column of the cone table in section 3 by at most 10 and the split between this code and outside by at most 2 constants.</li>
+<li>Times are from the build on RIKYU (one node, 144 Arm cores); see the <a href="./">build report</a>.</li>
+</ul></div>
+
+</template>
+<div class="tt" id="tt"></div>
+<script type="application/json" id="data-ja">{"net":{"w":1160,"h":411,"nodes":[{"id":"OAI.NumberTheory.BSD.RADCOM","label":"NumberTheory.BSD.RADCOM","n":6384,"lines":1016336,"new":6384,"wall":63443.7,"d0":0,"d1":172,"dm":19.2,"r":44.0,"x":689.8,"y":224.5},{"id":"OAI.NumberTheory.RankCircuits","label":"NumberTheory.RankCircuits","n":4691,"lines":582462,"new":4691,"wall":59271.8,"d0":0,"d1":144,"dm":40.3,"r":38.6,"x":971.4,"y":224.5},{"id":"OAI.NumberTheory.EllipticRank","label":"NumberTheory.EllipticRank","n":2124,"lines":214770,"new":2124,"wall":30092.1,"d0":0,"d1":146,"dm":50.3,"r":27.9,"x":1073.2,"y":117.5},{"id":"OAI.NumberTheory.Transcendence","label":"NumberTheory.Transcendence","n":1930,"lines":531676,"new":309,"wall":24427.1,"d0":0,"d1":33,"dm":8.7,"r":26.9,"x":386.0,"y":224.5},{"id":"OAI.AlgebraicGeometry.FunctionFieldBSD","label":"AlgebraicGeometry.FunctionFieldBSD","n":1595,"lines":184897,"new":1595,"wall":16908.6,"d0":0,"d1":49,"dm":18.5,"r":25.0,"x":611.8,"y":114.5},{"id":"OAI.NumberTheory.ShaFiniteness","label":"NumberTheory.ShaFiniteness","n":1154,"lines":127341,"new":1154,"wall":13305.0,"d0":0,"d1":103,"dm":32.7,"r":22.2,"x":879.8,"y":122.5},{"id":"OAI.NumberTheory.HeckeWeil","label":"NumberTheory.HeckeWeil","n":840,"lines":121578,"new":840,"wall":9547.4,"d0":0,"d1":67,"dm":18.0,"r":19.8,"x":570.9,"y":289.5},{"id":"OAI.NumberTheory.ShaAV","label":"NumberTheory.ShaAV","n":686,"lines":74715,"new":686,"wall":7296.7,"d0":0,"d1":104,"dm":18.9,"r":18.5,"x":651.9,"y":30.5},{"id":"OAI.NumberTheory.Beal","label":"NumberTheory.Beal","n":655,"lines":98128,"new":655,"wall":7013.8,"d0":0,"d1":58,"dm":19.9,"r":18.2,"x":733.1,"y":328.5},{"id":"OAI.AlgebraicGeometry.Resolution","label":"AlgebraicGeometry.Resolution","n":111,"lines":30004,"new":111,"wall":1241.2,"d0":0,"d1":31,"dm":9.1,"r":11.0,"x":426.7,"y":87.5},{"id":"OAI.NumberTheory.ExtendedRiemannHypothesis","label":"NumberTheory.ExtendedRiemannHypothesis","n":86,"lines":11701,"new":0,"wall":838.7,"d0":0,"d1":18,"dm":7.7,"r":10.4,"x":333.7,"y":302.5},{"id":"OAI.Analysis.Nonarchimedean","label":"Analysis.Nonarchimedean","n":62,"lines":15113,"new":62,"wall":667.1,"d0":0,"d1":11,"dm":4.3,"r":9.7,"x":200.4,"y":87.5},{"id":"OAI.RingTheory.Frobenius","label":"RingTheory.Frobenius","n":34,"lines":9007,"new":34,"wall":329.8,"d0":0,"d1":8,"dm":3.3,"r":8.8,"x":143.2,"y":146.5},{"id":"OAI.RingTheory.LogValuation","label":"RingTheory.LogValuation","n":30,"lines":6346,"new":26,"wall":301.6,"d0":0,"d1":5,"dm":2.3,"r":8.6,"x":80.5,"y":48.5},{"id":"*","label":"その他（30 分野）","n":123,"lines":26136,"new":110,"wall":1887.5,"d0":0,"d1":173,"dm":6.3,"r":11.3,"x":275.1,"y":149.5}],"edges":[["OAI.AlgebraicGeometry.FunctionFieldBSD","OAI.NumberTheory.Transcendence",1423],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.RankCircuits",687],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.HeckeWeil",418],["OAI.NumberTheory.ShaAV","OAI.NumberTheory.ShaFiniteness",240],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.RankCircuits",230],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.RankCircuits",188],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.ShaFiniteness",124],["OAI.AlgebraicGeometry.Resolution","*",94],["OAI.NumberTheory.ExtendedRiemannHypothesis","OAI.NumberTheory.Transcendence",76],["OAI.NumberTheory.RankCircuits","OAI.NumberTheory.EllipticRank",71],["OAI.AlgebraicGeometry.Resolution","OAI.RingTheory.Frobenius",66],["OAI.AlgebraicGeometry.Resolution","OAI.Analysis.Nonarchimedean",63],["OAI.NumberTheory.HeckeWeil","OAI.NumberTheory.Transcendence",61],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.EllipticRank",53],["OAI.NumberTheory.Beal","OAI.NumberTheory.Transcendence",49],["OAI.NumberTheory.RankCircuits","*",45],["OAI.AlgebraicGeometry.Resolution","OAI.RingTheory.LogValuation",34],["OAI.NumberTheory.RankCircuits","OAI.NumberTheory.Transcendence",33],["OAI.NumberTheory.Beal","OAI.NumberTheory.ExtendedRiemannHypothesis",32],["*","OAI.NumberTheory.ShaFiniteness",30],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.HeckeWeil",30],["OAI.NumberTheory.ShaAV","OAI.NumberTheory.RankCircuits",29],["OAI.NumberTheory.BSD.RADCOM","*",28],["OAI.NumberTheory.RankCircuits","OAI.NumberTheory.ExtendedRiemannHypothesis",24],["OAI.Analysis.Nonarchimedean","OAI.RingTheory.Frobenius",20],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.ExtendedRiemannHypothesis",19],["OAI.AlgebraicGeometry.FunctionFieldBSD","*",17],["OAI.NumberTheory.HeckeWeil","OAI.NumberTheory.ExtendedRiemannHypothesis",15],["OAI.RingTheory.LogValuation","*",14],["OAI.NumberTheory.Beal","*",11],["OAI.AlgebraicGeometry.FunctionFieldBSD","OAI.RingTheory.Frobenius",10],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.Transcendence",10],["OAI.RingTheory.Frobenius","*",10],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.EllipticRank",9],["OAI.RingTheory.LogValuation","OAI.RingTheory.Frobenius",8],["*","OAI.Analysis.Nonarchimedean",8],["OAI.RingTheory.Frobenius","OAI.Analysis.Nonarchimedean",7],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.Transcendence",6],["OAI.NumberTheory.EllipticRank","*",5],["OAI.NumberTheory.ShaFiniteness","*",5],["*","OAI.AlgebraicGeometry.FunctionFieldBSD",4],["OAI.NumberTheory.ShaAV","OAI.NumberTheory.HeckeWeil",4],["OAI.NumberTheory.Transcendence","*",4],["*","OAI.NumberTheory.EllipticRank",4],["OAI.NumberTheory.HeckeWeil","*",4],["OAI.Analysis.Nonarchimedean","*",4],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.ExtendedRiemannHypothesis",3],["*","OAI.NumberTheory.RankCircuits",3],["*","OAI.RingTheory.Frobenius",3],["OAI.Analysis.Nonarchimedean","OAI.RingTheory.LogValuation",2],["OAI.NumberTheory.ShaAV","*",2],["OAI.AlgebraicGeometry.FunctionFieldBSD","OAI.AlgebraicGeometry.Resolution",1],["*","OAI.NumberTheory.Beal",1],["*","OAI.NumberTheory.BSD.RADCOM",1],["*","OAI.NumberTheory.Transcendence",1],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.HeckeWeil",1],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.Transcendence",1]]},"sil":{"bin":4,"tot":[2193,2073,2067,2037,1734,1810,1801,1387,751,510,411,419,417,283,191,137,313,297,243,229,167,147,175,184,154,107,81,60,27,22,9,13,7,9,4,5,4,5,4,4,4,4,4,2],"new":[1659,1630,1724,1803,1615,1766,1794,1387,751,510,411,419,417,283,191,137,313,297,243,229,167,147,175,184,154,107,81,60,27,22,9,13,7,9,4,5,4,5,4,4,4,4,4,2],"len":174},"deg":{"out":[[1,0.9705437698122409],[2,0.6797366495976591],[3,0.3895147524993904],[4,0.2150207266520361],[6,0.08080955864423311],[7,0.054279444038039505],[10,0.018141916605705924],[13,0.006388685686417947],[18,0.0023408924652523777],[24,0.0016093635698610094],[32,0.0013655206047305535],[42,0.0012679834186783711],[56,0.0011216776396000975]],"in":[[1,0.9997561570348695],[2,0.5077298219946355],[3,0.30495001219214823],[4,0.19522067788344305],[6,0.0936356986100951],[7,0.06993416239941477],[10,0.035698610095098754],[13,0.02165325530358449],[18,0.01102170202389661],[24,0.006193611314313582],[32,0.00243842965130456],[42,0.0011216776396000975],[56,0.0005364545232870031],[75,0.0001950743721043648],[100,9.75371860521824e-05]]},"chain":[1,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,43,44,45,47,48,52,55,56,57,60,61,62,63,66,67,68,69,70,71,72,73,74,76,77,78,82,83,84,85,90,91,121,122,123,125,126,127,128,131,132,133,134,137,182,201,224,283,303,304,305,319,322,329,354,355,356,357,359,361,362,366,428,429,430,432,439,442,452,453,455,457,462,463,464,465,466,468,469,470,471,473,474,479,480,481,484,485,490,491,492,496,531,532,533,534,536,537,542,543,544,547,548,549,550,593,594,595,597,598,613,614,615,616,617,618,620,622,629,630,631,632,633,634,635,639,640,641,648,2079,6186,7462,8134,8703,9043,9258,9442,9960,10244,10532,10788,11019,11417,11690,12007,12186,12479,12822,13151,13432,13671,13869,14057,14265,14500,14598,14599,14694],"upset":{"cols":["Beal","FLT","BSD","Ш（楕円曲線）","Ш（アーベル多様体）","関数体"],"rows":[{"ps":[2],"n":10672,"lines":1534288,"h":32.41},{"ps":[2,3,4],"n":3699,"lines":457745,"h":13.64},{"ps":[5],"n":3333,"lines":656749,"h":11.04},{"ps":[3,4],"n":921,"lines":101916,"h":3.02},{"ps":[0,1],"n":729,"lines":112382,"h":2.16},{"ps":[4],"n":694,"lines":76961,"h":2.05},{"ps":[3],"n":130,"lines":12625,"h":0.4},{"ps":[0,1,2,3,4,5],"n":122,"lines":42190,"h":0.34},{"ps":[2,5],"n":111,"lines":31094,"h":0.36},{"ps":[0,1,2,3,4],"n":55,"lines":15340,"h":0.16},{"ps":[2,3],"n":17,"lines":1958,"h":0.05},{"ps":[0,1,2,5],"n":14,"lines":5745,"h":0.06},{"ps":[0,1,5],"n":3,"lines":569,"h":0.01},{"ps":[2,3,4,5],"n":2,"lines":468,"h":0.01},{"ps":[0,1,2],"n":2,"lines":140,"h":0.01},{"ps":[1],"n":1,"lines":40,"h":0.0}]},"t":{"mods":"モジュール","net_tip":"<b>{g}<\/b><br><span class=\"k\">モジュール<\/span> {n} 個（うち今回の追加 {nw} 個）<br><span class=\"k\">行数<\/span> {l}<br><span class=\"k\">コンパイル時間の合計<\/span> {h} 時間<br><span class=\"k\">深さ<\/span> {a}〜{b}（平均 {m}）","net_edge":"<b>{a}<\/b> → <b>{b}<\/b><br>{c} 本の import","net_x":"import の連鎖の中での深さ（その分野のモジュールの平均。右ほど深い）→","net_imports":"import する先","net_imported":"import される元","sil_x":"深さ（そのモジュールに至る import の連鎖の最長の段数）→","sil_y":"深さ 4 段ごとのモジュール数（対数）","sil_tip":"深さ {a}〜{b}<br><span class=\"k\">モジュール<\/span> {t} 個<br><span class=\"k\">うち今回の追加<\/span> {s} 個","deg_x":"次数 k（対数）","deg_y":"次数が k 以上のモジュールの割合（対数）","deg_out":"import する数","deg_in":"import される数","deg_head":"次数が {k} 以上","chain_x":"最長の鎖の上での位置（下から数えた段数）→","chain_y":"そのモジュールの import 閉包の大きさ（モジュール数、対数）","chain_tip":"<span class=\"k\">下から<\/span> {i} 段目<br><code>{m}<\/code><br><span class=\"k\">import 閉包<\/span> {c} 個","up_bar":"ちょうどその組の閉包に入るモジュール数","up_tip":"<b>{ps}<\/b><br><span class=\"k\">ちょうどこの組の閉包に入るモジュール<\/span> {c} 個<br><span class=\"k\">行数<\/span> {l}　<span class=\"k\">コンパイル時間<\/span> {h} 時間","cup_bar":"ちょうどその組の依存の錐に入る定数の数（補助の定数を除く）","cup_tip":"<b>{ps}<\/b><br><span class=\"k\">ちょうどこの組の錐に入る定数<\/span> {c} 個","aria_net":"分野を節点にした import のネットワーク","aria_sil":"深さごとのモジュール数","aria_deg":"次数分布","aria_chain":"最長の鎖に沿った import 閉包の大きさ","aria_up":"主結果の組ごとの共有","cdeg_x":"次数 k（対数）","cdeg_y":"次数が k 以上の定数の割合（対数）","cdeg_out":"参照する数（今回のコードの中）","cdeg_in":"参照される数（今回のコードの中）","cdeg_ext":"参照する数（Mathlib など外へ）","cdeg_head":"次数が {k} 以上","csize_x":"項の大きさ s（式の節点の数、対数）","csize_y":"大きさが s 以上の定理の割合（対数）","csize_proof":"証明項","csize_type":"主張（型）","csize_head":"大きさが {k} 以上","cdepth_x":"深さ（今回のコードの中の参照だけをたどる最長路の段数）→","cdepth_y":"深さ 3 段ごとの定数の数（対数）","cdepth_tip":"深さ {a}〜{b}<br><span class=\"k\">定数<\/span> {t} 個","cmult_x":"その定数を依存の錐に含む主結果の数","cmult_y":"定数の数（補助の定数を除く）","cmult_tip":"<b>ちょうど {k} 個<\/b>の主結果の錐に入る定数<br>{c} 個（{p}%）","result":"結果","results":"結果","aria_cdeg":"定数の次数分布","aria_csize":"項の大きさの分布","aria_cdepth":"深さごとの定数の数","aria_cmult":"主結果の数ごとの定数の数"},"chain_mods":["OAI.NumberTheory.RankCircuits.NSA.Shelf","OAI.NumberTheory.RankCircuits.NSA.Hull","OAI.NumberTheory.RankCircuits.NSA.Boot","OAI.NumberTheory.RankCircuits.NSA.Runtime","OAI.NumberTheory.RankCircuits.NSA.Shadow","OAI.NumberTheory.RankCircuits.NSA.Transfer","OAI.NumberTheory.RankCircuits.NSA.Internal","OAI.NumberTheory.RankCircuits.NSA.Sequences","OAI.NumberTheory.RankCircuits.NSA.Horizon","OAI.NumberTheory.RankCircuits.NSA.Law","OAI.NumberTheory.RankCircuits.NSA.InternalLaw","OAI.NumberTheory.RankCircuits.NSA.LegalTactic","OAI.NumberTheory.RankCircuits.NSA.LegalRules","OAI.NumberTheory.RankCircuits.NSA.Legal","OAI.NumberTheory.RankCircuits.NSA.Algebra","OAI.NumberTheory.RankCircuits.NSA.Cast","OAI.NumberTheory.RankCircuits.NSA.Real","OAI.NumberTheory.RankCircuits.NSA.Scale","OAI.NumberTheory.RankCircuits.NSA.Coefficient","OAI.NumberTheory.RankCircuits.NSA.Residue","OAI.NumberTheory.RankCircuits.NSA.ResidueLaw","OAI.NumberTheory.RankCircuits.NSA.RTrop","OAI.NumberTheory.RankCircuits.NSA.Extrema","OAI.NumberTheory.RankCircuits.NSA.REval","OAI.NumberTheory.RankCircuits.NSA.RSum","OAI.NumberTheory.RankCircuits.NSA.IPredTelescope","OAI.NumberTheory.RankCircuits.HX.Signature","OAI.NumberTheory.RankCircuits.HX.Wire","OAI.NumberTheory.RankCircuits.HX.Basic","OAI.NumberTheory.RankCircuits.HX.Pin","OAI.NumberTheory.RankCircuits.HX.Zone","OAI.NumberTheory.RankCircuits.HX.ZoneDim","OAI.NumberTheory.RankCircuits.HX.Object","OAI.NumberTheory.RankCircuits.HX.Sub","OAI.NumberTheory.RankCircuits.HX.External","OAI.NumberTheory.RankCircuits.HX.Prod","OAI.NumberTheory.RankCircuits.HX.Rel","OAI.NumberTheory.RankCircuits.HX.Graph","OAI.NumberTheory.RankCircuits.HX.Hom","OAI.NumberTheory.RankCircuits.HX.Pi","OAI.NumberTheory.RankCircuits.HX.Codiag","OAI.NumberTheory.RankCircuits.HX.WirePi","OAI.NumberTheory.RankCircuits.HX.DescPi","OAI.NumberTheory.RankCircuits.HX.Sum","OAI.NumberTheory.RankCircuits.HX.SumHom","OAI.NumberTheory.RankCircuits.HX.Join","OAI.NumberTheory.RankCircuits.Flags.Combine","OAI.NumberTheory.RankCircuits.Flags.Cone","OAI.NumberTheory.RankCircuits.Flags.Leakage","OAI.NumberTheory.RankCircuits.Flags.Frame","OAI.NumberTheory.RankCircuits.Flags.Code","OAI.NumberTheory.RankCircuits.Flags.Apartment","OAI.NumberTheory.RankCircuits.Flags.Supermodular","OAI.NumberTheory.RankCircuits.Flags.Pair","OAI.NumberTheory.RankCircuits.Flags.Score","OAI.NumberTheory.RankCircuits.Flags.Via","OAI.NumberTheory.RankCircuits.Flags.Chart","OAI.NumberTheory.RankCircuits.Flags.Show","OAI.NumberTheory.RankCircuits.Flags.ShowOps","OAI.NumberTheory.RankCircuits.Flags.ShowPair","OAI.NumberTheory.RankCircuits.Flags.Receipt","OAI.NumberTheory.RankCircuits.Flags.View","OAI.NumberTheory.RankCircuits.Flags.ViewCompact","OAI.NumberTheory.RankCircuits.Rectangle.Port","OAI.NumberTheory.RankCircuits.Square.Yard.Base","OAI.NumberTheory.RankCircuits.Square.Yard.Sound","OAI.NumberTheory.RankCircuits.Square.Yard.Graded","OAI.NumberTheory.RankCircuits.Square.Curve","OAI.NumberTheory.RankCircuits.Square.STA.Fit","OAI.NumberTheory.RankCircuits.Square.STA.Section","OAI.NumberTheory.RankCircuits.Square.STA.Ticket","OAI.NumberTheory.RankCircuits.Square.STA.Deck","OAI.NumberTheory.RankCircuits.Square.STA.Ascend","OAI.NumberTheory.RankCircuits.Square.STA.Rent","OAI.NumberTheory.RankCircuits.Square.STA.Plateau","OAI.NumberTheory.RankCircuits.Square.STA.Slot","OAI.NumberTheory.RankCircuits.Square.STA.Paint","OAI.NumberTheory.RankCircuits.SQ.Coat","OAI.NumberTheory.RankCircuits.SQ.Slot","OAI.NumberTheory.RankCircuits.SQ.Act","OAI.NumberTheory.RankCircuits.SQ.Branch","OAI.NumberTheory.RankCircuits.SQ.Pole","OAI.NumberTheory.RankCircuits.SQ.Bill","OAI.NumberTheory.RankCircuits.SQ.Passage","OAI.NumberTheory.RankCircuits.SQ.Carrier","OAI.NumberTheory.RankCircuits.SQ.Wide","OAI.NumberTheory.RankCircuits.SQ.Optics","OAI.NumberTheory.RankCircuits.SQ.Portrait","OAI.NumberTheory.RankCircuits.SQ.Command","OAI.NumberTheory.RankCircuits.SQ.Project","OAI.NumberTheory.RankCircuits.SQ.Clean","OAI.NumberTheory.RankCircuits.SQ.SourceVer","OAI.NumberTheory.RankCircuits.SQ.Tight","OAI.NumberTheory.RankCircuits.SQ.Book.Basic","OAI.NumberTheory.RankCircuits.SQ.Book.Charge","OAI.NumberTheory.RankCircuits.SQ.Book.Drift","OAI.NumberTheory.RankCircuits.SQ.Book.Flash","OAI.NumberTheory.RankCircuits.SQ.Book.Slope","OAI.NumberTheory.RankCircuits.SQ.Book.Window","OAI.NumberTheory.RankCircuits.SQ.Book.Bellman","OAI.NumberTheory.RankCircuits.SQ.Book.Floor","OAI.NumberTheory.RankCircuits.SQ.Book.Roof","OAI.NumberTheory.RankCircuits.SQ.Book.Currency","OAI.NumberTheory.RankCircuits.SQ.Book.Thru","OAI.NumberTheory.RankCircuits.SQ.Dice.Stage","OAI.NumberTheory.RankCircuits.SQ.Dice.Covariance","OAI.NumberTheory.RankCircuits.SQ.Dice.Cash","OAI.NumberTheory.RankCircuits.SQ.Dice.Slide","OAI.NumberTheory.RankCircuits.SQ.Sweep.Config","OAI.NumberTheory.RankCircuits.SQ.Sweep.Offset","OAI.NumberTheory.RankCircuits.SQ.Sweep.Tape","OAI.NumberTheory.RankCircuits.SQ.Sweep.Pass","OAI.NumberTheory.RankCircuits.SQ.Sweep.Run","OAI.NumberTheory.RankCircuits.SQ.Sweep.Slack","OAI.NumberTheory.RankCircuits.SQ.Sweep.Price","OAI.NumberTheory.RankCircuits.SQ.Sweep.Ribbon","OAI.NumberTheory.RankCircuits.SQ.Sweep.Objective","OAI.NumberTheory.RankCircuits.SQ.Sweep.Balance","OAI.NumberTheory.RankCircuits.SQ.Sweep.Statement","OAI.NumberTheory.RankCircuits.SQ.Sweep.Trace","OAI.NumberTheory.RankCircuits.SQ.Sweep.Euler","OAI.NumberTheory.RankCircuits.SQ.Route.Reserve","OAI.NumberTheory.RankCircuits.SQ.Route.Witness","OAI.NumberTheory.RankCircuits.SQ.Route.Signal","OAI.NumberTheory.RankCircuits.SQ.Relay.Height","OAI.NumberTheory.RankCircuits.SQ.Relay.Roundtrip","OAI.NumberTheory.RankCircuits.SQ.Relay.Margin","OAI.NumberTheory.RankCircuits.SQ.Relay.Gain","OAI.NumberTheory.RankCircuits.SQ.Relay.Ridge","OAI.NumberTheory.RankCircuits.SQ.Relay.Open","OAI.NumberTheory.RankCircuits.SQ.Relay.Family","OAI.NumberTheory.RankCircuits.SQ.Relay.Bound","OAI.NumberTheory.RankCircuits.SQ.Relay.Deep","OAI.NumberTheory.RankCircuits.SQ.Relay.Lip","OAI.NumberTheory.RankCircuits.SQ.Endgame.Targets","OAI.NumberTheory.RankCircuits.SQ.Endgame.Study","OAI.NumberTheory.RankCircuits.SQ.Endgame.Anchor","OAI.NumberTheory.RankCircuits.SQ.Endgame.Echo","OAI.NumberTheory.RankCircuits.SQ.Endgame.Winter","OAI.NumberTheory.RankCircuits.SQ.Endgame.Cashout","OAI.NumberTheory.RankCircuits.SQ.Endgame.Settlement","OAI.NumberTheory.RankCircuits.SQ.Endgame.Tighten","OAI.NumberTheory.RankCircuits.SQ.Endgame.Tests","OAI.NumberTheory.RankCircuits.SQ.Endgame.Solo","OAI.NumberTheory.RankCircuits.SQ.Endgame.Close","OAI.NumberTheory.EllipticRank.Down.Finish","OAI.NumberTheory.EllipticRank.Main","OAI.NumberTheory.EllipticRank","OAI.NumberTheory.BSD.RADCOM.Join.Part01","OAI.NumberTheory.BSD.RADCOM.Join.Part02","OAI.NumberTheory.BSD.RADCOM.Join.Part03","OAI.NumberTheory.BSD.RADCOM.Join.Part04","OAI.NumberTheory.BSD.RADCOM.Join.Part05","OAI.NumberTheory.BSD.RADCOM.Join.Part06","OAI.NumberTheory.BSD.RADCOM.Join.Part07","OAI.NumberTheory.BSD.RADCOM.Join.Part08","OAI.NumberTheory.BSD.RADCOM.Join.Part09","OAI.NumberTheory.BSD.RADCOM.Join.Part10","OAI.NumberTheory.BSD.RADCOM.Join.Part11","OAI.NumberTheory.BSD.RADCOM.Join.Part12","OAI.NumberTheory.BSD.RADCOM.Join.Part13","OAI.NumberTheory.BSD.RADCOM.Join.Part14","OAI.NumberTheory.BSD.RADCOM.Join.Part15","OAI.NumberTheory.BSD.RADCOM.Join.Part16","OAI.NumberTheory.BSD.RADCOM.Join.Part17","OAI.NumberTheory.BSD.RADCOM.Join.Part18","OAI.NumberTheory.BSD.RADCOM.Join.Part19","OAI.NumberTheory.BSD.RADCOM.Join.Part20","OAI.NumberTheory.BSD.RADCOM.Join.Part21","OAI.NumberTheory.BSD.RADCOM.Join.Part22","OAI.NumberTheory.BSD.RADCOM.Join.Part23","OAI.NumberTheory.BSD.RADCOM.Join.Part24","OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.BSD.WeakBSD"],"cdeg":{"out":[[1,0.9333825572916428],[2,0.8956849544372647],[3,0.8484268970714802],[4,0.7929062467037528],[6,0.6882701753259558],[7,0.639150168232814],[10,0.5066444700245967],[13,0.403393395734637],[18,0.282487430310646],[24,0.19280810452600539],[32,0.1220387279428513],[42,0.07605713036552611],[56,0.04465316218071307],[75,0.0248168241986202],[100,0.012753897024090695],[133,0.006292105975207635],[178,0.0025223456897698246],[237,0.0005793751614683415],[316,4.1274747650778945e-05],[422,3.0573887148725147e-06],[562,3.0573887148725147e-06],[750,1.5286943574362574e-06]],"in":[[1,0.8246908597835675],[2,0.49017278832322103],[3,0.35672082830775065],[4,0.28362477891257853],[6,0.2144299575175838],[7,0.18817616062297352],[10,0.14400300847049544],[13,0.11468723677794034],[18,0.08679773692087325],[24,0.06755911843253795],[32,0.05198936640204967],[42,0.040357531036317194],[56,0.030884212103284705],[75,0.023604569573173247],[100,0.017989675198309876],[133,0.013767421383070933],[178,0.010402765102353731],[237,0.00789112027308596],[316,0.005980252326290639],[422,0.00455398049080261],[562,0.003476250968810049],[750,0.0025865508527821474],[1000,0.0019597861662332817],[1334,0.0014537883339218807],[1778,0.0010945451599243601],[2371,0.0008178514812283976],[3162,0.0006099490486170667],[4217,0.00044485005801395085],[5623,0.0003179684263467415],[7499,0.00022013198747082105],[10000,0.0001039512163056655],[13335,5.044691379539649e-05],[17783,2.9045192791288888e-05],[23714,1.8344332289235088e-05],[31623,9.172166144617544e-06],[42170,6.1147774297450295e-06]],"ext":[[1,0.9626280090437558],[2,0.9186963905997526],[3,0.8754985454473189],[4,0.8403462186980721],[6,0.7753812945901035],[7,0.7413632590540745],[10,0.6405856122344467],[13,0.5592590724188378],[18,0.45785924699573344],[24,0.365202024602807],[32,0.27937500859890574],[42,0.20649144771941733],[56,0.14164270438261387],[75,0.08209394438304189],[100,0.046956904577369514],[133,0.02637609244320518],[178,0.01287007779525585],[237,0.00461971434817237],[316,0.0009080444483171368],[422,5.503299686770526e-05]],"xmax":50000,"xticks":[1,10,100,1000,10000],"ymin":1e-06},"csize":{"proof":[[1,1.0],[2,0.9988749740947982],[3,0.9988749740947982],[4,0.9983944468356938],[6,0.9892416551089612],[7,0.9892211586855871],[10,0.9803917549720907],[13,0.9693692339575632],[18,0.9473287466892583],[24,0.9235870562809012],[32,0.89038057303445],[42,0.8500709403986783],[56,0.7923666764594023],[75,0.7323235428751016],[100,0.6673954283866355],[133,0.6091810312433814],[178,0.5461795805520826],[237,0.48231272531832087],[316,0.41395487598525166],[422,0.3456744575849292],[562,0.28114716204244583],[750,0.223160502936682],[1000,0.17349539172081138],[1334,0.13184665942459708],[1778,0.09685926472497215],[2371,0.06836468147419386],[3162,0.04653143582000496],[4217,0.030029537623462485],[5623,0.01840351080958595],[7499,0.01115916383702155],[10000,0.006761542333085099],[13335,0.0041881025094454355],[17783,0.002639483854511832],[23714,0.0017034805204269633],[31623,0.0011614639912002022],[42170,0.0007538129040926802],[56234,0.00045775345535537383],[74989,0.0003006142094871112],[100000,0.00015258448511845795],[133352,6.604403087216837e-05],[177828,3.643808599843772e-05],[237137,2.0496423374121217e-05],[316228,1.1386901874511786e-05],[421697,4.554760749804715e-06],[562341,2.2773803749023575e-06]],"type":[[1,1.0],[2,0.9968640472237594],[3,0.9968617698433846],[4,0.9955773273119396],[6,0.9946732073031034],[7,0.9945684478058578],[10,0.9914871521586149],[13,0.9883785279468733],[18,0.9764268357393857],[24,0.9528104012516483],[32,0.9143295050569231],[42,0.8553590176292015],[56,0.7611802296054894],[75,0.6408480053563986],[100,0.5033375009394194],[133,0.36905859927442664],[178,0.24477056531413047],[237,0.1507033689287886],[316,0.08469349876224376],[422,0.041953901266451224],[562,0.019567252181161055],[750,0.008291941945019483],[1000,0.0036939109680916237],[1334,0.0015713924586826266],[1778,0.000790250990091118],[2371,0.00039854156560791253],[3162,0.0002072416141161145],[4217,8.654045424628957e-05],[5623,4.554760749804714e-05],[7499,1.3664282249414143e-05]],"xmax":1000000,"xticks":[1,10,100,1000,10000,100000,1000000],"ymin":1e-06},"cdepth":{"bin":3,"tot":[86344,52849,42609,34907,33353,31073,27060,24824,21782,21891,21377,20321,18700,18337,14874,13336,11932,11837,10853,9533,8187,8292,8386,6840,6328,6000,5347,5958,5996,5362,3429,3048,2600,2503,2009,2057,2081,2579,2677,2737,2437,2190,1630,1389,2386,2504,2446,1828,1190,770,498,311,442,1330,1583,955,1043,1744,1513,1387,1189,726,581,528,373,260,145,148,150,136,52,16,7,16,15,5,6,3,5,4,4],"len":243},"cmult":[[1,221187],[2,25319],[3,92144],[4,830],[5,1813],[6,15],[7,0],[8,4513]],"cmult_ymax":240000,"cupset":{"cols":["Beal","FLT","BSD","Ш（楕円曲線）","Ш（アーベル多様体）","関数体 BSD","Tate ℚ","Tate ℤ"],"rows":[{"ps":[2],"n":195229},{"ps":[2,3,4],"n":56532},{"ps":[5,6,7],"n":35463},{"ps":[5],"n":15186},{"ps":[0,1],"n":13404},{"ps":[3,4],"n":10802},{"ps":[4],"n":7371},{"ps":[0,1,2,3,4,5,6,7],"n":4513},{"ps":[3],"n":3383},{"ps":[0,1,2,3,4],"n":1723},{"ps":[2,3],"n":955},{"ps":[2,5,6,7],"n":830},{"ps":[0,1,2],"n":149},{"ps":[6,7],"n":102},{"ps":[0,1,5,6,7],"n":71},{"ps":[2,5],"n":49},{"ps":[2,3,5,6,7],"n":19},{"ps":[6],"n":14}]}}</script>
+<script type="application/json" id="data-en">{"net":{"w":1160,"h":411,"nodes":[{"id":"OAI.NumberTheory.BSD.RADCOM","label":"NumberTheory.BSD.RADCOM","n":6384,"lines":1016336,"new":6384,"wall":63443.7,"d0":0,"d1":172,"dm":19.2,"r":44.0,"x":689.8,"y":224.5},{"id":"OAI.NumberTheory.RankCircuits","label":"NumberTheory.RankCircuits","n":4691,"lines":582462,"new":4691,"wall":59271.8,"d0":0,"d1":144,"dm":40.3,"r":38.6,"x":971.4,"y":224.5},{"id":"OAI.NumberTheory.EllipticRank","label":"NumberTheory.EllipticRank","n":2124,"lines":214770,"new":2124,"wall":30092.1,"d0":0,"d1":146,"dm":50.3,"r":27.9,"x":1073.2,"y":117.5},{"id":"OAI.NumberTheory.Transcendence","label":"NumberTheory.Transcendence","n":1930,"lines":531676,"new":309,"wall":24427.1,"d0":0,"d1":33,"dm":8.7,"r":26.9,"x":386.0,"y":224.5},{"id":"OAI.AlgebraicGeometry.FunctionFieldBSD","label":"AlgebraicGeometry.FunctionFieldBSD","n":1595,"lines":184897,"new":1595,"wall":16908.6,"d0":0,"d1":49,"dm":18.5,"r":25.0,"x":611.8,"y":114.5},{"id":"OAI.NumberTheory.ShaFiniteness","label":"NumberTheory.ShaFiniteness","n":1154,"lines":127341,"new":1154,"wall":13305.0,"d0":0,"d1":103,"dm":32.7,"r":22.2,"x":879.8,"y":122.5},{"id":"OAI.NumberTheory.HeckeWeil","label":"NumberTheory.HeckeWeil","n":840,"lines":121578,"new":840,"wall":9547.4,"d0":0,"d1":67,"dm":18.0,"r":19.8,"x":570.9,"y":289.5},{"id":"OAI.NumberTheory.ShaAV","label":"NumberTheory.ShaAV","n":686,"lines":74715,"new":686,"wall":7296.7,"d0":0,"d1":104,"dm":18.9,"r":18.5,"x":651.9,"y":30.5},{"id":"OAI.NumberTheory.Beal","label":"NumberTheory.Beal","n":655,"lines":98128,"new":655,"wall":7013.8,"d0":0,"d1":58,"dm":19.9,"r":18.2,"x":733.1,"y":328.5},{"id":"OAI.AlgebraicGeometry.Resolution","label":"AlgebraicGeometry.Resolution","n":111,"lines":30004,"new":111,"wall":1241.2,"d0":0,"d1":31,"dm":9.1,"r":11.0,"x":426.7,"y":87.5},{"id":"OAI.NumberTheory.ExtendedRiemannHypothesis","label":"NumberTheory.ExtendedRiemannHypothesis","n":86,"lines":11701,"new":0,"wall":838.7,"d0":0,"d1":18,"dm":7.7,"r":10.4,"x":333.7,"y":302.5},{"id":"OAI.Analysis.Nonarchimedean","label":"Analysis.Nonarchimedean","n":62,"lines":15113,"new":62,"wall":667.1,"d0":0,"d1":11,"dm":4.3,"r":9.7,"x":200.4,"y":87.5},{"id":"OAI.RingTheory.Frobenius","label":"RingTheory.Frobenius","n":34,"lines":9007,"new":34,"wall":329.8,"d0":0,"d1":8,"dm":3.3,"r":8.8,"x":143.2,"y":146.5},{"id":"OAI.RingTheory.LogValuation","label":"RingTheory.LogValuation","n":30,"lines":6346,"new":26,"wall":301.6,"d0":0,"d1":5,"dm":2.3,"r":8.6,"x":80.5,"y":48.5},{"id":"*","label":"Other (30 areas)","n":123,"lines":26136,"new":110,"wall":1887.5,"d0":0,"d1":173,"dm":6.3,"r":11.3,"x":275.1,"y":149.5}],"edges":[["OAI.AlgebraicGeometry.FunctionFieldBSD","OAI.NumberTheory.Transcendence",1423],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.RankCircuits",687],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.HeckeWeil",418],["OAI.NumberTheory.ShaAV","OAI.NumberTheory.ShaFiniteness",240],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.RankCircuits",230],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.RankCircuits",188],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.ShaFiniteness",124],["OAI.AlgebraicGeometry.Resolution","*",94],["OAI.NumberTheory.ExtendedRiemannHypothesis","OAI.NumberTheory.Transcendence",76],["OAI.NumberTheory.RankCircuits","OAI.NumberTheory.EllipticRank",71],["OAI.AlgebraicGeometry.Resolution","OAI.RingTheory.Frobenius",66],["OAI.AlgebraicGeometry.Resolution","OAI.Analysis.Nonarchimedean",63],["OAI.NumberTheory.HeckeWeil","OAI.NumberTheory.Transcendence",61],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.EllipticRank",53],["OAI.NumberTheory.Beal","OAI.NumberTheory.Transcendence",49],["OAI.NumberTheory.RankCircuits","*",45],["OAI.AlgebraicGeometry.Resolution","OAI.RingTheory.LogValuation",34],["OAI.NumberTheory.RankCircuits","OAI.NumberTheory.Transcendence",33],["OAI.NumberTheory.Beal","OAI.NumberTheory.ExtendedRiemannHypothesis",32],["*","OAI.NumberTheory.ShaFiniteness",30],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.HeckeWeil",30],["OAI.NumberTheory.ShaAV","OAI.NumberTheory.RankCircuits",29],["OAI.NumberTheory.BSD.RADCOM","*",28],["OAI.NumberTheory.RankCircuits","OAI.NumberTheory.ExtendedRiemannHypothesis",24],["OAI.Analysis.Nonarchimedean","OAI.RingTheory.Frobenius",20],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.ExtendedRiemannHypothesis",19],["OAI.AlgebraicGeometry.FunctionFieldBSD","*",17],["OAI.NumberTheory.HeckeWeil","OAI.NumberTheory.ExtendedRiemannHypothesis",15],["OAI.RingTheory.LogValuation","*",14],["OAI.NumberTheory.Beal","*",11],["OAI.AlgebraicGeometry.FunctionFieldBSD","OAI.RingTheory.Frobenius",10],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.Transcendence",10],["OAI.RingTheory.Frobenius","*",10],["OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.EllipticRank",9],["OAI.RingTheory.LogValuation","OAI.RingTheory.Frobenius",8],["*","OAI.Analysis.Nonarchimedean",8],["OAI.RingTheory.Frobenius","OAI.Analysis.Nonarchimedean",7],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.Transcendence",6],["OAI.NumberTheory.EllipticRank","*",5],["OAI.NumberTheory.ShaFiniteness","*",5],["*","OAI.AlgebraicGeometry.FunctionFieldBSD",4],["OAI.NumberTheory.ShaAV","OAI.NumberTheory.HeckeWeil",4],["OAI.NumberTheory.Transcendence","*",4],["*","OAI.NumberTheory.EllipticRank",4],["OAI.NumberTheory.HeckeWeil","*",4],["OAI.Analysis.Nonarchimedean","*",4],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.ExtendedRiemannHypothesis",3],["*","OAI.NumberTheory.RankCircuits",3],["*","OAI.RingTheory.Frobenius",3],["OAI.Analysis.Nonarchimedean","OAI.RingTheory.LogValuation",2],["OAI.NumberTheory.ShaAV","*",2],["OAI.AlgebraicGeometry.FunctionFieldBSD","OAI.AlgebraicGeometry.Resolution",1],["*","OAI.NumberTheory.Beal",1],["*","OAI.NumberTheory.BSD.RADCOM",1],["*","OAI.NumberTheory.Transcendence",1],["OAI.NumberTheory.EllipticRank","OAI.NumberTheory.HeckeWeil",1],["OAI.NumberTheory.ShaFiniteness","OAI.NumberTheory.Transcendence",1]]},"sil":{"bin":4,"tot":[2193,2073,2067,2037,1734,1810,1801,1387,751,510,411,419,417,283,191,137,313,297,243,229,167,147,175,184,154,107,81,60,27,22,9,13,7,9,4,5,4,5,4,4,4,4,4,2],"new":[1659,1630,1724,1803,1615,1766,1794,1387,751,510,411,419,417,283,191,137,313,297,243,229,167,147,175,184,154,107,81,60,27,22,9,13,7,9,4,5,4,5,4,4,4,4,4,2],"len":174},"deg":{"out":[[1,0.9705437698122409],[2,0.6797366495976591],[3,0.3895147524993904],[4,0.2150207266520361],[6,0.08080955864423311],[7,0.054279444038039505],[10,0.018141916605705924],[13,0.006388685686417947],[18,0.0023408924652523777],[24,0.0016093635698610094],[32,0.0013655206047305535],[42,0.0012679834186783711],[56,0.0011216776396000975]],"in":[[1,0.9997561570348695],[2,0.5077298219946355],[3,0.30495001219214823],[4,0.19522067788344305],[6,0.0936356986100951],[7,0.06993416239941477],[10,0.035698610095098754],[13,0.02165325530358449],[18,0.01102170202389661],[24,0.006193611314313582],[32,0.00243842965130456],[42,0.0011216776396000975],[56,0.0005364545232870031],[75,0.0001950743721043648],[100,9.75371860521824e-05]]},"chain":[1,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,43,44,45,47,48,52,55,56,57,60,61,62,63,66,67,68,69,70,71,72,73,74,76,77,78,82,83,84,85,90,91,121,122,123,125,126,127,128,131,132,133,134,137,182,201,224,283,303,304,305,319,322,329,354,355,356,357,359,361,362,366,428,429,430,432,439,442,452,453,455,457,462,463,464,465,466,468,469,470,471,473,474,479,480,481,484,485,490,491,492,496,531,532,533,534,536,537,542,543,544,547,548,549,550,593,594,595,597,598,613,614,615,616,617,618,620,622,629,630,631,632,633,634,635,639,640,641,648,2079,6186,7462,8134,8703,9043,9258,9442,9960,10244,10532,10788,11019,11417,11690,12007,12186,12479,12822,13151,13432,13671,13869,14057,14265,14500,14598,14599,14694],"upset":{"cols":["Beal","FLT","BSD","Ш (EC)","Ш (AV)","Function field"],"rows":[{"ps":[2],"n":10672,"lines":1534288,"h":32.41},{"ps":[2,3,4],"n":3699,"lines":457745,"h":13.64},{"ps":[5],"n":3333,"lines":656749,"h":11.04},{"ps":[3,4],"n":921,"lines":101916,"h":3.02},{"ps":[0,1],"n":729,"lines":112382,"h":2.16},{"ps":[4],"n":694,"lines":76961,"h":2.05},{"ps":[3],"n":130,"lines":12625,"h":0.4},{"ps":[0,1,2,3,4,5],"n":122,"lines":42190,"h":0.34},{"ps":[2,5],"n":111,"lines":31094,"h":0.36},{"ps":[0,1,2,3,4],"n":55,"lines":15340,"h":0.16},{"ps":[2,3],"n":17,"lines":1958,"h":0.05},{"ps":[0,1,2,5],"n":14,"lines":5745,"h":0.06},{"ps":[0,1,5],"n":3,"lines":569,"h":0.01},{"ps":[2,3,4,5],"n":2,"lines":468,"h":0.01},{"ps":[0,1,2],"n":2,"lines":140,"h":0.01},{"ps":[1],"n":1,"lines":40,"h":0.0}]},"t":{"mods":"modules","net_tip":"<b>{g}<\/b><br><span class=\"k\">Modules<\/span> {n} ({nw} added in these updates)<br><span class=\"k\">Lines<\/span> {l}<br><span class=\"k\">Total compile time<\/span> {h} h<br><span class=\"k\">Depth<\/span> {a}–{b} (mean {m})","net_edge":"<b>{a}<\/b> → <b>{b}<\/b><br>{c} imports","net_x":"Depth in the import chains (mean over the modules of the area; deeper to the right) →","net_imports":"imports","net_imported":"imported by","sil_x":"Depth (length of the longest import chain down from the module) →","sil_y":"Modules per 4 levels of depth (log)","sil_tip":"Depth {a}–{b}<br><span class=\"k\">Modules<\/span> {t}<br><span class=\"k\">of which added in these updates<\/span> {s}","deg_x":"Degree k (log)","deg_y":"Share of modules with degree ≥ k (log)","deg_out":"Imports","deg_in":"Imported by","deg_head":"Degree ≥ {k}","chain_x":"Position along the longest chain (levels from the bottom) →","chain_y":"Size of the import closure of that module (modules, log)","chain_tip":"<span class=\"k\">Level<\/span> {i} from the bottom<br><code>{m}<\/code><br><span class=\"k\">Import closure<\/span> {c} modules","up_bar":"Modules in the closures of exactly that set","up_tip":"<b>{ps}<\/b><br><span class=\"k\">Modules in exactly these closures<\/span> {c}<br><span class=\"k\">Lines<\/span> {l}&emsp;<span class=\"k\">Compile time<\/span> {h} h","cup_bar":"Constants in the dependency cones of exactly that set (auxiliary constants excluded)","cup_tip":"<b>{ps}<\/b><br><span class=\"k\">Constants in exactly these cones<\/span> {c}","aria_net":"Network of imports between areas","aria_sil":"Modules by depth","aria_deg":"Degree distribution","aria_chain":"Import closure along the longest chain","aria_up":"Sharing between the main results","cdeg_x":"Degree k (log)","cdeg_y":"Share of constants with degree ≥ k (log)","cdeg_out":"References made (inside this code)","cdeg_in":"Times referenced (inside this code)","cdeg_ext":"References made (to Mathlib etc.)","cdeg_head":"Degree ≥ {k}","csize_x":"Term size s (expression nodes, log)","csize_y":"Share of theorems with size ≥ s (log)","csize_proof":"Proof term","csize_type":"Statement (type)","csize_head":"Size ≥ {k}","cdepth_x":"Depth (longest path of references inside this code) →","cdepth_y":"Constants per 3 levels of depth (log)","cdepth_tip":"Depth {a}–{b}<br><span class=\"k\">Constants<\/span> {t}","cmult_x":"Number of main results whose cone contains the constant","cmult_y":"Constants (auxiliary constants excluded)","cmult_tip":"Constants in the cones of exactly <b>{k}<\/b> main {w}<br>{c} ({p}%)","result":"result","results":"results","aria_cdeg":"Degree distribution of constants","aria_csize":"Distribution of term sizes","aria_cdepth":"Constants by depth","aria_cmult":"Constants by number of main results"},"chain_mods":["OAI.NumberTheory.RankCircuits.NSA.Shelf","OAI.NumberTheory.RankCircuits.NSA.Hull","OAI.NumberTheory.RankCircuits.NSA.Boot","OAI.NumberTheory.RankCircuits.NSA.Runtime","OAI.NumberTheory.RankCircuits.NSA.Shadow","OAI.NumberTheory.RankCircuits.NSA.Transfer","OAI.NumberTheory.RankCircuits.NSA.Internal","OAI.NumberTheory.RankCircuits.NSA.Sequences","OAI.NumberTheory.RankCircuits.NSA.Horizon","OAI.NumberTheory.RankCircuits.NSA.Law","OAI.NumberTheory.RankCircuits.NSA.InternalLaw","OAI.NumberTheory.RankCircuits.NSA.LegalTactic","OAI.NumberTheory.RankCircuits.NSA.LegalRules","OAI.NumberTheory.RankCircuits.NSA.Legal","OAI.NumberTheory.RankCircuits.NSA.Algebra","OAI.NumberTheory.RankCircuits.NSA.Cast","OAI.NumberTheory.RankCircuits.NSA.Real","OAI.NumberTheory.RankCircuits.NSA.Scale","OAI.NumberTheory.RankCircuits.NSA.Coefficient","OAI.NumberTheory.RankCircuits.NSA.Residue","OAI.NumberTheory.RankCircuits.NSA.ResidueLaw","OAI.NumberTheory.RankCircuits.NSA.RTrop","OAI.NumberTheory.RankCircuits.NSA.Extrema","OAI.NumberTheory.RankCircuits.NSA.REval","OAI.NumberTheory.RankCircuits.NSA.RSum","OAI.NumberTheory.RankCircuits.NSA.IPredTelescope","OAI.NumberTheory.RankCircuits.HX.Signature","OAI.NumberTheory.RankCircuits.HX.Wire","OAI.NumberTheory.RankCircuits.HX.Basic","OAI.NumberTheory.RankCircuits.HX.Pin","OAI.NumberTheory.RankCircuits.HX.Zone","OAI.NumberTheory.RankCircuits.HX.ZoneDim","OAI.NumberTheory.RankCircuits.HX.Object","OAI.NumberTheory.RankCircuits.HX.Sub","OAI.NumberTheory.RankCircuits.HX.External","OAI.NumberTheory.RankCircuits.HX.Prod","OAI.NumberTheory.RankCircuits.HX.Rel","OAI.NumberTheory.RankCircuits.HX.Graph","OAI.NumberTheory.RankCircuits.HX.Hom","OAI.NumberTheory.RankCircuits.HX.Pi","OAI.NumberTheory.RankCircuits.HX.Codiag","OAI.NumberTheory.RankCircuits.HX.WirePi","OAI.NumberTheory.RankCircuits.HX.DescPi","OAI.NumberTheory.RankCircuits.HX.Sum","OAI.NumberTheory.RankCircuits.HX.SumHom","OAI.NumberTheory.RankCircuits.HX.Join","OAI.NumberTheory.RankCircuits.Flags.Combine","OAI.NumberTheory.RankCircuits.Flags.Cone","OAI.NumberTheory.RankCircuits.Flags.Leakage","OAI.NumberTheory.RankCircuits.Flags.Frame","OAI.NumberTheory.RankCircuits.Flags.Code","OAI.NumberTheory.RankCircuits.Flags.Apartment","OAI.NumberTheory.RankCircuits.Flags.Supermodular","OAI.NumberTheory.RankCircuits.Flags.Pair","OAI.NumberTheory.RankCircuits.Flags.Score","OAI.NumberTheory.RankCircuits.Flags.Via","OAI.NumberTheory.RankCircuits.Flags.Chart","OAI.NumberTheory.RankCircuits.Flags.Show","OAI.NumberTheory.RankCircuits.Flags.ShowOps","OAI.NumberTheory.RankCircuits.Flags.ShowPair","OAI.NumberTheory.RankCircuits.Flags.Receipt","OAI.NumberTheory.RankCircuits.Flags.View","OAI.NumberTheory.RankCircuits.Flags.ViewCompact","OAI.NumberTheory.RankCircuits.Rectangle.Port","OAI.NumberTheory.RankCircuits.Square.Yard.Base","OAI.NumberTheory.RankCircuits.Square.Yard.Sound","OAI.NumberTheory.RankCircuits.Square.Yard.Graded","OAI.NumberTheory.RankCircuits.Square.Curve","OAI.NumberTheory.RankCircuits.Square.STA.Fit","OAI.NumberTheory.RankCircuits.Square.STA.Section","OAI.NumberTheory.RankCircuits.Square.STA.Ticket","OAI.NumberTheory.RankCircuits.Square.STA.Deck","OAI.NumberTheory.RankCircuits.Square.STA.Ascend","OAI.NumberTheory.RankCircuits.Square.STA.Rent","OAI.NumberTheory.RankCircuits.Square.STA.Plateau","OAI.NumberTheory.RankCircuits.Square.STA.Slot","OAI.NumberTheory.RankCircuits.Square.STA.Paint","OAI.NumberTheory.RankCircuits.SQ.Coat","OAI.NumberTheory.RankCircuits.SQ.Slot","OAI.NumberTheory.RankCircuits.SQ.Act","OAI.NumberTheory.RankCircuits.SQ.Branch","OAI.NumberTheory.RankCircuits.SQ.Pole","OAI.NumberTheory.RankCircuits.SQ.Bill","OAI.NumberTheory.RankCircuits.SQ.Passage","OAI.NumberTheory.RankCircuits.SQ.Carrier","OAI.NumberTheory.RankCircuits.SQ.Wide","OAI.NumberTheory.RankCircuits.SQ.Optics","OAI.NumberTheory.RankCircuits.SQ.Portrait","OAI.NumberTheory.RankCircuits.SQ.Command","OAI.NumberTheory.RankCircuits.SQ.Project","OAI.NumberTheory.RankCircuits.SQ.Clean","OAI.NumberTheory.RankCircuits.SQ.SourceVer","OAI.NumberTheory.RankCircuits.SQ.Tight","OAI.NumberTheory.RankCircuits.SQ.Book.Basic","OAI.NumberTheory.RankCircuits.SQ.Book.Charge","OAI.NumberTheory.RankCircuits.SQ.Book.Drift","OAI.NumberTheory.RankCircuits.SQ.Book.Flash","OAI.NumberTheory.RankCircuits.SQ.Book.Slope","OAI.NumberTheory.RankCircuits.SQ.Book.Window","OAI.NumberTheory.RankCircuits.SQ.Book.Bellman","OAI.NumberTheory.RankCircuits.SQ.Book.Floor","OAI.NumberTheory.RankCircuits.SQ.Book.Roof","OAI.NumberTheory.RankCircuits.SQ.Book.Currency","OAI.NumberTheory.RankCircuits.SQ.Book.Thru","OAI.NumberTheory.RankCircuits.SQ.Dice.Stage","OAI.NumberTheory.RankCircuits.SQ.Dice.Covariance","OAI.NumberTheory.RankCircuits.SQ.Dice.Cash","OAI.NumberTheory.RankCircuits.SQ.Dice.Slide","OAI.NumberTheory.RankCircuits.SQ.Sweep.Config","OAI.NumberTheory.RankCircuits.SQ.Sweep.Offset","OAI.NumberTheory.RankCircuits.SQ.Sweep.Tape","OAI.NumberTheory.RankCircuits.SQ.Sweep.Pass","OAI.NumberTheory.RankCircuits.SQ.Sweep.Run","OAI.NumberTheory.RankCircuits.SQ.Sweep.Slack","OAI.NumberTheory.RankCircuits.SQ.Sweep.Price","OAI.NumberTheory.RankCircuits.SQ.Sweep.Ribbon","OAI.NumberTheory.RankCircuits.SQ.Sweep.Objective","OAI.NumberTheory.RankCircuits.SQ.Sweep.Balance","OAI.NumberTheory.RankCircuits.SQ.Sweep.Statement","OAI.NumberTheory.RankCircuits.SQ.Sweep.Trace","OAI.NumberTheory.RankCircuits.SQ.Sweep.Euler","OAI.NumberTheory.RankCircuits.SQ.Route.Reserve","OAI.NumberTheory.RankCircuits.SQ.Route.Witness","OAI.NumberTheory.RankCircuits.SQ.Route.Signal","OAI.NumberTheory.RankCircuits.SQ.Relay.Height","OAI.NumberTheory.RankCircuits.SQ.Relay.Roundtrip","OAI.NumberTheory.RankCircuits.SQ.Relay.Margin","OAI.NumberTheory.RankCircuits.SQ.Relay.Gain","OAI.NumberTheory.RankCircuits.SQ.Relay.Ridge","OAI.NumberTheory.RankCircuits.SQ.Relay.Open","OAI.NumberTheory.RankCircuits.SQ.Relay.Family","OAI.NumberTheory.RankCircuits.SQ.Relay.Bound","OAI.NumberTheory.RankCircuits.SQ.Relay.Deep","OAI.NumberTheory.RankCircuits.SQ.Relay.Lip","OAI.NumberTheory.RankCircuits.SQ.Endgame.Targets","OAI.NumberTheory.RankCircuits.SQ.Endgame.Study","OAI.NumberTheory.RankCircuits.SQ.Endgame.Anchor","OAI.NumberTheory.RankCircuits.SQ.Endgame.Echo","OAI.NumberTheory.RankCircuits.SQ.Endgame.Winter","OAI.NumberTheory.RankCircuits.SQ.Endgame.Cashout","OAI.NumberTheory.RankCircuits.SQ.Endgame.Settlement","OAI.NumberTheory.RankCircuits.SQ.Endgame.Tighten","OAI.NumberTheory.RankCircuits.SQ.Endgame.Tests","OAI.NumberTheory.RankCircuits.SQ.Endgame.Solo","OAI.NumberTheory.RankCircuits.SQ.Endgame.Close","OAI.NumberTheory.EllipticRank.Down.Finish","OAI.NumberTheory.EllipticRank.Main","OAI.NumberTheory.EllipticRank","OAI.NumberTheory.BSD.RADCOM.Join.Part01","OAI.NumberTheory.BSD.RADCOM.Join.Part02","OAI.NumberTheory.BSD.RADCOM.Join.Part03","OAI.NumberTheory.BSD.RADCOM.Join.Part04","OAI.NumberTheory.BSD.RADCOM.Join.Part05","OAI.NumberTheory.BSD.RADCOM.Join.Part06","OAI.NumberTheory.BSD.RADCOM.Join.Part07","OAI.NumberTheory.BSD.RADCOM.Join.Part08","OAI.NumberTheory.BSD.RADCOM.Join.Part09","OAI.NumberTheory.BSD.RADCOM.Join.Part10","OAI.NumberTheory.BSD.RADCOM.Join.Part11","OAI.NumberTheory.BSD.RADCOM.Join.Part12","OAI.NumberTheory.BSD.RADCOM.Join.Part13","OAI.NumberTheory.BSD.RADCOM.Join.Part14","OAI.NumberTheory.BSD.RADCOM.Join.Part15","OAI.NumberTheory.BSD.RADCOM.Join.Part16","OAI.NumberTheory.BSD.RADCOM.Join.Part17","OAI.NumberTheory.BSD.RADCOM.Join.Part18","OAI.NumberTheory.BSD.RADCOM.Join.Part19","OAI.NumberTheory.BSD.RADCOM.Join.Part20","OAI.NumberTheory.BSD.RADCOM.Join.Part21","OAI.NumberTheory.BSD.RADCOM.Join.Part22","OAI.NumberTheory.BSD.RADCOM.Join.Part23","OAI.NumberTheory.BSD.RADCOM.Join.Part24","OAI.NumberTheory.BSD.RADCOM","OAI.NumberTheory.BSD.WeakBSD"],"cdeg":{"out":[[1,0.9333825572916428],[2,0.8956849544372647],[3,0.8484268970714802],[4,0.7929062467037528],[6,0.6882701753259558],[7,0.639150168232814],[10,0.5066444700245967],[13,0.403393395734637],[18,0.282487430310646],[24,0.19280810452600539],[32,0.1220387279428513],[42,0.07605713036552611],[56,0.04465316218071307],[75,0.0248168241986202],[100,0.012753897024090695],[133,0.006292105975207635],[178,0.0025223456897698246],[237,0.0005793751614683415],[316,4.1274747650778945e-05],[422,3.0573887148725147e-06],[562,3.0573887148725147e-06],[750,1.5286943574362574e-06]],"in":[[1,0.8246908597835675],[2,0.49017278832322103],[3,0.35672082830775065],[4,0.28362477891257853],[6,0.2144299575175838],[7,0.18817616062297352],[10,0.14400300847049544],[13,0.11468723677794034],[18,0.08679773692087325],[24,0.06755911843253795],[32,0.05198936640204967],[42,0.040357531036317194],[56,0.030884212103284705],[75,0.023604569573173247],[100,0.017989675198309876],[133,0.013767421383070933],[178,0.010402765102353731],[237,0.00789112027308596],[316,0.005980252326290639],[422,0.00455398049080261],[562,0.003476250968810049],[750,0.0025865508527821474],[1000,0.0019597861662332817],[1334,0.0014537883339218807],[1778,0.0010945451599243601],[2371,0.0008178514812283976],[3162,0.0006099490486170667],[4217,0.00044485005801395085],[5623,0.0003179684263467415],[7499,0.00022013198747082105],[10000,0.0001039512163056655],[13335,5.044691379539649e-05],[17783,2.9045192791288888e-05],[23714,1.8344332289235088e-05],[31623,9.172166144617544e-06],[42170,6.1147774297450295e-06]],"ext":[[1,0.9626280090437558],[2,0.9186963905997526],[3,0.8754985454473189],[4,0.8403462186980721],[6,0.7753812945901035],[7,0.7413632590540745],[10,0.6405856122344467],[13,0.5592590724188378],[18,0.45785924699573344],[24,0.365202024602807],[32,0.27937500859890574],[42,0.20649144771941733],[56,0.14164270438261387],[75,0.08209394438304189],[100,0.046956904577369514],[133,0.02637609244320518],[178,0.01287007779525585],[237,0.00461971434817237],[316,0.0009080444483171368],[422,5.503299686770526e-05]],"xmax":50000,"xticks":[1,10,100,1000,10000],"ymin":1e-06},"csize":{"proof":[[1,1.0],[2,0.9988749740947982],[3,0.9988749740947982],[4,0.9983944468356938],[6,0.9892416551089612],[7,0.9892211586855871],[10,0.9803917549720907],[13,0.9693692339575632],[18,0.9473287466892583],[24,0.9235870562809012],[32,0.89038057303445],[42,0.8500709403986783],[56,0.7923666764594023],[75,0.7323235428751016],[100,0.6673954283866355],[133,0.6091810312433814],[178,0.5461795805520826],[237,0.48231272531832087],[316,0.41395487598525166],[422,0.3456744575849292],[562,0.28114716204244583],[750,0.223160502936682],[1000,0.17349539172081138],[1334,0.13184665942459708],[1778,0.09685926472497215],[2371,0.06836468147419386],[3162,0.04653143582000496],[4217,0.030029537623462485],[5623,0.01840351080958595],[7499,0.01115916383702155],[10000,0.006761542333085099],[13335,0.0041881025094454355],[17783,0.002639483854511832],[23714,0.0017034805204269633],[31623,0.0011614639912002022],[42170,0.0007538129040926802],[56234,0.00045775345535537383],[74989,0.0003006142094871112],[100000,0.00015258448511845795],[133352,6.604403087216837e-05],[177828,3.643808599843772e-05],[237137,2.0496423374121217e-05],[316228,1.1386901874511786e-05],[421697,4.554760749804715e-06],[562341,2.2773803749023575e-06]],"type":[[1,1.0],[2,0.9968640472237594],[3,0.9968617698433846],[4,0.9955773273119396],[6,0.9946732073031034],[7,0.9945684478058578],[10,0.9914871521586149],[13,0.9883785279468733],[18,0.9764268357393857],[24,0.9528104012516483],[32,0.9143295050569231],[42,0.8553590176292015],[56,0.7611802296054894],[75,0.6408480053563986],[100,0.5033375009394194],[133,0.36905859927442664],[178,0.24477056531413047],[237,0.1507033689287886],[316,0.08469349876224376],[422,0.041953901266451224],[562,0.019567252181161055],[750,0.008291941945019483],[1000,0.0036939109680916237],[1334,0.0015713924586826266],[1778,0.000790250990091118],[2371,0.00039854156560791253],[3162,0.0002072416141161145],[4217,8.654045424628957e-05],[5623,4.554760749804714e-05],[7499,1.3664282249414143e-05]],"xmax":1000000,"xticks":[1,10,100,1000,10000,100000,1000000],"ymin":1e-06},"cdepth":{"bin":3,"tot":[86344,52849,42609,34907,33353,31073,27060,24824,21782,21891,21377,20321,18700,18337,14874,13336,11932,11837,10853,9533,8187,8292,8386,6840,6328,6000,5347,5958,5996,5362,3429,3048,2600,2503,2009,2057,2081,2579,2677,2737,2437,2190,1630,1389,2386,2504,2446,1828,1190,770,498,311,442,1330,1583,955,1043,1744,1513,1387,1189,726,581,528,373,260,145,148,150,136,52,16,7,16,15,5,6,3,5,4,4],"len":243},"cmult":[[1,221187],[2,25319],[3,92144],[4,830],[5,1813],[6,15],[7,0],[8,4513]],"cmult_ymax":240000,"cupset":{"cols":["Beal","FLT","BSD","Ш (EC)","Ш (AV)","FF BSD","Tate ℚ","Tate ℤ"],"rows":[{"ps":[2],"n":195229},{"ps":[2,3,4],"n":56532},{"ps":[5,6,7],"n":35463},{"ps":[5],"n":15186},{"ps":[0,1],"n":13404},{"ps":[3,4],"n":10802},{"ps":[4],"n":7371},{"ps":[0,1,2,3,4,5,6,7],"n":4513},{"ps":[3],"n":3383},{"ps":[0,1,2,3,4],"n":1723},{"ps":[2,3],"n":955},{"ps":[2,5,6,7],"n":830},{"ps":[0,1,2],"n":149},{"ps":[6,7],"n":102},{"ps":[0,1,5,6,7],"n":71},{"ps":[2,5],"n":49},{"ps":[2,3,5,6,7],"n":19},{"ps":[6],"n":14}]}}</script>
+<script>const TITLES = {"ja": "openai/math 2026-12-14・19 追加分の証明ネットワーク", "en": "Proof network of the openai/math additions of December 14 and 19, 2026"};
+/* 言語の切り替え。優先順位: URL の ?lang= → 前回このサイトで選んだ言語 → ブラウザの言語 (日本語でなければ英語) */
+const rblLang = (function () {
+  const LANGS = ['ja', 'en'];
+  let cur = null, applyFn = null;
+  function initial() {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem('rbl-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    return /^ja\b/i.test(navigator.language || 'ja') ? 'ja' : 'en';
+  }
+  function relink(l) {      // サイト内のリンク (相対 URL) に、今の言語を引き継ぐ
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (!h || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h)) return;
+      const m = h.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+      const p = new URLSearchParams(m[2] || ''); p.set('lang', l);
+      a.setAttribute('href', m[1] + '?' + p.toString() + (m[3] || ''));
+    });
+  }
+  function set(l, byUser) {
+    if (!LANGS.includes(l) || l === cur) return;
+    cur = l;
+    document.documentElement.lang = l;
+    const sw = document.getElementById('langsw'); if (sw) sw.setAttribute('aria-checked', String(l === 'en'));
+    document.querySelectorAll('.langbar [data-l]').forEach(e => e.classList.toggle('on', e.dataset.l === l));
+    if (applyFn) applyFn(l);
+    relink(l);
+    if (byUser) {
+      try { localStorage.setItem('rbl-lang', l); } catch (e) {}
+      try { const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {}
+    }
+  }
+  function start(apply) {   // apply(lang): ページの中身をその言語にする関数
+    applyFn = apply;
+    const sw = document.getElementById('langsw');
+    if (sw) sw.addEventListener('click', () => set(cur === 'en' ? 'ja' : 'en', true));
+    document.querySelectorAll('.langbar [data-l]').forEach(e => e.addEventListener('click', () => set(e.dataset.l, true)));
+    set(initial(), false);
+    if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }
+  return { start: start, set: set, get: () => cur, relink: relink };
+})();
+
+function DRAW(D) {
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = x => x.toLocaleString('en-US');
+const TX = D.t;
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function tpl(s, o) { return s.replace(/\{(\w+)\}/g, (m, k) => o[k]); }
+const tt = document.getElementById('tt');
+function showTip(ev, htmlText) {
+  tt.innerHTML = htmlText; tt.style.display = 'block';
+  const w = tt.offsetWidth, h = tt.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tt.style.left = Math.max(4, x) + 'px'; tt.style.top = Math.max(4, y) + 'px';
+}
+function hideTip() { tt.style.display = 'none'; }
+function svgX(svg, ev, vbW) { const r = svg.getBoundingClientRect(); return (ev.clientX - r.left) * vbW / r.width; }
+function pct(x) { return x >= 0.1 ? (100 * x).toFixed(0) + '%' : x >= 0.01 ? (100 * x).toFixed(1) + '%' : x >= 0.001 ? (100 * x).toFixed(2) + '%' : (100 * x).toFixed(3) + '%'; }
+
+/* ---------- 分野を節点にしたネットワーク ---------- */
+(function () {
+  const host = document.getElementById('net'); if (!host) return;
+  const N = D.net, W = N.w, H = N.h, byId = {};
+  N.nodes.forEach(v => byId[v.id] = v);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': TX.aria_net }, host);
+  el('text', { x: 16, y: H - 14 }, svg, TX.net_x);
+  const cmax = Math.max(...N.edges.map(e => e[2]));
+  const gE = el('g', {}, svg), gN = el('g', {}, svg);
+  const lines = N.edges.map(e => {
+    const a = byId[e[0]], b = byId[e[1]];
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, k = 0.12;
+    const p = el('path', { d: `M${a.x} ${a.y}Q${mx - dy * k} ${my + dx * k} ${b.x} ${b.y}`, fill: 'none', stroke: 'var(--axis)',
+      'stroke-width': (0.6 + 5 * Math.log(1 + e[2]) / Math.log(1 + cmax)).toFixed(2), 'stroke-opacity': 0.55, 'stroke-linecap': 'round' }, gE);
+    return { e: e, p: p };
+  });
+  function focus(id) {
+    lines.forEach(l => {
+      const out = id && l.e[0] === id, inn = id && l.e[1] === id;
+      l.p.setAttribute('stroke', out ? 'var(--s1)' : inn ? 'var(--s2)' : 'var(--axis)');
+      l.p.setAttribute('stroke-opacity', !id ? 0.55 : (out || inn) ? 0.95 : 0.12);
+    });
+  }
+  N.nodes.forEach(v => {
+    const g = el('g', { style: 'cursor:default' }, gN);
+    el('circle', { cx: v.x, cy: v.y, r: v.r, fill: 'var(--q2)', stroke: 'var(--q4)', 'stroke-width': 1.5 }, g);
+    if (v['new'] > 0) {   /* 内側の濃い円: 面積の比が今回の追加の割合 */
+      const f = Math.sqrt(v['new'] / v.n);
+      if (f > 0) el('circle', { cx: v.x, cy: v.y, r: Math.max(1.5, v.r * f - 1), fill: 'var(--q4)', 'fill-opacity': 0.55 }, g);
+    }
+    /* ラベルは常に円の下 (配置は Python の側で、円とラベルが重ならないように決めてある) */
+    el('text', { x: v.x, y: v.y + v.r + 13, 'text-anchor': 'middle', class: 'ink', style: 'font-size:11px;paint-order:stroke;stroke:var(--surface);stroke-width:3px' }, g, v.label);
+    el('text', { x: v.x, y: v.y + v.r + 26, 'text-anchor': 'middle', class: 'tick', style: 'paint-order:stroke;stroke:var(--surface);stroke-width:3px' }, g, fmt(v.n));
+    g.addEventListener('pointermove', ev => {
+      focus(v.id);
+      const outs = N.edges.filter(e => e[0] === v.id).slice(0, 5).map(e => byId[e[1]].label + ' ' + fmt(e[2]));
+      const ins = N.edges.filter(e => e[1] === v.id).slice(0, 5).map(e => byId[e[0]].label + ' ' + fmt(e[2]));
+      showTip(ev, tpl(TX.net_tip, { g: v.label, n: fmt(v.n), nw: fmt(v['new']), l: fmt(v.lines), h: (v.wall / 3600).toFixed(1), a: v.d0, b: v.d1, m: v.dm.toFixed(0) })
+        + (outs.length ? '<br><span class="k">' + TX.net_imports + '</span> ' + outs.join(', ') : '') + (ins.length ? '<br><span class="k">' + TX.net_imported + '</span> ' + ins.join(', ') : ''));
+    });
+    g.addEventListener('pointerleave', () => { focus(null); hideTip(); });
+  });
+})();
+
+/* ---------- 深さごとの個数 (面)。S = {bin, tot, new?, len} ---------- */
+function silChart(id, S, o) {
+  const host = document.getElementById(id); if (!host) return;
+  const W = o.w || 560, H = o.h || 320, ML = o.ml || 58, MR = 14, MT = 26, MB = 40;
+  const ymax = Math.pow(10, Math.ceil(Math.log10(Math.max(...S.tot)))), lo = Math.log10(0.6), hi = Math.log10(ymax);
+  const X = v => ML + (W - ML - MR) * v / S.len;
+  const Y = v => v <= 0 ? H - MB : H - MB - (H - MT - MB) * (Math.log10(v) - lo) / (hi - lo);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.aria }, host);
+  for (let v = 1; v <= ymax; v *= 10) {
+    el('line', { x1: ML, x2: W - MR, y1: Y(v), y2: Y(v), stroke: 'var(--grid)' }, svg);
+    el('text', { x: ML - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' }, svg, fmt(v));
+  }
+  const step = S.len > 2000 ? 500 : S.len > 800 ? 200 : S.len > 400 ? 100 : S.len > 160 ? 50 : 20;
+  for (let v = 0; v <= S.len; v += step) el('text', { x: X(v), y: H - MB + 15, 'text-anchor': 'middle', class: 'tick' }, svg, fmt(v));
+  const area = arr => {
+    let p = `M${X(0).toFixed(1)} ${H - MB}`;
+    arr.forEach((v, i) => { const y = Y(v).toFixed(1); p += `L${X(i * S.bin).toFixed(1)} ${y}L${X(Math.min((i + 1) * S.bin, S.len)).toFixed(1)} ${y}`; });
+    return p + `L${X(S.len).toFixed(1)} ${H - MB}Z`;
+  };
+  el('path', { d: area(S.tot), fill: 'var(--q2)' }, svg);
+  if (S['new']) el('path', { d: area(S['new']), fill: 'var(--q4)' }, svg);
+  el('line', { x1: ML, x2: W - MR, y1: H - MB, y2: H - MB, stroke: 'var(--axis)' }, svg);
+  el('text', { x: ML, y: H - 6 }, svg, o.xl);
+  if (o.yl) el('text', { x: ML, y: 14 }, svg, o.yl);
+  const cur = el('line', { y1: MT, y2: H - MB, class: 'hl', visibility: 'hidden' }, svg);
+  const hit = el('rect', { x: ML, y: MT - 4, width: W - ML - MR, height: H - MT - MB + 4, fill: 'transparent' }, svg);
+  hit.addEventListener('pointermove', ev => {
+    const i = Math.max(0, Math.min(S.tot.length - 1, Math.floor((svgX(svg, ev, W) - ML) / (W - ML - MR) * S.len / S.bin)));
+    const xm = X(Math.min(i * S.bin + S.bin / 2, S.len));
+    cur.setAttribute('x1', xm); cur.setAttribute('x2', xm); cur.setAttribute('visibility', 'visible');
+    showTip(ev, tpl(o.tip, { a: fmt(i * S.bin), b: fmt(Math.min((i + 1) * S.bin, S.len) - 1), t: fmt(S.tot[i]), s: S['new'] ? fmt(S['new'][i]) : '' }));
+  });
+  hit.addEventListener('pointerleave', () => { hideTip(); cur.setAttribute('visibility', 'hidden'); });
+}
+silChart('sil', D.sil, { xl: TX.sil_x, tip: TX.sil_tip, aria: TX.aria_sil });
+
+/* ---------- 「値が k 以上のものの割合」の図 (両対数)。series = [[名前, 色, [[k, 割合], ..]], ..] ---------- */
+function ccdfChart(id, series, o) {
+  const host = document.getElementById(id); if (!host) return;
+  const W = 560, H = 320, ML = o.ml || 58, MR = o.mr || 96, MT = 26, MB = 40, xmax = o.xmax, ymin = o.ymin;
+  const X = k => ML + (W - ML - MR) * Math.log10(k) / Math.log10(xmax), Y = f => MT + (H - MT - MB) * Math.log10(f) / Math.log10(ymin);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.aria }, host);
+  for (let f = 1; f >= ymin * 0.999; f /= 10) {
+    el('line', { x1: ML, x2: W - MR, y1: Y(f), y2: Y(f), stroke: 'var(--grid)' }, svg);
+    el('text', { x: ML - 6, y: Y(f) + 4, 'text-anchor': 'end', class: 'tick' }, svg, f >= 0.01 ? Math.round(100 * f) + '%' : (100 * f).toFixed(Math.round(-Math.log10(f)) - 2) + '%');
+  }
+  for (const k of o.xticks) el('text', { x: X(k), y: H - MB + 15, 'text-anchor': 'middle', class: 'tick' }, svg, k >= 1e6 ? '10' + String(Math.round(Math.log10(k))).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]) : fmt(k));
+  el('line', { x1: ML, x2: W - MR, y1: H - MB, y2: H - MB, stroke: 'var(--axis)' }, svg);
+  el('text', { x: ML, y: H - 6 }, svg, o.xl);
+  el('text', { x: ML, y: 14 }, svg, o.yl);
+  const ends = series.map(([name, col, a]) => {
+    a = a.filter(p => p[0] <= xmax && p[1] >= ymin);
+    el('path', { d: a.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(''), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    const last = a[a.length - 1];
+    el('circle', { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: col, stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+    return { x: X(last[0]), y: Y(last[1]), name: name };
+  });
+  ends.sort((a, b) => b.y - a.y);
+  let floor = H - MB - 10;
+  for (const e of ends) { e.ly = Math.min(e.y, floor); floor = e.ly - 15; }
+  if (!o.nolabel) ends.forEach(e => el('text', { x: Math.min(e.x + 9, W - MR + 6), y: e.ly + 4, class: 'ink' }, svg, e.name));
+  const cur = el('line', { y1: MT, y2: H - MB, class: 'hl', visibility: 'hidden' }, svg);
+  const at = (a, k) => { let v = 0; for (const p of a) { if (p[0] >= k) { v = p[1]; break; } } return v; };
+  const hit = el('rect', { x: ML, y: MT, width: W - ML - MR, height: H - MT - MB, fill: 'transparent' }, svg);
+  hit.addEventListener('pointermove', ev => {
+    const k = Math.max(1, Math.round(Math.pow(xmax, (svgX(svg, ev, W) - ML) / (W - ML - MR))));
+    cur.setAttribute('x1', X(k)); cur.setAttribute('x2', X(k)); cur.setAttribute('visibility', 'visible');
+    showTip(ev, tpl(o.head, { k: fmt(k) }) + series.map(([name, col, a]) => { const v = at(a, k); return '<br><span class="k">' + name + '</span> ' + (v ? pct(v) : '0'); }).join(''));
+  });
+  hit.addEventListener('pointerleave', () => { hideTip(); cur.setAttribute('visibility', 'hidden'); });
+}
+ccdfChart('deg', [[TX.deg_out, 'var(--s1)', D.deg.out], [TX.deg_in, 'var(--s2)', D.deg['in']]],
+  { xmax: 1000, ymin: 1e-5, xticks: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], xl: TX.deg_x, yl: TX.deg_y, head: TX.deg_head, aria: TX.aria_deg });
+
+/* ---------- 最長の鎖に沿った import 閉包の大きさ (1 本の線、縦は対数) ---------- */
+(function () {
+  const host = document.getElementById('chain'); if (!host) return;
+  const v = D.chain, W = 1160, H = 300, ML = 56, MR = 16, MT = 26, MB = 40;
+  const ymax = Math.pow(10, Math.ceil(Math.log10(Math.max(...v))));
+  const X = i => ML + (W - ML - MR) * i / (v.length - 1), Y = c => H - MB - (H - MT - MB) * Math.log10(Math.max(c, 1)) / Math.log10(ymax);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': TX.aria_chain }, host);
+  for (let c = 1; c <= ymax; c *= 10) {
+    el('line', { x1: ML, x2: W - MR, y1: Y(c), y2: Y(c), stroke: 'var(--grid)' }, svg);
+    el('text', { x: ML - 6, y: Y(c) + 4, 'text-anchor': 'end', class: 'tick' }, svg, fmt(c));
+  }
+  for (let i = 0; i < v.length; i += 25) el('text', { x: X(i), y: H - MB + 15, 'text-anchor': 'middle', class: 'tick' }, svg, i);
+  el('line', { x1: ML, x2: W - MR, y1: H - MB, y2: H - MB, stroke: 'var(--axis)' }, svg);
+  el('text', { x: ML, y: H - 6 }, svg, TX.chain_x);
+  el('text', { x: ML, y: 14 }, svg, TX.chain_y);
+  el('path', { d: v.map((c, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(c).toFixed(1)).join(''), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+  const dot = el('circle', { r: 4.5, fill: 'var(--s1)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' }, svg);
+  const hit = el('rect', { x: ML, y: MT, width: W - ML - MR, height: H - MT - MB, fill: 'transparent' }, svg);
+  hit.addEventListener('pointermove', ev => {
+    const i = Math.max(0, Math.min(v.length - 1, Math.round((svgX(svg, ev, W) - ML) / (W - ML - MR) * (v.length - 1))));
+    dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(v[i])); dot.setAttribute('visibility', 'visible');
+    showTip(ev, tpl(TX.chain_tip, { i: i, m: D.chain_mods[i].replace(/^OAI\./, '').replace(/\./g, '.<wbr>'), c: fmt(v[i]) }));
+  });
+  hit.addEventListener('pointerleave', () => { hideTip(); dot.setAttribute('visibility', 'hidden'); });
+})();
+
+/* ---------- 組ごとの共有 (UpSet 図)。U = {cols, rows: [{ps, n, ..}]} ---------- */
+function textW(s) { let w = 0; for (const ch of s) w += ch.codePointAt(0) >= 0x2e80 ? 11 : 6.5; return w; }   /* 11 px の文字列の幅の目安 (全角 11 px、欧文 6.5 px) */
+function upset(id, U, o) {
+  const host = document.getElementById(id); if (!host) return;
+  /* 上の余白は、-50° に傾けた列の見出しのうち最も長いものが入る高さ (sin 50° = 0.766) */
+  const nc = U.cols.length, cw = o.cw || 34, rh = 22, ML = 8, MT = Math.max(56, Math.ceil(Math.max(...U.cols.map(textW)) * 0.766) + 30);
+  const BX = ML + nc * cw + 18, W = 1160, BW = W - BX - 80;
+  const H = MT + U.rows.length * rh + 10, nmax = Math.max(...U.rows.map(r => r.n));
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': TX.aria_up }, host);
+  U.cols.forEach((c, j) => {
+    const x = ML + j * cw + cw / 2;
+    el('text', { x: x, y: MT - 10, 'text-anchor': 'start', class: 'ink', transform: `rotate(-50 ${x} ${MT - 10})` }, svg, c);
+  });
+  el('text', { x: BX, y: MT - 10 }, svg, o.bar);   /* 棒の左端にそろえる。見出しはこの高さでは最後の列の中心から右へ 12 px までなので、重ならない */
+  U.rows.forEach((r, i) => {
+    const y = MT + i * rh + rh / 2, g = el('g', {}, svg);
+    if (i % 2 === 0) el('rect', { x: 0, y: y - rh / 2, width: W, height: rh, fill: 'var(--page)' }, g);
+    for (let j = 0; j < nc; j++) el('circle', { cx: ML + j * cw + cw / 2, cy: y, r: 3, fill: 'var(--grid)' }, g);
+    if (r.ps.length > 1) el('line', { x1: ML + r.ps[0] * cw + cw / 2, x2: ML + r.ps[r.ps.length - 1] * cw + cw / 2, y1: y, y2: y, stroke: 'var(--ink)', 'stroke-width': 2 }, g);
+    for (const j of r.ps) el('circle', { cx: ML + j * cw + cw / 2, cy: y, r: 5.5, fill: 'var(--ink)' }, g);
+    const w = Math.max(2, BW * r.n / nmax), rad = Math.min(4, w);
+    el('path', { d: `M${BX} ${y - 6}H${BX + w - rad}Q${BX + w} ${y - 6} ${BX + w} ${y - 6 + rad}V${y + 6 - rad}Q${BX + w} ${y + 6} ${BX + w - rad} ${y + 6}H${BX}Z`, fill: 'var(--s1)' }, g);
+    el('text', { x: BX + w + 6, y: y + 4, class: 'tick ink' }, g, fmt(r.n));
+    const hit = el('rect', { x: 0, y: y - rh / 2, width: W, height: rh, fill: 'transparent' }, g);
+    hit.addEventListener('pointermove', ev => showTip(ev, tpl(o.tip, { ps: r.ps.map(j => U.cols[j]).join(', '), c: fmt(r.n), l: r.lines !== undefined ? fmt(r.lines) : '', h: r.h !== undefined ? r.h.toFixed(1) : '' })));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+}
+upset('upset', D.upset, { bar: TX.up_bar, tip: TX.up_tip, cw: 40 });
+
+/* ---------- 棒の図。M = [[ラベル, 個数], ..] ---------- */
+function multChart(id, M, o) {
+  const host = document.getElementById(id); if (!host) return;
+  const W = 560, H = 320, ML = 64, MR = 12, MT = 30, MB = 40;
+  const tot = M.reduce((s, r) => s + r[1], 0), ymax = o.ymax, bw = (W - ML - MR) / M.length;
+  const Y = v => H - MB - (H - MT - MB) * v / ymax;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.aria }, host);
+  for (let i = 0; i <= 3; i++) {
+    const v = ymax * i / 3;
+    el('line', { x1: ML, x2: W - MR, y1: Y(v), y2: Y(v), stroke: v ? 'var(--grid)' : 'var(--axis)' }, svg);
+    el('text', { x: ML - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' }, svg, fmt(Math.round(v)));
+  }
+  el('text', { x: ML, y: 14 }, svg, o.yl);
+  el('text', { x: ML, y: H - 6 }, svg, o.xl);
+  M.forEach((r, i) => {
+    const x = ML + i * bw + 3, w = bw - 6, y = Y(r[1]), h = Math.max(1, H - MB - y), rad = Math.min(4, h);
+    el('path', { d: `M${x} ${H - MB}V${y + rad}Q${x} ${y} ${x + rad} ${y}H${x + w - rad}Q${x + w} ${y} ${x + w} ${y + rad}V${H - MB}Z`, fill: 'var(--s1)' }, svg);
+    el('text', { x: x + w / 2, y: y - 5, 'text-anchor': 'middle', class: 'tick ink', style: 'font-size:10px' }, svg, fmt(r[1]));
+    el('text', { x: x + w / 2, y: H - MB + 15, 'text-anchor': 'middle', class: 'tick' }, svg, r[0]);
+    const hit = el('rect', { x: ML + i * bw, y: MT, width: bw, height: H - MT - MB, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', ev => showTip(ev, tpl(o.tip, { k: r[0], w: r[0] === 1 ? TX.result : TX.results, c: fmt(r[1]), p: tot ? (100 * r[1] / tot).toFixed(1) : '0' })));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+}
+
+/* ---------- 定数 (定理・定義) 単位の図 ---------- */
+if (D.cdeg) {
+  ccdfChart('cdeg', [[TX.cdeg_out, 'var(--s1)', D.cdeg.out], [TX.cdeg_in, 'var(--s2)', D.cdeg['in']], [TX.cdeg_ext, 'var(--s3)', D.cdeg.ext]],
+    { xmax: D.cdeg.xmax, ymin: D.cdeg.ymin, xticks: D.cdeg.xticks, xl: TX.cdeg_x, yl: TX.cdeg_y, head: TX.cdeg_head, aria: TX.aria_cdeg, ml: 70, mr: 24, nolabel: true });
+  ccdfChart('csize', [[TX.csize_proof, 'var(--s1)', D.csize.proof], [TX.csize_type, 'var(--s2)', D.csize.type]],
+    { xmax: D.csize.xmax, ymin: D.csize.ymin, xticks: D.csize.xticks, xl: TX.csize_x, yl: TX.csize_y, head: TX.csize_head, aria: TX.aria_csize, ml: 70, mr: 24, nolabel: true });   /* 線の端の名前は、もう一方の線に重なることがあるので、凡例にする */
+  multChart('cmult', D.cmult, { ymax: D.cmult_ymax, xl: TX.cmult_x, yl: TX.cmult_y, tip: TX.cmult_tip, aria: TX.aria_cmult });
+  silChart('cdepth', D.cdepth, { w: 1160, h: 300, ml: 72, xl: TX.cdepth_x, tip: TX.cdepth_tip, aria: TX.aria_cdepth });   /* 縦軸の目盛が 1,000,000 以上になっても入る左の余白 */
+  upset('cupset', D.cupset, { bar: TX.cup_bar, tip: TX.cup_tip, cw: 34 });
+}
+}
+
+const mainEl = document.querySelector('main');
+const PAGE = { ja: mainEl.innerHTML }, DATA = {};
+{ const t = document.getElementById('alt-en'); if (t) PAGE.en = t.innerHTML; }
+let shown = 'ja', drawn = false;
+rblLang.start(l => {
+  if (!PAGE[l]) l = 'ja';
+  if (l !== shown) { mainEl.innerHTML = PAGE[l]; shown = l; drawn = false; }
+  if (drawn) return;
+  const D = DATA[l] || (DATA[l] = JSON.parse(document.getElementById('data-' + l).textContent));
+  mainEl.lang = l; if (TITLES[l]) document.title = TITLES[l];
+  document.getElementById('tt').style.display = 'none';
+  DRAW(D); drawn = true;
+});
+</script>
+</body></html>
