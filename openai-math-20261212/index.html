@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>openai/math 2026-12-12 追加分 ビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（対象の 22,359 モジュール。20,056 個をコンパイル、2,303 個は以前のビルドの成果物を使用）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>OpenAI の数学の形式化リポジトリ <a href="https://github.com/openai/math">openai/math</a> には、2026 年 12 月 12 日の更新で 12 本の論文とその Lean 形式化が追加されました。このレポートは、その追加分だけを RIKYU の計算ノード 1 台（144 コア）でビルドした記録です。リポジトリ全体（12 月 4 日の時点、191,169 モジュール）は 2 日前にビルドしてあり（<a href="../openai-math/">openai-math のレポート</a>）、今回はそのときの成果物を引き継いで、追加・変更された分だけをコンパイルしました。2026-12-13 の実行で、対象の全モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>ビルドの対象は 22,359 モジュールです。</b> リポジトリの <code>formalization.yaml</code>（主結果の一覧）にこの更新で足された 65 宣言は 25 個のファイルにあり、その 25 ファイルと、それらが import する本体のモジュールすべてを対象にしました。内訳は次のとおりです。
@@ -162,6 +163,7 @@ li{margin:3px 0}
 <h1>openai/math build report: the December 12, 2026 additions</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (22,359 target modules: 20,056 compiled, 2,303 reuse the artifacts of an earlier build)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>On December 12, 2026, twelve manuscripts and their Lean formalizations were added to <a href="https://github.com/openai/math">openai/math</a>, OpenAI's repository of formalized mathematics. This report records a build of only that addition, on one RIKYU compute node (144 cores). The whole repository as of December 4 (191,169 modules) had been built two days earlier (<a href="../openai-math/">the openai-math report</a>); this build reuses the artifacts of that build and compiles only what was added or changed. In the run of 2026-12-13, every target module built without errors.</p>
 <ul>
 <li><b>The build target is 22,359 modules.</b> The 65 declarations that this update added to the repository's <code>formalization.yaml</code> (the list of main results) are in 25 files; the target is those 25 files and every project module they import. The breakdown is as follows.

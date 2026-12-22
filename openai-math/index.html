@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>openai/math ビルドレポート（分散直接ビルド）</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（本体の全 191,169 モジュールをビルド。途中で止まった区間は、続きから再開）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>OpenAI が公開している数学の Lean 形式化のリポジトリ <a href="https://github.com/openai/math">openai/math</a>（2026-12-04 のコミット <code>231fff3</code>、Lean 4.34.1）を、RIKYU の計算ノードでビルドした記録です。<code>lean/OAI</code> 以下の全 191,169 モジュール（約 3,326 万行）をビルドしました。2026-12-11 の実行で、全モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>本体のコンパイルは合計 9 時間 27 分、費用は 19,015 円でした。</b> 最初のジョブの開始から最後のジョブの終了までは 11 時間 26 分です。費用の内訳は、準備とビルド方法の照合が 1,189 円、予行が 428 円、本番が 17,398 円です。本番は 2 ノード（288 コア）で始め、終盤は 1 ノードで行いました。</li>
@@ -163,6 +164,7 @@ li{margin:3px 0}
 <h1>openai/math build report (distributed direct build)</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 191,169 project modules built; segments stopped midway were resumed from where they stopped)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building <a href="https://github.com/openai/math">openai/math</a>, the repository of Lean formalizations of mathematics published by OpenAI (commit <code>231fff3</code> of 2026-12-04, Lean 4.34.1), on compute nodes of RIKYU. All 191,169 modules under <code>lean/OAI</code> (about 33.26 million lines) were built. The run was on 2026-12-11, and every module built without errors.</p>
 <ul>
 <li><b>Compiling the project took 9 h 27 min in total and cost 19,015 JPY.</b> From the start of the first job to the end of the last one, 11 h 26 min passed. The cost is 1,189 JPY for the preparation and the check of the build method, 428 JPY for the pilot runs, and 17,398 JPY for the production runs. The production started on 2 nodes (288 cores) and its final part ran on 1 node.</li>

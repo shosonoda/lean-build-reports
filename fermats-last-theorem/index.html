@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>fermats-last-theorem ビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>フェルマーの最終定理の形式化（<a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a>、Lean 4.33.1）を、RIKYU の計算ノード 1 台（144 コア）でビルドした記録です。プロジェクト本体は 60,475 モジュール（約 1,350 万行）で、依存する Mathlib などの 8,690 モジュールもソースからビルドしました。2026-12-09 から 12-10 にかけての実行で、全モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>ジョブ全体は 3 時間 16 分、費用は 3,929 円でした。</b> 内訳は、Mathlib などの依存のビルドが 14 分 21 秒、本体のビルドが約 2 時間 54 分（見本 200 モジュールが 9 分 43 秒、残りの 60,275 モジュールが 2 時間 44 分 20 秒）、ビルド方法の確認が 6 分 09 秒、ソース・ツールチェーン・依存の取得が約 1 分半です。</li>
@@ -154,6 +155,7 @@ li{margin:3px 0}
 <h1>fermats-last-theorem build report</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building the formalization of Fermat’s Last Theorem (<a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a>, Lean 4.33.1) on one compute node of RIKYU (144 cores). The project itself has 60,475 modules (about 13.5 million lines), and the 8,690 modules of Mathlib and the other dependencies were also built from source. The run was from 2026-12-09 to 12-10, and every module built without errors.</p>
 <ul>
 <li><b>The whole job took 3 h 16 min and cost 3,929 JPY.</b> Building Mathlib and the other dependencies took 14 min 21 s, building the project about 2 h 54 min (9 min 43 s for the 200 sample modules and 2 h 44 min 20 s for the remaining 60,275), checking the build method 6 min 09 s, and fetching the source, the toolchain and the dependencies about a minute and a half.</li>

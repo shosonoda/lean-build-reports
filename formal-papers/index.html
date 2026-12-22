@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>formal-papers ビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>本体の全 84,019 モジュールのビルドが完了（途中で失敗・打ち切りになったジョブあり）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>formal-papers（Lean 4.36.0。本体の PaperLib は 84,019 モジュール・約 8,000 万行）を、RIKYU の計算ノード（1 台 144 コア）を最大 6 台使ってソースからビルドした記録です。Mathlib と TauCeti はビルド済みキャッシュを使い、Cslib と CslibFrontier の必要な部分（2,263 モジュール）はソースからビルドしました。</p>
 <ul>
 <li><b>結果: PaperLib の 84,019 モジュールすべてをビルドでき、費用は 7,559 円でした。</b> ソースの誤りによる失敗は 1 個もありません。ジョブが動いていた時間は 3 時間 15 分です（準備 26 分、core 53 分、6 シャード並列 68 分、追加ジョブ 48 分）。途中に、費用の確認と原因の調査で止まっていた時間が 2 回（4 時間 30 分と 1 時間 32 分）入っています。</li>
@@ -161,6 +162,7 @@ li{margin:3px 0}
 <h1>formal-papers build report</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>All 84,019 project modules built (some jobs failed or were cut off along the way)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building formal-papers (Lean 4.36.0; the project library PaperLib has 84,019 modules and about 80 million lines) from source on up to 6 compute nodes of RIKYU (144 cores each). Mathlib and TauCeti came from prebuilt caches, and the required part of Cslib and CslibFrontier (2,263 modules) was built from source.</p>
 <ul>
 <li><b>Result: all 84,019 modules of PaperLib were built, at a cost of 7,559 JPY.</b> Not a single failure was due to an error in the source. The jobs ran for 3 h 15 min in total (preparation 26 min, core 53 min, 6 shards in parallel 68 min, an additional job 48 min). In between, the work was paused twice (4 h 30 min and 1 h 32 min) to confirm the cost and to investigate a cause.</li>

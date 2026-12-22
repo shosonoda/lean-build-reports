@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>alpoge-rh ビルドレポート（8 ノードの分散直接ビルド）</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>Alpöge 氏が公開している Riemann 予想の Lean 形式化の配布物（<a href="https://alpo.ge/">alpo.ge</a> の <code>lean.tar.gz</code>、Lean 4.33.1、175,187 モジュール・約 1,737 万行）を、RIKYU の計算ノード 8 台（合計 1,152 コア）でビルドした記録です。このプロジェクトをどこまで短い時間でビルドできるかを確かめるために行いました。2026-12-10 の実行で、全モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>本体のビルドは 41 分 38 秒、ジョブ全体は 45 分、費用は 7,208 円でした。</b> ジョブの内訳は、準備（ソースの展開、ツールチェーン、依存パッケージ、Mathlib のビルド済みキャッシュの取得）が 2 分 30 秒、ビルドの工程が 42 分 09 秒（スケジューラの起動 28.5 秒を含む）、成果物の確認が 8 秒です。</li>
@@ -152,6 +153,7 @@ li{margin:3px 0}
 <h1>alpoge-rh build report (distributed direct build on 8 nodes)</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building the distribution of the Lean formalization of the Riemann Hypothesis published by Alpöge (<code>lean.tar.gz</code> from <a href="https://alpo.ge/">alpo.ge</a>; Lean 4.33.1; 175,187 modules, about 17.37 million lines) on 8 compute nodes of RIKYU (1,152 cores in total). The aim was to find out how short the build of this project can be made. The run was on 2026-12-10, and every module built without errors.</p>
 <ul>
 <li><b>Building the project took 41 min 38 s, the whole job 45 min, and the cost was 7,208 JPY.</b> Within the job, the preparation (unpacking the source, the toolchain, the dependency packages and the prebuilt Mathlib cache) took 2 min 30 s, the build phase 42 min 09 s (including 28.5 s to start the scheduler), and checking the artifacts 8 s.</li>

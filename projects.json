@@ -159,7 +159,10 @@
    "status": "Build succeeded (all 229,751 project modules built; 1 segment was cut off by a compute-node failure and redone)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "openai-math-20261212",
@@ -215,7 +218,10 @@
    "modules_compiled": 20056,
    "modules_reused": 2303,
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "symmetric-q-stability-lean",
@@ -318,7 +324,10 @@
    "status": "Build succeeded (all 191,169 project modules built; segments stopped midway were resumed from where they stopped)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "mathlib4",
@@ -368,7 +377,10 @@
    "status": "Build succeeded (all phases finished normally)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "alpoge-rh",
@@ -418,7 +430,10 @@
    "status": "Build succeeded (all phases finished normally)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "fermats-last-theorem",
@@ -468,7 +483,10 @@
    "status": "Build succeeded (all phases finished normally)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "navier-stokes",
@@ -518,7 +536,10 @@
    "status": "Build succeeded (all phases finished normally)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "formal-papers",
@@ -568,7 +589,10 @@
    "status": "All 84,019 project modules built (some jobs failed or were cut off along the way)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "ias-resolutions",
@@ -652,7 +676,10 @@
     }
    ],
    "yen_total": 6114
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  },
  {
   "name": "openai-ym-20261028",
@@ -702,6 +729,9 @@
    "status": "Build succeeded (all phases finished normally)",
    "status_level": "good",
    "comparator": false
-  }
+  },
+  "pages": [
+   "proofnet.html"
+  ]
  }
 ]

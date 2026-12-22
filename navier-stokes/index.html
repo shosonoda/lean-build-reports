@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>navier-stokes ビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>Navier–Stokes 方程式の有限時間爆発の形式化（<a href="https://github.com/tristanbuckmaster/navier-stokes">tristanbuckmaster/navier-stokes</a> の <code>lean/</code> 以下、Lean 4.33.1）を、RIKYU の計算ノード 1 台（144 コア）でビルドした記録です。Mathlib はビルド済みキャッシュを使い、プロジェクト本体の 2,270 モジュール（約 61.6 万行）はすべてソースからコンパイルしました。2026-12-09 の実行で、全モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>ジョブ全体は 21 分、費用は 425 円でした。</b> 内訳は、本体のビルドが約 15 分（見本 200 モジュールが 3 分 48 秒、残りの 2,070 モジュールが 11 分 04 秒）、ビルド方法の確認が 3 分 55 秒、ツールチェーン・依存・Mathlib キャッシュの取得が約 2 分です。</li>
@@ -151,6 +152,7 @@ li{margin:3px 0}
 <h1>navier-stokes build report</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building the formalization of finite-time blow-up for the Navier–Stokes equations (the <code>lean/</code> directory of <a href="https://github.com/tristanbuckmaster/navier-stokes">tristanbuckmaster/navier-stokes</a>, Lean 4.33.1) on one compute node of RIKYU (144 cores). Mathlib came from the prebuilt cache, and all 2,270 modules of the project itself (about 616 thousand lines) were compiled from source. The run was on 2026-12-09, and every module built without errors.</p>
 <ul>
 <li><b>The whole job took 21 min and cost 425 JPY.</b> Building the project took about 15 min (3 min 48 s for the 200 sample modules and 11 min 04 s for the remaining 2,070), checking the build method 3 min 55 s, and fetching the toolchain, the dependencies and the Mathlib cache about 2 min.</li>

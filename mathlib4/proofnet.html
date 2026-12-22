@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mathlib4 の証明ネットワーク</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;
+--border:rgba(11,11,11,.10);--s1:#257de0;--s2:#f47230;--s3:#00b894;--mute:#9a9a9a;--code:#f1f1f1;--link:#1a62b8}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;
+--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--mute:#6f6f6f;--code:#242424;--link:#6aaef5}}
+*{box-sizing:border-box}
+a{color:var(--link)}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;line-height:1.3;margin:0 0 4px;font-weight:650}
+h2{font-size:19px;margin:44px 0 6px;font-weight:650}
+h3{font-size:15px;margin:18px 0 4px;font-weight:650}
+.card h3{margin-top:0}
+p{margin:6px 0 12px}
+.sub{color:var(--ink2);font-size:13px}
+p.sub{margin:4px 0 10px}
+.lead{max-width:84ch}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;margin:14px 0}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.grid2>.card{margin:0;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--ink2)}
+.kpi .v{font-size:24px;font-weight:650;line-height:1.25}
+.kpi .d{font-size:12px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;word-break:auto-phrase}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n{white-space:normal;min-width:3.4em}
+.tw{overflow-x:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+
+.langbar{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:13px}
+.langbar+main{padding-top:10px}
+.langbar .ll{appearance:none;background:none;border:0;padding:2px 2px;font:inherit;color:var(--ink2);cursor:pointer}
+.langbar .ll.on{color:var(--ink);font-weight:650}
+.langbar .sw{appearance:none;position:relative;width:38px;height:22px;border-radius:11px;border:0;padding:0;background:var(--axis);cursor:pointer;flex:none}
+.langbar .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.langbar .sw[aria-checked="true"]{background:var(--s1)}
+.langbar .sw[aria-checked="true"]::after{transform:translateX(16px)}
+.langbar button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.langbar .sw::after{transition:none}}
+@media print{.langbar{display:none}}
+</style></head><body>
+<div class="langbar" role="group" aria-label="Language / 言語"><button type="button" class="ll on" data-l="ja" lang="ja">日本語</button><button type="button" class="sw" id="langsw" role="switch" aria-checked="false" aria-label="English"></button><button type="button" class="ll" data-l="en" lang="en">English</button></div>
+<main lang="ja">
+<h1>mathlib4 の証明ネットワーク</h1>
+<p class="sub">ソース: <a href="https://github.com/leanprover-community/mathlib4">https://github.com/leanprover-community/mathlib4</a>（コミット <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>）。RIKYU でビルドし、ビルドした <code>.olean</code> から定数単位の依存グラフを取り出しました（20261221-123905、Lean 4.36.0）。ビルドの記録とモジュール単位の依存グラフの分析は<a href="./">ビルドレポート</a>にあります。</p>
+<h2 id="consts">1. 定理と定義のグラフ</h2>
+<p class="lead">ビルドした <code>.olean</code> から、本体の定数（定理・定義など）と、その型と証明に現れる定数への参照を取り出しました。本体の定数は 592,062 個（Lean が自動で作る補助の定数 222,585 個を含む）で、環境全体（Mathlib などを含む）は 807,070 個です。本体の中への参照が 12,399,547 本、本体の外（ライブラリ）への参照が 5,344,589 本あります。本体の中の参照だけをたどる最長の連鎖は 335 段です。</p>
+<div class="grid2"><div class="card tw"><h3>宣言の種類（補助の定数を除く）</h3><table>
+<tr><td>定理</td><td class="n">275,742</td></tr>
+<tr><td>定義</td><td class="n">79,718</td></tr>
+<tr><td>構成子</td><td class="n">5,170</td></tr>
+<tr><td>再帰子</td><td class="n">4,189</td></tr>
+<tr><td>帰納型</td><td class="n">4,183</td></tr>
+<tr><td>opaque</td><td class="n">475</td></tr>
+</table></div><div class="card tw"><h3>大きさと次数（本体の定数）</h3><table><tr><th></th><th class="n">中央値</th><th class="n">90%</th><th class="n">99%</th><th class="n">最大</th></tr>
+<tr><td>定理の証明の項の大きさ</td><td class="n">142</td><td class="n">805</td><td class="n">3,597</td><td class="n">95,124</td></tr>
+<tr><td>定理の型の大きさ</td><td class="n">90</td><td class="n">299</td><td class="n">780</td><td class="n">13,926</td></tr>
+<tr><td>本体の中から参照される数</td><td class="n">1</td><td class="n">9</td><td class="n">165</td><td class="n">121,056</td></tr>
+<tr><td>本体の中を参照する数</td><td class="n">14</td><td class="n">45</td><td class="n">120</td><td class="n">570</td></tr>
+<tr><td>本体の外を参照する数</td><td class="n">5</td><td class="n">20</td><td class="n">62</td><td class="n">248</td></tr>
+</table><p class="sub">大きさは項の DAG の節点の数（共有した部分は 1 回）。本体の中から 1 度も参照されない定数は 159,819 個（うち定理の宣言 102,377 個）。</p></div></div>
+<div class="card"><h3>次数の分布（x 以上の定数の数）</h3><div class="pn-key"><span><i style="background:var(--s1)"></i>本体の中から参照される数</span><span><i style="background:var(--s2)"></i>本体の中を参照する数</span><span><i style="background:var(--s3)"></i>本体の外を参照する数</span></div><svg viewBox="0 0 560 260" width="100%" style="max-width:560px" role="img" aria-label="定数の数"><line x1="56.0" x2="56.0" y1="10" y2="220" stroke="var(--grid)"/><text x="56.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">1</text><line x1="154.0" x2="154.0" y1="10" y2="220" stroke="var(--grid)"/><text x="154.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10</text><line x1="252.0" x2="252.0" y1="10" y2="220" stroke="var(--grid)"/><text x="252.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">2</tspan></text><line x1="350.0" x2="350.0" y1="10" y2="220" stroke="var(--grid)"/><text x="350.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">3</tspan></text><line x1="448.0" x2="448.0" y1="10" y2="220" stroke="var(--grid)"/><text x="448.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">4</tspan></text><line x1="546.0" x2="546.0" y1="10" y2="220" stroke="var(--grid)"/><text x="546.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">5</tspan></text><line x1="56" x2="546" y1="220.0" y2="220.0" stroke="var(--grid)"/><text x="52" y="223.0" font-size="10" text-anchor="end" fill="var(--ink2)">1</text><line x1="56" x2="546" y1="183.5" y2="183.5" stroke="var(--grid)"/><text x="52" y="186.5" font-size="10" text-anchor="end" fill="var(--ink2)">10</text><line x1="56" x2="546" y1="147.0" y2="147.0" stroke="var(--grid)"/><text x="52" y="150.0" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">2</tspan></text><line x1="56" x2="546" y1="110.4" y2="110.4" stroke="var(--grid)"/><text x="52" y="113.4" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">3</tspan></text><line x1="56" x2="546" y1="73.9" y2="73.9" stroke="var(--grid)"/><text x="52" y="76.9" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">4</tspan></text><line x1="56" x2="546" y1="37.4" y2="37.4" stroke="var(--grid)"/><text x="52" y="40.4" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">5</tspan></text><polyline points="56.0,14.2 85.5,25.1 102.8,30.6 115.0,34.7 132.3,39.9 138.8,41.9 154.0,46.5 165.2,50.0 179.0,54.1 191.3,57.7 203.5,61.3 215.1,64.8 227.3,68.4 239.8,72.2 252.0,75.9 264.1,79.6 276.5,83.2 288.7,86.6 301.0,90.3 313.3,93.8 325.5,97.6 337.8,101.3 350.0,104.7 362.3,108.0 374.5,111.9 386.7,116.3 399.0,121.2 411.3,125.5 423.5,129.6 435.8,132.9 448.0,137.8 460.2,141.6 472.5,146.3 484.8,152.6 497.0,160.0 509.3,167.7 521.5,178.1 533.7,185.1 546.0,209.0" fill="none" stroke="var(--s1)" stroke-width="2"/><polyline points="56.0,10.0 85.5,10.4 102.8,10.9 115.0,11.4 132.3,12.8 138.8,13.6 154.0,16.1 165.2,18.6 179.0,23.2 191.3,28.8 203.5,35.6 215.1,43.2 227.3,52.3 239.8,63.0 252.0,74.4 264.1,86.6 276.5,99.9 288.7,117.0 301.0,138.3 313.3,179.3 325.5,220.0" fill="none" stroke="var(--s2)" stroke-width="2"/><polyline points="56.0,10.6 85.5,11.9 102.8,14.1 115.0,16.3 132.3,20.7 138.8,22.8 154.0,29.1 165.2,34.7 179.0,42.5 191.3,49.8 203.5,57.2 215.1,64.5 227.3,75.0 239.8,90.5 252.0,108.1 264.1,129.5 276.5,159.6 288.7,198.0" fill="none" stroke="var(--s3)" stroke-width="2"/><text x="301.0" y="254" font-size="11" text-anchor="middle" fill="var(--ink2)">次数 x</text></svg><p class="sub">両対数。参照される数の分布の裾が長いのは、少数の基本的な補題と定義が多くの定数から使われるためです。</p></div>
+<h3>主定理の依存の錐</h3><p class="sub">錐 = 主定理から参照をたどって届く定数の全体（ライブラリを含む）。主定理は補題の統計と同じもの。</p><div class="card tw"><table><tr><th>主定理</th><th class="n">錐の定数</th><th class="n">うち本体</th><th class="n">本体の定理</th><th class="n">本体のモジュール</th><th class="n">深さ</th><th>公理</th></tr>
+<tr><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_div_atTop</code></td><td class="n">64,748</td><td class="n">57,207</td><td class="n">28,898</td><td class="n">1,935</td><td class="n">321</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>NumberField.<wbr>tendsto_sub_one_mul_dedekindZeta_nhdsGT</code></td><td class="n">66,325</td><td class="n">58,704</td><td class="n">29,711</td><td class="n">1,960</td><td class="n">321</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_false</code></td><td class="n">38,990</td><td class="n">32,235</td><td class="n">16,700</td><td class="n">1,256</td><td class="n">312</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_true</code></td><td class="n">38,990</td><td class="n">32,235</td><td class="n">16,700</td><td class="n">1,256</td><td class="n">312</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>ProbabilityTheory.<wbr>posterior_comp</code></td><td class="n">38,960</td><td class="n">32,207</td><td class="n">16,675</td><td class="n">1,260</td><td class="n">309</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+</table></div>
+<div class="grid2">
+<div class="card tw"><h3>本体の中でよく参照される定数</h3><table><tr><th>定数</th><th>種類</th><th class="n">参照される数</th></tr><tr><td><code>DFunLike.<wbr>coe</code></td><td>定義</td><td class="n">121,056</td></tr><tr><td><code>Set</code></td><td>帰納型</td><td class="n">110,622</td></tr><tr><td><code>CommSemiring.<wbr>toSemiring</code></td><td>定義</td><td class="n">98,510</td></tr><tr><td><code>CategoryTheory.<wbr>Category</code></td><td>帰納型</td><td class="n">86,954</td></tr><tr><td><code>PartialOrder.<wbr>toPreorder</code></td><td>定義</td><td class="n">85,311</td></tr><tr><td><code>CategoryTheory.<wbr>Category.<wbr>toCategoryStruct</code></td><td>定義</td><td class="n">84,655</td></tr><tr><td><code>Quiver.<wbr>Hom</code></td><td>定義</td><td class="n">80,771</td></tr><tr><td><code>CategoryTheory.<wbr>CategoryStruct.<wbr>toQuiver</code></td><td>定義</td><td class="n">80,395</td></tr><tr><td><code>Semiring.<wbr>toNonAssocSemiring</code></td><td>定義</td><td class="n">78,214</td></tr><tr><td><code>AddMonoid.<wbr>toAddZeroClass</code></td><td>定義</td><td class="n">74,497</td></tr><tr><td><code>Preorder.<wbr>toLE</code></td><td>定義</td><td class="n">70,394</td></tr><tr><td><code>AddZeroClass.<wbr>toAddZero</code></td><td>定義</td><td class="n">67,171</td></tr><tr><td><code>Set.<wbr>instMembership</code></td><td>定義</td><td class="n">64,154</td></tr><tr><td><code>SetLike.<wbr>instMembership</code></td><td>定義</td><td class="n">61,235</td></tr><tr><td><code>AddCommGroup.<wbr>toAddCommMonoid</code></td><td>定義</td><td class="n">53,511</td></tr></table><p class="sub">上位 40 個から、Lean が自動で作る補助の定理（<code>_proof_1</code> など）を除いたもの。</p></div>
+<div class="card tw"><h3>証明の項が大きい定理</h3><table><tr><th>定理</th><th class="n">大きさ</th></tr><tr><td><code>CategoryTheory.<wbr>Functor.<wbr>IsDenseSubsite.<wbr>isIso_ranCounit_app_of_isDenseSubsite</code></td><td class="n">95,124</td></tr><tr><td><code>_private.<wbr>Mathlib.<wbr>LinearAlgebra.<wbr>RootSystem.<wbr>Finite.<wbr>G2.<wbr>0.<wbr>RootPairing.<wbr>EmbeddedG2.<wbr>isOrthogonal_short_and_long_aux.<wbr>_proof_1_1</code></td><td class="n">70,403</td></tr><tr><td><code>AlgebraicGeometry.<wbr>Proj.<wbr>lift_awayMapₐ_awayMapₐ_surjective</code></td><td class="n">68,808</td></tr><tr><td><code>Algebra.<wbr>exists_etale_isIdempotentElem_forall_liesOver_eq_aux</code></td><td class="n">65,053</td></tr><tr><td><code>WeierstrassCurve.<wbr>variableChange_Δ</code></td><td class="n">63,517</td></tr><tr><td><code>WeierstrassCurve.<wbr>isHomogeneous_addSubMapCoeff</code></td><td class="n">60,904</td></tr><tr><td><code>AlgebraicGeometry.<wbr>isIso_pushoutSection_of_iSup_eq</code></td><td class="n">53,561</td></tr><tr><td><code>_private.<wbr>Mathlib.<wbr>RingTheory.<wbr>Etale.<wbr>QuasiFinite.<wbr>0.<wbr>Algebra.<wbr>exists_etale_completeOrthogonalIdempotents_forall_liesOver_eq&#x27;</code></td><td class="n">52,926</td></tr><tr><td><code>CategoryTheory.<wbr>Bicategory.<wbr>mateEquiv_vcomp</code></td><td class="n">50,474</td></tr><tr><td><code>_private.<wbr>Mathlib.<wbr>AlgebraicGeometry.<wbr>EllipticCurve.<wbr>IsomOfJ.<wbr>0.<wbr>WeierstrassCurve.<wbr>exists_variableChange_of_char_ne_two_or_three</code></td><td class="n">49,964</td></tr></table></div>
+</div>
+<h3>本体の外のライブラリ</h3><div class="card tw"><table><tr><th>パッケージ（モジュール名の先頭）</th><th class="n">使われた定数</th><th class="n">環境にある定数</th><th class="n">参照の数</th></tr><tr><td><code>Init</code></td><td class="n">7,308</td><td class="n">66,150</td><td class="n">5,222,115</td></tr><tr><td><code>Lean</code></td><td class="n">3,219</td><td class="n">77,151</td><td class="n">105,858</td></tr><tr><td><code>Batteries</code></td><td class="n">341</td><td class="n">9,023</td><td class="n">7,811</td></tr><tr><td><code>Qq</code></td><td class="n">42</td><td class="n">639</td><td class="n">6,539</td></tr><tr><td><code>Std</code></td><td class="n">142</td><td class="n">50,852</td><td class="n">1,411</td></tr><tr><td><code>Aesop</code></td><td class="n">54</td><td class="n">6,537</td><td class="n">363</td></tr><tr><td><code>ProofWidgets</code></td><td class="n">58</td><td class="n">1,203</td><td class="n">354</td></tr><tr><td><code>Plausible</code></td><td class="n">46</td><td class="n">621</td><td class="n">106</td></tr><tr><td><code>ImportGraph</code></td><td class="n">18</td><td class="n">1,865</td><td class="n">31</td></tr><tr><td><code>Lake</code></td><td class="n">1</td><td class="n">764</td><td class="n">1</td></tr></table></div>
+<style>
+.pn-bars{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:4px 10px;align-items:center;font-size:12px;margin:10px 0}
+.pn-bars .lab{color:var(--ink2);overflow-wrap:anywhere}
+.pn-bars .bar{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--grid)}
+.pn-bars .bar span{display:block;height:100%}
+.pn-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2);margin:4px 0 8px}
+.pn-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+details.pn summary{cursor:pointer;color:var(--link);margin:6px 0}
+.pn-defs dt{font-weight:650;margin-top:6px}.pn-defs dd{margin:0 0 4px 0;color:var(--ink2)}
+</style>
+<h2 id="netstats">2. 補題の統計</h2>
+<p class="lead">定数単位の依存グラフを宣言の単位に縮め（Lean が自動で作る補助の定理は、それを使う宣言にまとめる）、本体の補題（名前のある定理）どうしの「証明の中で使う」関係を数えました。補題がいくつの補題から使われるか、主定理の下の補題を使うたびに書き写すと証明がどれだけ大きくなるか、主定理からある補題を通らなければ届かない部分の大きさ（支配）などです。計算は、依頼元（論文の著者）のスクリプト <code>netstats.py</code> をそのまま実行しています（定義と引数は依頼元が決めたもの）。</p>
+<div class="kpis">
+<div class="kpi"><div class="l">補題</div><div class="v">264,948</div><div class="d">本体の名前のある定理</div></div>
+<div class="kpi"><div class="l">補題の間の辺</div><div class="v">1,281,416</div><div class="d">最長の連鎖 179 段</div></div>
+<div class="kpi"><div class="l">1 回だけ使われる補題</div><div class="v">25%</div><div class="d">使われない補題 41%</div></div>
+<div class="kpi"><div class="l">1 番目の主定理の錐</div><div class="v">24,809</div><div class="d">補題の数。高さ 178</div></div>
+</div>
+<h3>主定理の下の補題</h3>
+<p class="sub">錐 = 主定理から「証明で使う」をたどって届く補題。高さ = 主定理から最も長い連鎖の段数。T/D = 補題を使うたびに書き写したときの行数 ÷ 共有したときの行数。支配 = その補題を通らなければ主定理から届かない部分の行数。最も釣り合う切り口 = 支配する部分が錐の半分に最も近い補題。主定理の決め方: no main theorem is registered for the label mathlib4: --auto-targets 5。</p>
+<p class="sub">公開された主定理の一覧が無い対象では、どの補題にも使われない補題のうち、下の連鎖が長いもの 5 個を主定理の代わりにしています（<code>--auto-targets 5</code>）。</p>
+<div class="card tw"><table><tr><th>主定理</th><th class="n">錐の補題</th><th class="n">高さ</th><th class="n">行数の合計 D</th><th class="n">書き写した大きさ T/D</th><th class="n">1 回だけ使われる補題</th><th class="n">1 回だけの補題の行数の割合</th><th class="n">5% 以上を支える補題（うち 1 回だけ）</th><th class="n">支配木の深さ</th><th>最も釣り合う切り口</th></tr><tr><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_div_atTop</code></td><td class="n">24,809</td><td class="n">178</td><td class="n">107,818</td><td class="n">2<sup>46</sup></td><td class="n">51%</td><td class="n">59%</td><td class="n">8 (5)</td><td class="n">42</td><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_and_mk_eq_div_atTop</code><br><span class="sub">錐の 76% を支える・使われる回数 1</span></td></tr><tr><td><code>NumberField.<wbr>tendsto_sub_one_mul_dedekindZeta_nhdsGT</code></td><td class="n">25,593</td><td class="n">178</td><td class="n">112,770</td><td class="n">2<sup>46</sup></td><td class="n">51%</td><td class="n">59%</td><td class="n">2 (2)</td><td class="n">39</td><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_div_atTop₀</code><br><span class="sub">錐の 32% を支える・使われる回数 1</span></td></tr><tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_false</code></td><td class="n">14,075</td><td class="n">177</td><td class="n">54,793</td><td class="n">2<sup>52</sup></td><td class="n">52%</td><td class="n">58%</td><td class="n">24 (20)</td><td class="n">36</td><td><code>ProbabilityTheory.<wbr>Kernel.<wbr>setLIntegral_rnDerivAux</code><br><span class="sub">錐の 27% を支える・使われる回数 2</span></td></tr><tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_true</code></td><td class="n">14,075</td><td class="n">177</td><td class="n">54,793</td><td class="n">2<sup>52</sup></td><td class="n">52%</td><td class="n">58%</td><td class="n">24 (20)</td><td class="n">36</td><td><code>ProbabilityTheory.<wbr>Kernel.<wbr>setLIntegral_rnDerivAux</code><br><span class="sub">錐の 27% を支える・使われる回数 2</span></td></tr><tr><td><code>ProbabilityTheory.<wbr>posterior_comp</code></td><td class="n">14,046</td><td class="n">174</td><td class="n">54,708</td><td class="n">2<sup>51</sup></td><td class="n">52%</td><td class="n">58%</td><td class="n">25 (21)</td><td class="n">38</td><td><code>ProbabilityTheory.<wbr>ae_eq_posterior_of_compProd_eq_swap_comp</code><br><span class="sub">錐の 31% を支える・使われる回数 1</span></td></tr></table></div>
+<h3>無作為に選んだ根との比較</h3>
+<p class="sub">高さ 20〜39 の補題から 100 個を無作為に選び（候補 39,394 個、種 20261221）、それぞれを根にして同じ量を測りました。中央値（括弧は四分位）。主定理の無い開発とも比べられます。</p>
+<div class="card tw"><table><tr><th></th><th class="n">無作為な根</th><th class="n">1 番目の主定理</th></tr>
+<tr><td>錐の補題</td><td class="n">560 <span class="sub">(406.8–900.2)</span></td><td class="n">24,809</td></tr>
+<tr><td>高さ</td><td class="n">30 <span class="sub">(25.8–34)</span></td><td class="n">178</td></tr>
+<tr><td>log₂(T/D)（書き写した大きさ）</td><td class="n">4.3 <span class="sub">(3.0–5.8)</span></td><td class="n">45.8</td></tr>
+<tr><td>1 回だけ使われる補題</td><td class="n">69% <span class="sub">(65%–71%)</span></td><td class="n">51%</td></tr>
+<tr><td>1 回だけの補題の行数の割合</td><td class="n">71% <span class="sub">(67%–73%)</span></td><td class="n">59%</td></tr>
+<tr><td>5% 以上を支える補題</td><td class="n">16 <span class="sub">(12.8–20)</span></td><td class="n">8</td></tr>
+<tr><td>最も釣り合う切り口の釣り合い</td><td class="n">37% <span class="sub">(25%–45%)</span></td><td class="n">24%</td></tr>
+<tr><td>支配木の深さ</td><td class="n">16 <span class="sub">(14.8–18)</span></td><td class="n">42</td></tr>
+</table></div>
+<h3>ダンプごとの数</h3>
+<div class="card tw"><table><tr><th>ダンプ</th><th class="n">定数</th><th class="n">補題</th><th class="n">補題の間の辺</th><th class="n">最長の連鎖</th><th class="n">6 回以上使われる補題</th><th class="n">使われる回数の平均</th><th class="n">引用のうちライブラリへ</th><th class="n">1 番目の主定理の錐</th><th class="n">統計の時間</th><th class="n">最大メモリ</th></tr><tr><td><code>mathlib4</code></td><td class="n">807,070</td><td class="n">264,948</td><td class="n">1,281,416</td><td class="n">179</td><td class="n">9.7%</td><td class="n">4.84</td><td class="n">0%</td><td class="n">24,809</td><td class="n">8 秒</td><td class="n">0.8 GiB</td></tr></table></div>
+<div class="grid2"><div class="card"><h3>補題が使われる回数</h3><div class="pn-key"><span><i style="background:var(--mute)"></i>使われない</span><span><i style="background:var(--s2)"></i>1 回</span><span><i style="background:var(--s1)"></i>2〜5 回</span><span><i style="background:var(--s3)"></i>6 回以上</span></div><div class="pn-bars"><div class="lab">mathlib4</div><div class="bar"><span style="width:40.87%;background:var(--mute)" title="使われない 40.9%"></span><span style="width:25.39%;background:var(--s2)" title="1 回 25.4%"></span><span style="width:24.04%;background:var(--s1)" title="2〜5 回 24.0%"></span><span style="width:9.71%;background:var(--s3)" title="6 回以上 9.7%"></span></div></div></div><div class="card"><h3>証明が引用する定理の行き先</h3><div class="pn-key"><span><i style="background:var(--s1)"></i>同じ開発の補題</span><span><i style="background:var(--s2)"></i>ライブラリの定理</span><span><i style="background:var(--mute)"></i>Lean の核（Init・Std・Lean）</span></div><div class="pn-bars"><div class="lab">mathlib4</div><div class="bar"><span style="width:62.16%;background:var(--s1)" title="同じ開発の補題 62.2%"></span><span style="width:0.14%;background:var(--s2)" title="ライブラリの定理 0.1%"></span><span style="width:37.71%;background:var(--mute)" title="Lean の核（Init・Std・Lean） 37.7%"></span></div></div></div></div>
+<h3>ソースの走査</h3>
+<p>Lean を動かさずにソースを読み（<code>static_scan.py</code>）、宣言ごとの行番号と証明の書き方を数えました。8,713 ファイル・2,385,489 行、定理 191,666 個（<code>theorem</code> 129,946、<code>lemma</code> 61,720）、定義 37,721 個。定理の証明は、タクティク 94,977 個・項 95,364 個。トップレベルのタクティクの手数の合計は 259,520。</p>
+<p class="sub">補題 = 本体のモジュールの定理のうち、Lean が自動で作ったものでなく、ソースの位置のあるもの（全体のダンプで 264,948 個。定理の定数は 458,772 個）。辺 = 証明の項に現れる補題（自動で作られた定理を通して届くものを含む。定義はたどらない）。引数はどの対象でも同じ（<code>--sample-roots 100 --sample-height 20,40 --seed 20261221</code>）。スクリプトの版: <code>422b4cc000ba</code>。</p>
+<p class="sub" style="margin-top:40px"><a href="./">← ビルドレポート</a></p>
+</main>
+<template id="alt-en">
+<h1>Proof network of mathlib4</h1>
+<p class="sub">Source: <a href="https://github.com/leanprover-community/mathlib4">https://github.com/leanprover-community/mathlib4</a> (commit <code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>). Built on RIKYU; the constant-level dependency graph was extracted from the built <code>.olean</code> files (20261221-123905, Lean 4.36.0). The build itself and the module-level dependency graph are in the <a href="./">build report</a>.</p>
+<h2 id="consts">1. The graph of theorems and definitions</h2>
+<p class="lead">From the built <code>.olean</code> files we took the constants of the project (theorems, definitions, …) and the references to the constants that occur in their types and proofs. The project has 592,062 constants (222,585 of them auxiliary constants generated by Lean); the whole environment (with Mathlib and the rest) has 807,070. There are 12,399,547 references inside the project and 5,344,589 to the outside (libraries). The longest chain of references inside the project has 335 steps.</p>
+<div class="grid2"><div class="card tw"><h3>Kinds of declarations (without auxiliary constants)</h3><table>
+<tr><td>theorems</td><td class="n">275,742</td></tr>
+<tr><td>definitions</td><td class="n">79,718</td></tr>
+<tr><td>constructors</td><td class="n">5,170</td></tr>
+<tr><td>recursors</td><td class="n">4,189</td></tr>
+<tr><td>inductive types</td><td class="n">4,183</td></tr>
+<tr><td>opaque</td><td class="n">475</td></tr>
+</table></div><div class="card tw"><h3>Sizes and degrees (project constants)</h3><table><tr><th></th><th class="n">Median</th><th class="n">90%</th><th class="n">99%</th><th class="n">Max</th></tr>
+<tr><td>Size of a proof term</td><td class="n">142</td><td class="n">805</td><td class="n">3,597</td><td class="n">95,124</td></tr>
+<tr><td>Size of a theorem statement</td><td class="n">90</td><td class="n">299</td><td class="n">780</td><td class="n">13,926</td></tr>
+<tr><td>Referenced from inside the project</td><td class="n">1</td><td class="n">9</td><td class="n">165</td><td class="n">121,056</td></tr>
+<tr><td>References into the project</td><td class="n">14</td><td class="n">45</td><td class="n">120</td><td class="n">570</td></tr>
+<tr><td>References to libraries</td><td class="n">5</td><td class="n">20</td><td class="n">62</td><td class="n">248</td></tr>
+</table><p class="sub">Sizes are numbers of nodes of the term DAG (shared parts once). 159,819 constants are never referenced from inside the project (102,377 of them declared theorems).</p></div></div>
+<div class="card"><h3>Degree distribution (constants with at least x)</h3><div class="pn-key"><span><i style="background:var(--s1)"></i>referenced from inside</span><span><i style="background:var(--s2)"></i>references into the project</span><span><i style="background:var(--s3)"></i>references to libraries</span></div><svg viewBox="0 0 560 260" width="100%" style="max-width:560px" role="img" aria-label="constants"><line x1="56.0" x2="56.0" y1="10" y2="220" stroke="var(--grid)"/><text x="56.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">1</text><line x1="154.0" x2="154.0" y1="10" y2="220" stroke="var(--grid)"/><text x="154.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10</text><line x1="252.0" x2="252.0" y1="10" y2="220" stroke="var(--grid)"/><text x="252.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">2</tspan></text><line x1="350.0" x2="350.0" y1="10" y2="220" stroke="var(--grid)"/><text x="350.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">3</tspan></text><line x1="448.0" x2="448.0" y1="10" y2="220" stroke="var(--grid)"/><text x="448.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">4</tspan></text><line x1="546.0" x2="546.0" y1="10" y2="220" stroke="var(--grid)"/><text x="546.0" y="234" font-size="10" text-anchor="middle" fill="var(--ink2)">10<tspan dy="-4" font-size="8">5</tspan></text><line x1="56" x2="546" y1="220.0" y2="220.0" stroke="var(--grid)"/><text x="52" y="223.0" font-size="10" text-anchor="end" fill="var(--ink2)">1</text><line x1="56" x2="546" y1="183.5" y2="183.5" stroke="var(--grid)"/><text x="52" y="186.5" font-size="10" text-anchor="end" fill="var(--ink2)">10</text><line x1="56" x2="546" y1="147.0" y2="147.0" stroke="var(--grid)"/><text x="52" y="150.0" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">2</tspan></text><line x1="56" x2="546" y1="110.4" y2="110.4" stroke="var(--grid)"/><text x="52" y="113.4" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">3</tspan></text><line x1="56" x2="546" y1="73.9" y2="73.9" stroke="var(--grid)"/><text x="52" y="76.9" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">4</tspan></text><line x1="56" x2="546" y1="37.4" y2="37.4" stroke="var(--grid)"/><text x="52" y="40.4" font-size="10" text-anchor="end" fill="var(--ink2)">10<tspan dy="-4" font-size="8">5</tspan></text><polyline points="56.0,14.2 85.5,25.1 102.8,30.6 115.0,34.7 132.3,39.9 138.8,41.9 154.0,46.5 165.2,50.0 179.0,54.1 191.3,57.7 203.5,61.3 215.1,64.8 227.3,68.4 239.8,72.2 252.0,75.9 264.1,79.6 276.5,83.2 288.7,86.6 301.0,90.3 313.3,93.8 325.5,97.6 337.8,101.3 350.0,104.7 362.3,108.0 374.5,111.9 386.7,116.3 399.0,121.2 411.3,125.5 423.5,129.6 435.8,132.9 448.0,137.8 460.2,141.6 472.5,146.3 484.8,152.6 497.0,160.0 509.3,167.7 521.5,178.1 533.7,185.1 546.0,209.0" fill="none" stroke="var(--s1)" stroke-width="2"/><polyline points="56.0,10.0 85.5,10.4 102.8,10.9 115.0,11.4 132.3,12.8 138.8,13.6 154.0,16.1 165.2,18.6 179.0,23.2 191.3,28.8 203.5,35.6 215.1,43.2 227.3,52.3 239.8,63.0 252.0,74.4 264.1,86.6 276.5,99.9 288.7,117.0 301.0,138.3 313.3,179.3 325.5,220.0" fill="none" stroke="var(--s2)" stroke-width="2"/><polyline points="56.0,10.6 85.5,11.9 102.8,14.1 115.0,16.3 132.3,20.7 138.8,22.8 154.0,29.1 165.2,34.7 179.0,42.5 191.3,49.8 203.5,57.2 215.1,64.5 227.3,75.0 239.8,90.5 252.0,108.1 264.1,129.5 276.5,159.6 288.7,198.0" fill="none" stroke="var(--s3)" stroke-width="2"/><text x="301.0" y="254" font-size="11" text-anchor="middle" fill="var(--ink2)">degree x</text></svg><p class="sub">Log–log. The long tail of the in-degree comes from a few basic lemmas and definitions that many constants use.</p></div>
+<h3>Dependency cones of the main theorems</h3><p class="sub">Cone = every constant reached from the main theorem through references (libraries included). The main theorems are those of the lemma statistics.</p><div class="card tw"><table><tr><th>Main theorem</th><th class="n">Constants in the cone</th><th class="n">in the project</th><th class="n">project theorems</th><th class="n">project modules</th><th class="n">Depth</th><th>Axioms</th></tr>
+<tr><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_div_atTop</code></td><td class="n">64,748</td><td class="n">57,207</td><td class="n">28,898</td><td class="n">1,935</td><td class="n">321</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>NumberField.<wbr>tendsto_sub_one_mul_dedekindZeta_nhdsGT</code></td><td class="n">66,325</td><td class="n">58,704</td><td class="n">29,711</td><td class="n">1,960</td><td class="n">321</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_false</code></td><td class="n">38,990</td><td class="n">32,235</td><td class="n">16,700</td><td class="n">1,256</td><td class="n">312</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_true</code></td><td class="n">38,990</td><td class="n">32,235</td><td class="n">16,700</td><td class="n">1,256</td><td class="n">312</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+<tr><td><code>ProbabilityTheory.<wbr>posterior_comp</code></td><td class="n">38,960</td><td class="n">32,207</td><td class="n">16,675</td><td class="n">1,260</td><td class="n">309</td><td><code>Classical.<wbr>choice</code>, <code>Quot.<wbr>sound</code>, <code>propext</code></td></tr>
+</table></div>
+<div class="grid2">
+<div class="card tw"><h3>Constants referenced most inside the project</h3><table><tr><th>Constant</th><th>Kind</th><th class="n">Referenced by</th></tr><tr><td><code>DFunLike.<wbr>coe</code></td><td>definitions</td><td class="n">121,056</td></tr><tr><td><code>Set</code></td><td>inductive types</td><td class="n">110,622</td></tr><tr><td><code>CommSemiring.<wbr>toSemiring</code></td><td>definitions</td><td class="n">98,510</td></tr><tr><td><code>CategoryTheory.<wbr>Category</code></td><td>inductive types</td><td class="n">86,954</td></tr><tr><td><code>PartialOrder.<wbr>toPreorder</code></td><td>definitions</td><td class="n">85,311</td></tr><tr><td><code>CategoryTheory.<wbr>Category.<wbr>toCategoryStruct</code></td><td>definitions</td><td class="n">84,655</td></tr><tr><td><code>Quiver.<wbr>Hom</code></td><td>definitions</td><td class="n">80,771</td></tr><tr><td><code>CategoryTheory.<wbr>CategoryStruct.<wbr>toQuiver</code></td><td>definitions</td><td class="n">80,395</td></tr><tr><td><code>Semiring.<wbr>toNonAssocSemiring</code></td><td>definitions</td><td class="n">78,214</td></tr><tr><td><code>AddMonoid.<wbr>toAddZeroClass</code></td><td>definitions</td><td class="n">74,497</td></tr><tr><td><code>Preorder.<wbr>toLE</code></td><td>definitions</td><td class="n">70,394</td></tr><tr><td><code>AddZeroClass.<wbr>toAddZero</code></td><td>definitions</td><td class="n">67,171</td></tr><tr><td><code>Set.<wbr>instMembership</code></td><td>definitions</td><td class="n">64,154</td></tr><tr><td><code>SetLike.<wbr>instMembership</code></td><td>definitions</td><td class="n">61,235</td></tr><tr><td><code>AddCommGroup.<wbr>toAddCommMonoid</code></td><td>definitions</td><td class="n">53,511</td></tr></table><p class="sub">From the top 40, without the auxiliary theorems Lean generates (<code>_proof_1</code> and the like).</p></div>
+<div class="card tw"><h3>Largest proof terms</h3><table><tr><th>Theorem</th><th class="n">Size</th></tr><tr><td><code>CategoryTheory.<wbr>Functor.<wbr>IsDenseSubsite.<wbr>isIso_ranCounit_app_of_isDenseSubsite</code></td><td class="n">95,124</td></tr><tr><td><code>_private.<wbr>Mathlib.<wbr>LinearAlgebra.<wbr>RootSystem.<wbr>Finite.<wbr>G2.<wbr>0.<wbr>RootPairing.<wbr>EmbeddedG2.<wbr>isOrthogonal_short_and_long_aux.<wbr>_proof_1_1</code></td><td class="n">70,403</td></tr><tr><td><code>AlgebraicGeometry.<wbr>Proj.<wbr>lift_awayMapₐ_awayMapₐ_surjective</code></td><td class="n">68,808</td></tr><tr><td><code>Algebra.<wbr>exists_etale_isIdempotentElem_forall_liesOver_eq_aux</code></td><td class="n">65,053</td></tr><tr><td><code>WeierstrassCurve.<wbr>variableChange_Δ</code></td><td class="n">63,517</td></tr><tr><td><code>WeierstrassCurve.<wbr>isHomogeneous_addSubMapCoeff</code></td><td class="n">60,904</td></tr><tr><td><code>AlgebraicGeometry.<wbr>isIso_pushoutSection_of_iSup_eq</code></td><td class="n">53,561</td></tr><tr><td><code>_private.<wbr>Mathlib.<wbr>RingTheory.<wbr>Etale.<wbr>QuasiFinite.<wbr>0.<wbr>Algebra.<wbr>exists_etale_completeOrthogonalIdempotents_forall_liesOver_eq&#x27;</code></td><td class="n">52,926</td></tr><tr><td><code>CategoryTheory.<wbr>Bicategory.<wbr>mateEquiv_vcomp</code></td><td class="n">50,474</td></tr><tr><td><code>_private.<wbr>Mathlib.<wbr>AlgebraicGeometry.<wbr>EllipticCurve.<wbr>IsomOfJ.<wbr>0.<wbr>WeierstrassCurve.<wbr>exists_variableChange_of_char_ne_two_or_three</code></td><td class="n">49,964</td></tr></table></div>
+</div>
+<h3>Libraries outside the project</h3><div class="card tw"><table><tr><th>Package (first component of the module name)</th><th class="n">Constants used</th><th class="n">Constants in the environment</th><th class="n">References</th></tr><tr><td><code>Init</code></td><td class="n">7,308</td><td class="n">66,150</td><td class="n">5,222,115</td></tr><tr><td><code>Lean</code></td><td class="n">3,219</td><td class="n">77,151</td><td class="n">105,858</td></tr><tr><td><code>Batteries</code></td><td class="n">341</td><td class="n">9,023</td><td class="n">7,811</td></tr><tr><td><code>Qq</code></td><td class="n">42</td><td class="n">639</td><td class="n">6,539</td></tr><tr><td><code>Std</code></td><td class="n">142</td><td class="n">50,852</td><td class="n">1,411</td></tr><tr><td><code>Aesop</code></td><td class="n">54</td><td class="n">6,537</td><td class="n">363</td></tr><tr><td><code>ProofWidgets</code></td><td class="n">58</td><td class="n">1,203</td><td class="n">354</td></tr><tr><td><code>Plausible</code></td><td class="n">46</td><td class="n">621</td><td class="n">106</td></tr><tr><td><code>ImportGraph</code></td><td class="n">18</td><td class="n">1,865</td><td class="n">31</td></tr><tr><td><code>Lake</code></td><td class="n">1</td><td class="n">764</td><td class="n">1</td></tr></table></div>
+<style>
+.pn-bars{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:4px 10px;align-items:center;font-size:12px;margin:10px 0}
+.pn-bars .lab{color:var(--ink2);overflow-wrap:anywhere}
+.pn-bars .bar{display:flex;height:16px;border-radius:3px;overflow:hidden;background:var(--grid)}
+.pn-bars .bar span{display:block;height:100%}
+.pn-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2);margin:4px 0 8px}
+.pn-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+details.pn summary{cursor:pointer;color:var(--link);margin:6px 0}
+.pn-defs dt{font-weight:650;margin-top:6px}.pn-defs dd{margin:0 0 4px 0;color:var(--ink2)}
+</style>
+<h2 id="netstats">2. Statistics of the lemmas</h2>
+<p class="lead">The constant-level dependency graph is contracted to declarations (the auxiliary theorems Lean generates are merged into the declaration that uses them), and the relation “uses in its proof” between the lemmas (named theorems) of the project is measured: how many lemmas use each lemma, how large the proofs below a main theorem become if every lemma is written out at each use, and how much of the cone of a main theorem can only be reached through a given lemma (domination). The script <code>netstats.py</code> of the requester is run as it is (the definitions and the arguments are theirs).</p>
+<div class="kpis">
+<div class="kpi"><div class="l">Lemmas</div><div class="v">264,948</div><div class="d">named theorems of the project</div></div>
+<div class="kpi"><div class="l">Edges between lemmas</div><div class="v">1,281,416</div><div class="d">longest chain 179 steps</div></div>
+<div class="kpi"><div class="l">Lemmas used once</div><div class="v">25%</div><div class="d">unused 41%</div></div>
+<div class="kpi"><div class="l">Cone of the first main theorem</div><div class="v">24,809</div><div class="d">lemmas, height 178</div></div>
+</div>
+<h3>The lemmas below the main theorems</h3>
+<p class="sub">Cone = the lemmas reached from the main theorem through “uses in its proof”. Height = the longest chain from the main theorem. T/D = lines with every lemma written out at each use, over lines with sharing. Domination = the lines that can be reached from the main theorem only through the lemma. Most balanced cut = the lemma whose dominated part is closest to half of the cone. How the main theorems were chosen: no main theorem is registered for the label mathlib4: --auto-targets 5.</p>
+<p class="sub">Where no list of main theorems is published, the five unused lemmas with the longest chains below them stand in for the main theorems (<code>--auto-targets 5</code>).</p>
+<div class="card tw"><table><tr><th>Main theorem</th><th class="n">Lemmas in the cone</th><th class="n">Height</th><th class="n">Lines D</th><th class="n">Inlined size T/D</th><th class="n">Lemmas used once</th><th class="n">Share of lines in lemmas used once</th><th class="n">Lemmas supporting ≥ 5% (used once)</th><th class="n">Dominator depth</th><th>Most balanced cut</th></tr><tr><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_div_atTop</code></td><td class="n">24,809</td><td class="n">178</td><td class="n">107,818</td><td class="n">2<sup>46</sup></td><td class="n">51%</td><td class="n">59%</td><td class="n">8 (5)</td><td class="n">42</td><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_and_mk_eq_div_atTop</code><br><span class="sub">supports 76% of the cone, used 1</span></td></tr><tr><td><code>NumberField.<wbr>tendsto_sub_one_mul_dedekindZeta_nhdsGT</code></td><td class="n">25,593</td><td class="n">178</td><td class="n">112,770</td><td class="n">2<sup>46</sup></td><td class="n">51%</td><td class="n">59%</td><td class="n">2 (2)</td><td class="n">39</td><td><code>NumberField.<wbr>Ideal.<wbr>tendsto_norm_le_div_atTop₀</code><br><span class="sub">supports 32% of the cone, used 1</span></td></tr><tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_false</code></td><td class="n">14,075</td><td class="n">177</td><td class="n">54,793</td><td class="n">2<sup>52</sup></td><td class="n">52%</td><td class="n">58%</td><td class="n">24 (20)</td><td class="n">36</td><td><code>ProbabilityTheory.<wbr>Kernel.<wbr>setLIntegral_rnDerivAux</code><br><span class="sub">supports 27% of the cone, used 2</span></td></tr><tr><td><code>ProbabilityTheory.<wbr>posterior_boolKernel_apply_true</code></td><td class="n">14,075</td><td class="n">177</td><td class="n">54,793</td><td class="n">2<sup>52</sup></td><td class="n">52%</td><td class="n">58%</td><td class="n">24 (20)</td><td class="n">36</td><td><code>ProbabilityTheory.<wbr>Kernel.<wbr>setLIntegral_rnDerivAux</code><br><span class="sub">supports 27% of the cone, used 2</span></td></tr><tr><td><code>ProbabilityTheory.<wbr>posterior_comp</code></td><td class="n">14,046</td><td class="n">174</td><td class="n">54,708</td><td class="n">2<sup>51</sup></td><td class="n">52%</td><td class="n">58%</td><td class="n">25 (21)</td><td class="n">38</td><td><code>ProbabilityTheory.<wbr>ae_eq_posterior_of_compProd_eq_swap_comp</code><br><span class="sub">supports 31% of the cone, used 1</span></td></tr></table></div>
+<h3>Compared with randomly chosen roots</h3>
+<p class="sub">100 lemmas of height 20 to 39 were chosen at random (out of 39,394 candidates, seed 20261221) and measured as roots in the same way. Median (quartiles in brackets). This also allows comparison with developments that have no main theorem.</p>
+<div class="card tw"><table><tr><th></th><th class="n">Random roots</th><th class="n">First main theorem</th></tr>
+<tr><td>Lemmas in the cone</td><td class="n">560 <span class="sub">(406.8–900.2)</span></td><td class="n">24,809</td></tr>
+<tr><td>Height</td><td class="n">30 <span class="sub">(25.8–34)</span></td><td class="n">178</td></tr>
+<tr><td>log₂(T/D) (inlined size)</td><td class="n">4.3 <span class="sub">(3.0–5.8)</span></td><td class="n">45.8</td></tr>
+<tr><td>Lemmas used once</td><td class="n">69% <span class="sub">(65%–71%)</span></td><td class="n">51%</td></tr>
+<tr><td>Share of lines in lemmas used once</td><td class="n">71% <span class="sub">(67%–73%)</span></td><td class="n">59%</td></tr>
+<tr><td>Lemmas supporting ≥ 5%</td><td class="n">16 <span class="sub">(12.8–20)</span></td><td class="n">8</td></tr>
+<tr><td>Balance of the most balanced cut</td><td class="n">37% <span class="sub">(25%–45%)</span></td><td class="n">24%</td></tr>
+<tr><td>Dominator depth</td><td class="n">16 <span class="sub">(14.8–18)</span></td><td class="n">42</td></tr>
+</table></div>
+<h3>Per dump</h3>
+<div class="card tw"><table><tr><th>Dump</th><th class="n">Constants</th><th class="n">Lemmas</th><th class="n">Edges between lemmas</th><th class="n">Longest chain</th><th class="n">Lemmas used ≥ 6 times</th><th class="n">Mean uses</th><th class="n">Citations to libraries</th><th class="n">Cone of the first main theorem</th><th class="n">Time of the statistics</th><th class="n">Peak memory</th></tr><tr><td><code>mathlib4</code></td><td class="n">807,070</td><td class="n">264,948</td><td class="n">1,281,416</td><td class="n">179</td><td class="n">9.7%</td><td class="n">4.84</td><td class="n">0%</td><td class="n">24,809</td><td class="n">8 s</td><td class="n">0.8 GiB</td></tr></table></div>
+<div class="grid2"><div class="card"><h3>How often a lemma is used</h3><div class="pn-key"><span><i style="background:var(--mute)"></i>unused</span><span><i style="background:var(--s2)"></i>once</span><span><i style="background:var(--s1)"></i>2–5 times</span><span><i style="background:var(--s3)"></i>6 times or more</span></div><div class="pn-bars"><div class="lab">mathlib4</div><div class="bar"><span style="width:40.87%;background:var(--mute)" title="unused 40.9%"></span><span style="width:25.39%;background:var(--s2)" title="once 25.4%"></span><span style="width:24.04%;background:var(--s1)" title="2–5 times 24.0%"></span><span style="width:9.71%;background:var(--s3)" title="6 times or more 9.7%"></span></div></div></div><div class="card"><h3>Where the cited theorems are</h3><div class="pn-key"><span><i style="background:var(--s1)"></i>lemmas of the same development</span><span><i style="background:var(--s2)"></i>theorems of libraries</span><span><i style="background:var(--mute)"></i>Lean core (Init, Std, Lean)</span></div><div class="pn-bars"><div class="lab">mathlib4</div><div class="bar"><span style="width:62.16%;background:var(--s1)" title="lemmas of the same development 62.2%"></span><span style="width:0.14%;background:var(--s2)" title="theorems of libraries 0.1%"></span><span style="width:37.71%;background:var(--mute)" title="Lean core (Init, Std, Lean) 37.7%"></span></div></div></div></div>
+<h3>Scan of the sources</h3>
+<p>The sources were read without running Lean (<code>static_scan.py</code>), recording the line range and the proof style of each declaration: 8,713 files, 2,385,489 lines, 191,666 theorems (129,946 <code>theorem</code>, 61,720 <code>lemma</code>) and 37,721 definitions. Proofs: 94,977 in tactic mode, 95,364 as terms; 259,520 top-level tactic steps in all.</p>
+<p class="sub">Lemma = a theorem of a project module that was not generated by Lean and has a source position (264,948 in the whole dump, out of 458,772 theorem constants). Edge = a lemma occurring in the proof term (also through generated theorems; definitions are not followed). The arguments are the same for every project (<code>--sample-roots 100 --sample-height 20,40 --seed 20261221</code>). Version of the scripts: <code>422b4cc000ba</code>. </p>
+<p class="sub" style="margin-top:40px"><a href="./">← Build report</a></p>
+</template>
+<script>const TITLES = {"ja": "mathlib4 の証明ネットワーク", "en": "Proof network of mathlib4"};
+/* 言語の切り替え。優先順位: URL の ?lang= → 前回このサイトで選んだ言語 → ブラウザの言語 (日本語でなければ英語) */
+const rblLang = (function () {
+  const LANGS = ['ja', 'en'];
+  let cur = null, applyFn = null;
+  function initial() {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem('rbl-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    return /^ja\b/i.test(navigator.language || 'ja') ? 'ja' : 'en';
+  }
+  function relink(l) {      // サイト内のリンク (相対 URL) に、今の言語を引き継ぐ
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (!h || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h)) return;
+      const m = h.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+      const p = new URLSearchParams(m[2] || ''); p.set('lang', l);
+      a.setAttribute('href', m[1] + '?' + p.toString() + (m[3] || ''));
+    });
+  }
+  function set(l, byUser) {
+    if (!LANGS.includes(l) || l === cur) return;
+    cur = l;
+    document.documentElement.lang = l;
+    const sw = document.getElementById('langsw'); if (sw) sw.setAttribute('aria-checked', String(l === 'en'));
+    document.querySelectorAll('.langbar [data-l]').forEach(e => e.classList.toggle('on', e.dataset.l === l));
+    if (applyFn) applyFn(l);
+    relink(l);
+    if (byUser) {
+      try { localStorage.setItem('rbl-lang', l); } catch (e) {}
+      try { const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {}
+    }
+  }
+  function start(apply) {   // apply(lang): ページの中身をその言語にする関数
+    applyFn = apply;
+    const sw = document.getElementById('langsw');
+    if (sw) sw.addEventListener('click', () => set(cur === 'en' ? 'ja' : 'en', true));
+    document.querySelectorAll('.langbar [data-l]').forEach(e => e.addEventListener('click', () => set(e.dataset.l, true)));
+    set(initial(), false);
+    if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }
+  return { start: start, set: set, get: () => cur, relink: relink };
+})();
+
+const mainEl = document.querySelector('main');
+const PAGE = { ja: mainEl.innerHTML, en: document.getElementById('alt-en').innerHTML };
+rblLang.start(l => { if (!PAGE[l]) l = 'ja'; mainEl.innerHTML = PAGE[l]; mainEl.lang = l; document.title = TITLES[l]; });
+</script>
+</body></html>

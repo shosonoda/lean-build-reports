@@ -81,14 +81,14 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">ソース: <a href="https://github.com/openai/math">openai/math</a> @ <code>0a7d702ba7</code> ・ Lean 4.34.1 ・ 2026-12-13 実行</p>
 <div class="stats"><div><span class="l">対象のモジュール</span><span class="v">22,359<small>個</small></span><span class="d">リポジトリ全体 210,926 個のうち。20,056 個をコンパイル、2,303 個は以前の成果物</span></div><div><span class="l">行数</span><span class="v">488 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">2 時間 14 分</span><span class="d">3 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">2,565<small>円</small></span><span class="d">8.6 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。直接ビルド（分散直接ビルドのスケジューラを 1 ノードで使用）</p>
-<p><a class="more" href="openai-math-20261212/">レポートを開く →</a></p>
+<p><a class="more" href="openai-math-20261212/">レポートを開く →</a><a class="more" href="openai-math-20261212/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="openai-math/">openai-math</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（本体の全 191,169 モジュールをビルド。途中で止まった区間は、続きから再開）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/openai/math">openai/math</a> @ <code>231fff3d84</code> ・ Lean 4.34.1 ・ 2026-12-11 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">191,169<small>個</small></span><span class="d">依存パッケージ 1,601 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">3,326 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">11 時間 09 分</span><span class="d">9 ジョブ ・ 最大 2 ノード</span></div><div><span class="l">費用</span><span class="v">19,015<small>円</small></span><span class="d">63.4 GPU 時間</span></div></div>
 <p class="method">方法: 最大 2 ノード。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て。途中の成果物を引き継ぎながら 6 区間に分けて実行）</p>
-<p><a class="more" href="openai-math/">レポートを開く →</a></p>
+<p><a class="more" href="openai-math/">レポートを開く →</a><a class="more" href="openai-math/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 </section>
 <article class="card">
@@ -103,7 +103,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">ソース: <a href="https://github.com/AxiomMath/CFSG">AxiomMath/CFSG</a> @ <code>b74053fde8</code> ・ Lean 4.36.0 ・ 2026-12-13 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">229,751<small>個</small></span><span class="d">依存パッケージ 1,941 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">4,345 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">5 時間 40 分</span><span class="d">6 ジョブ ・ 最大 4 ノード</span></div><div><span class="l">費用</span><span class="v">24,285<small>円</small></span><span class="d">81.0 GPU 時間</span></div></div>
 <p class="method">方法: 最大 4 ノード。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て。途中の成果物を引き継ぎながら 2 区間に分けて実行）。ほかに、計算ノードの障害で打ち切られてやり直した区間が 1 つ</p>
-<p><a class="more" href="cfsg/">レポートを開く →</a></p>
+<p><a class="more" href="cfsg/">レポートを開く →</a><a class="more" href="cfsg/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="symmetric-q-stability-lean/">symmetric-q-stability-lean</a></h2><span class="status"><span class="dot" style="background:var(--warn)"></span>本体 656,221 モジュール中 656,220 をビルド（最終定理を含む）。うち 5 個は設定かソースの変更が必要だった。未ビルドの 1 個は検査用のモジュールで、対象から外した</span><span class="scope">範囲: ビルド ＋ 作者のバックボーン検証（Comparator なし）</span></div>
@@ -117,49 +117,49 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">ソース: <a href="https://github.com/leanprover-community/mathlib4">leanprover-community/mathlib4</a> @ <code>58222e8614</code> ・ Lean 4.37.0-rc2 ・ 2026-12-10 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">8,769<small>個</small></span><span class="d">依存パッケージ 218 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">240 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">19 分 46 秒</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">397<small>円</small></span><span class="d">1.3 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。直接ビルド（見本の 200 個は lake build）</p>
-<p><a class="more" href="mathlib4/">レポートを開く →</a></p>
+<p><a class="more" href="mathlib4/">レポートを開く →</a><a class="more" href="mathlib4/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="alpoge-rh/">alpoge-rh</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://alpo.ge/">alpo.ge</a>（tar 配布・1 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-10 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">175,187<small>個</small></span></div><div><span class="l">行数</span><span class="v">1,737 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">45 分 01 秒</span><span class="d">1 ジョブ ・ 最大 8 ノード</span></div><div><span class="l">費用</span><span class="v">7,208<small>円</small></span><span class="d">24.0 GPU 時間</span></div></div>
 <p class="method">方法: 8 ノードの 1 ジョブ。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て）</p>
-<p><a class="more" href="alpoge-rh/">レポートを開く →</a></p>
+<p><a class="more" href="alpoge-rh/">レポートを開く →</a><a class="more" href="alpoge-rh/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="fermats-last-theorem/">fermats-last-theorem</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a> @ <code>6e837e7535</code> ・ Lean 4.33.1 ・ 2026-12-09 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">60,475<small>個</small></span><span class="d">依存パッケージ 8,690 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">1,350 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">3 時間 16 分</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">3,929<small>円</small></span><span class="d">13.1 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。直接ビルド（見本の 200 個は lake build）</p>
-<p><a class="more" href="fermats-last-theorem/">レポートを開く →</a></p>
+<p><a class="more" href="fermats-last-theorem/">レポートを開く →</a><a class="more" href="fermats-last-theorem/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="navier-stokes/">navier-stokes</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/tristanbuckmaster/navier-stokes">tristanbuckmaster/navier-stokes</a> @ <code>ad53419de0</code> ・ Lean 4.33.1 ・ 2026-12-09 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">2,270<small>個</small></span></div><div><span class="l">行数</span><span class="v">62 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">21 分 08 秒</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">425<small>円</small></span><span class="d">1.4 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。直接ビルド（見本の 200 個は lake build）</p>
-<p><a class="more" href="navier-stokes/">レポートを開く →</a></p>
+<p><a class="more" href="navier-stokes/">レポートを開く →</a><a class="more" href="navier-stokes/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="formal-papers/">formal-papers</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>本体の全 84,019 モジュールのビルドが完了（途中で失敗・打ち切りになったジョブあり）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://github.com/google-deepmind/formal-papers">google-deepmind/formal-papers</a> @ <code>c28811be41</code> ・ Lean 4.36.0 ・ 2026-12-08 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">84,019<small>個</small></span><span class="d">依存パッケージ 2,263 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">8,041 万<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">3 時間 15 分</span><span class="d">9 ジョブ ・ 最大 6 ノード</span></div><div><span class="l">費用</span><span class="v">7,559<small>円</small></span><span class="d">25.2 GPU 時間</span></div></div>
 <p class="method">方法: 複数ノードに分割（最大 6 ノード）。core は lake build、シャードは直接ビルド</p>
-<p><a class="more" href="formal-papers/">レポートを開く →</a></p>
+<p><a class="more" href="formal-papers/">レポートを開く →</a><a class="more" href="formal-papers/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルドのみ</span></div>
 <p class="sub">ソース: <a href="https://www.math.ias.edu/~bhatt/resolutions/">math.ias.edu/~bhatt/resolutions</a>（tar 配布・8 アーカイブ） ・ Lean 4.33.1 ・ 2026-12-08 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">38,409<small>個</small></span></div><div><span class="l">行数</span><span class="v">453 万<small>行</small></span></div><div><span class="l">費用</span><span class="v">6,114<small>円</small></span><span class="d">2 回のビルドの合計</span></div></div>
 <p class="method">方法: 1 ノード。lake build と直接ビルドの 2 通りでビルドして比較</p>
-<div class="tw"><table><thead><tr><th>方法</th><th class="n">ビルド工程の時間</th><th class="n">モジュール / 分</th><th class="n">費用</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 時間 24 分</td><td class="n">188</td><td class="n">4,250 円</td></tr><tr><td>直接ビルド</td><td class="n">1 時間 25 分</td><td class="n">454</td><td class="n">1,864 円</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">レポートを開く →</a></p>
+<div class="tw"><table><thead><tr><th>方法</th><th class="n">ビルド工程の時間</th><th class="n">モジュール / 分</th><th class="n">費用</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 時間 24 分</td><td class="n">188</td><td class="n">4,250 円</td></tr><tr><td>直接ビルド</td><td class="n">1 時間 25 分</td><td class="n">454</td><td class="n">1,864 円</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">レポートを開く →</a><a class="more" href="ias-resolutions/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="openai-ym-20261028/">openai-ym-20261028</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span><span class="scope">範囲: ビルド ＋ 付属の検証ファイル（Comparator なし）</span></div>
 <p class="sub">ソース: <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028">yang-mills-group/OpenAI-YM-20261028</a> @ <code>3456e5e75c</code> ・ Lean 4.32.0 ・ 2026-11-12 実行</p>
 <div class="stats"><div><span class="l">本体のモジュール</span><span class="v">9,470<small>個</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">2 時間 06 分</span><span class="d">1 ジョブ ・ 最大 1 ノード</span></div><div><span class="l">費用</span><span class="v">2,528<small>円</small></span><span class="d">8.4 GPU 時間</span></div></div>
 <p class="method">方法: 1 ノード。lake build</p>
-<p><a class="more" href="openai-ym-20261028/">レポートを開く →</a></p>
+<p><a class="more" href="openai-ym-20261028/">レポートを開く →</a><a class="more" href="openai-ym-20261028/proofnet.html">証明ネットワークを開く →</a></p>
 </article>
 <h2 class="sec">別のページで公開しているレポート</h2>
 <article class="card">
@@ -168,7 +168,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">入手元と環境、ビルド、Comparator による検証の記録です（日本語・英語）。別のページで公開しています。</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>
 </article>
-<footer>最終更新: 2026-12-21</footer>
+<footer>最終更新: 2026-12-22</footer>
 </main>
 <template id="alt-en">
 <h1>Build reports of Lean projects</h1>
@@ -193,14 +193,14 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">Source: <a href="https://github.com/openai/math">openai/math</a> @ <code>0a7d702ba7</code> · Lean 4.34.1 · run on 2026-12-13</p>
 <div class="stats"><div><span class="l">Target modules</span><span class="v">22,359</span><span class="d">of 210,926 in the repository; 20,056 compiled, 2,303 from an earlier build</span></div><div><span class="l">Lines</span><span class="v">4.9 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">2 h 14 min</span><span class="d">3 jobs · 1 node</span></div><div><span class="l">Cost</span><span class="v">2,565<small>JPY</small></span><span class="d">8.6 GPU-hours</span></div></div>
 <p class="method">Method: 1 node, direct build (the scheduler of the distributed direct build, on a single node)</p>
-<p><a class="more" href="openai-math-20261212/">Open the report →</a></p>
+<p><a class="more" href="openai-math-20261212/">Open the report →</a><a class="more" href="openai-math-20261212/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="openai-math/">openai-math</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 191,169 project modules built; segments stopped midway were resumed from where they stopped)</span><span class="scope">Scope: Build only</span></div>
 <p class="sub">Source: <a href="https://github.com/openai/math">openai/math</a> @ <code>231fff3d84</code> · Lean 4.34.1 · run on 2026-12-11</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">191,169</span><span class="d">plus 1,601 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">33.3 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">11 h 09 min</span><span class="d">9 jobs · up to 2 nodes</span></div><div><span class="l">Cost</span><span class="v">19,015<small>JPY</small></span><span class="d">63.4 GPU-hours</span></div></div>
 <p class="method">Method: Up to 2 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes; run in 6 segments, each continuing from the artifacts of the previous one)</p>
-<p><a class="more" href="openai-math/">Open the report →</a></p>
+<p><a class="more" href="openai-math/">Open the report →</a><a class="more" href="openai-math/proofnet.html">Open the proof network →</a></p>
 </article>
 </section>
 <article class="card">
@@ -215,7 +215,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">Source: <a href="https://github.com/AxiomMath/CFSG">AxiomMath/CFSG</a> @ <code>b74053fde8</code> · Lean 4.36.0 · run on 2026-12-13</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">229,751</span><span class="d">plus 1,941 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">43.5 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">5 h 40 min</span><span class="d">6 jobs · up to 4 nodes</span></div><div><span class="l">Cost</span><span class="v">24,285<small>JPY</small></span><span class="d">81.0 GPU-hours</span></div></div>
 <p class="method">Method: Up to 4 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes; run in 2 segments, each continuing from the artifacts of the previous one). In addition, 1 segment was cut off by a compute-node failure and redone</p>
-<p><a class="more" href="cfsg/">Open the report →</a></p>
+<p><a class="more" href="cfsg/">Open the report →</a><a class="more" href="cfsg/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="symmetric-q-stability-lean/">symmetric-q-stability-lean</a></h2><span class="status"><span class="dot" style="background:var(--warn)"></span>Built 656,220 of 656,221 project modules (including the final theorem). Five of them needed a change of settings or source. The one module not built is a checking module and was excluded</span><span class="scope">Scope: Build + the authors&#x27; backbone check (no Comparator)</span></div>
@@ -229,49 +229,49 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">Source: <a href="https://github.com/leanprover-community/mathlib4">leanprover-community/mathlib4</a> @ <code>58222e8614</code> · Lean 4.37.0-rc2 · run on 2026-12-10</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">8,769</span><span class="d">plus 218 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">2.4 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">19 min 46 s</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">397<small>JPY</small></span><span class="d">1.3 GPU-hours</span></div></div>
 <p class="method">Method: 1 node, direct build (the 200 sample modules with lake build)</p>
-<p><a class="more" href="mathlib4/">Open the report →</a></p>
+<p><a class="more" href="mathlib4/">Open the report →</a><a class="more" href="mathlib4/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="alpoge-rh/">alpoge-rh</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
 <p class="sub">Source: <a href="https://alpo.ge/">alpo.ge</a> (tar distribution, 1 archive) · Lean 4.33.1 · run on 2026-12-10</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">175,187</span></div><div><span class="l">Lines</span><span class="v">17.4 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">45 min 01 s</span><span class="d">1 job · up to 8 nodes</span></div><div><span class="l">Cost</span><span class="v">7,208<small>JPY</small></span><span class="d">24.0 GPU-hours</span></div></div>
 <p class="method">Method: One job on 8 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes)</p>
-<p><a class="more" href="alpoge-rh/">Open the report →</a></p>
+<p><a class="more" href="alpoge-rh/">Open the report →</a><a class="more" href="alpoge-rh/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="fermats-last-theorem/">fermats-last-theorem</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
 <p class="sub">Source: <a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a> @ <code>6e837e7535</code> · Lean 4.33.1 · run on 2026-12-09</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">60,475</span><span class="d">plus 8,690 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">13.5 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">3 h 16 min</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">3,929<small>JPY</small></span><span class="d">13.1 GPU-hours</span></div></div>
 <p class="method">Method: 1 node, direct build (the 200 sample modules with lake build)</p>
-<p><a class="more" href="fermats-last-theorem/">Open the report →</a></p>
+<p><a class="more" href="fermats-last-theorem/">Open the report →</a><a class="more" href="fermats-last-theorem/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="navier-stokes/">navier-stokes</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
 <p class="sub">Source: <a href="https://github.com/tristanbuckmaster/navier-stokes">tristanbuckmaster/navier-stokes</a> @ <code>ad53419de0</code> · Lean 4.33.1 · run on 2026-12-09</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">2,270</span></div><div><span class="l">Lines</span><span class="v">0.62 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">21 min 08 s</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">425<small>JPY</small></span><span class="d">1.4 GPU-hours</span></div></div>
 <p class="method">Method: 1 node, direct build (the 200 sample modules with lake build)</p>
-<p><a class="more" href="navier-stokes/">Open the report →</a></p>
+<p><a class="more" href="navier-stokes/">Open the report →</a><a class="more" href="navier-stokes/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="formal-papers/">formal-papers</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>All 84,019 project modules built (some jobs failed or were cut off along the way)</span><span class="scope">Scope: Build only</span></div>
 <p class="sub">Source: <a href="https://github.com/google-deepmind/formal-papers">google-deepmind/formal-papers</a> @ <code>c28811be41</code> · Lean 4.36.0 · run on 2026-12-08</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">84,019</span><span class="d">plus 2,263 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">80.4 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">3 h 15 min</span><span class="d">9 jobs · up to 6 nodes</span></div><div><span class="l">Cost</span><span class="v">7,559<small>JPY</small></span><span class="d">25.2 GPU-hours</span></div></div>
 <p class="method">Method: Split across nodes (up to 6 nodes), core with lake build, shards with direct build</p>
-<p><a class="more" href="formal-papers/">Open the report →</a></p>
+<p><a class="more" href="formal-papers/">Open the report →</a><a class="more" href="formal-papers/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="ias-resolutions/">ias-resolutions</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build only</span></div>
 <p class="sub">Source: <a href="https://www.math.ias.edu/~bhatt/resolutions/">math.ias.edu/~bhatt/resolutions</a> (tar distribution, 8 archives) · Lean 4.33.1 · run on 2026-12-08</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">38,409</span></div><div><span class="l">Lines</span><span class="v">4.5 M</span></div><div><span class="l">Cost</span><span class="v">6,114<small>JPY</small></span><span class="d">total of 2 builds</span></div></div>
 <p class="method">Method: 1 node. Built in two ways, lake build and direct build, and compared</p>
-<div class="tw"><table><thead><tr><th>Method</th><th class="n">Build-phase time</th><th class="n">Modules / min</th><th class="n">Cost</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 h 24 min</td><td class="n">188</td><td class="n">4,250 JPY</td></tr><tr><td>direct build</td><td class="n">1 h 25 min</td><td class="n">454</td><td class="n">1,864 JPY</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">Open the report →</a></p>
+<div class="tw"><table><thead><tr><th>Method</th><th class="n">Build-phase time</th><th class="n">Modules / min</th><th class="n">Cost</th></tr></thead><tbody><tr><td>lake build</td><td class="n">3 h 24 min</td><td class="n">188</td><td class="n">4,250 JPY</td></tr><tr><td>direct build</td><td class="n">1 h 25 min</td><td class="n">454</td><td class="n">1,864 JPY</td></tr></tbody></table></div><p><a class="more" href="ias-resolutions/">Open the report →</a><a class="more" href="ias-resolutions/proofnet.html">Open the proof network →</a></p>
 </article>
 <article class="card">
 <div class="head"><h2><a href="openai-ym-20261028/">openai-ym-20261028</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span><span class="scope">Scope: Build + bundled verification files (no Comparator)</span></div>
 <p class="sub">Source: <a href="https://github.com/yang-mills-group/OpenAI-YM-20261028">yang-mills-group/OpenAI-YM-20261028</a> @ <code>3456e5e75c</code> · Lean 4.32.0 · run on 2026-11-12</p>
 <div class="stats"><div><span class="l">Project modules</span><span class="v">9,470</span></div><div><span class="l">Time the jobs were running</span><span class="v">2 h 06 min</span><span class="d">1 job · 1 node</span></div><div><span class="l">Cost</span><span class="v">2,528<small>JPY</small></span><span class="d">8.4 GPU-hours</span></div></div>
 <p class="method">Method: 1 node, lake build</p>
-<p><a class="more" href="openai-ym-20261028/">Open the report →</a></p>
+<p><a class="more" href="openai-ym-20261028/">Open the report →</a><a class="more" href="openai-ym-20261028/proofnet.html">Open the proof network →</a></p>
 </article>
 <h2 class="sec">Reports published on other pages</h2>
 <article class="card">
@@ -280,7 +280,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">A record of the provenance and environment, the build, and the verification with Comparator (in Japanese and English). Published on a separate page.</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">Open the report (a separate page) →</a></p>
 </article>
-<footer>Last updated: 2026-12-21</footer>
+<footer>Last updated: 2026-12-22</footer>
 </template>
 <script>const TITLES = {"ja": "Lean ビルドレポート", "en": "Lean build reports"};
 /* 言語の切り替え。優先順位: URL の ?lang= → 前回このサイトで選んだ言語 → ブラウザの言語 (日本語でなければ英語) */

@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>CFSG ビルドレポート（分散直接ビルド）</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（本体の全 229,751 モジュールをビルド。計算ノードの障害で打ち切られた区間が 1 つあり、その分はやり直し）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>有限単純群の分類（Classification of Finite Simple Groups、CFSG）の Lean 4 による形式化 <a href="https://github.com/AxiomMath/CFSG">AxiomMath/CFSG</a> を、RIKYU の計算ノード 4 台（576 コア）でビルドした記録です。2026-12-13 の実行で、本体の全 229,751 モジュール（4,345 万行）がエラーなくビルドできました。途中で計算ノード 1 台が応答しなくなり、本番のビルドを 1 回やり直しています。</p>
 <ul>
 <li><b>ビルドしたのは、リポジトリの全 229,751 モジュールです。</b> 2026 年 12 月 1 日のコミット（<code>b74053fd</code>）で、Lean は 4.36.0 です。ソースは 2.19 GB・4,345 万行で、内訳は <code>CFSG</code> が 203,047 ファイル、<code>Certificates</code>（計算で確かめる証明書）が 26,699 ファイル、ほかが 5 ファイルです。リポジトリには、このほかに証明書のデータファイルが 14.9 GB あります。依存パッケージは Mathlib と TauCeti で、Mathlib はビルド済みのキャッシュを取得し、TauCeti は本体が使う 1,941 モジュールをソースからビルドしました。リポジトリの README は、この形式化を「<code>sorry</code> を含まず、標準の公理だけを使う（<code>native_decide</code> は使わない）」ものと説明しています。</li>
@@ -183,6 +184,7 @@ li{margin:3px 0}
 <h1>CFSG build report (distributed direct build)</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 229,751 project modules built; 1 segment was cut off by a compute-node failure and redone)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building <a href="https://github.com/AxiomMath/CFSG">AxiomMath/CFSG</a>, a Lean 4 formalization of the Classification of Finite Simple Groups (CFSG), on four compute nodes (576 cores) of RIKYU. In the run of 2026-12-13, all 229,751 modules of the project (43.45 million lines) were built without errors. One compute node stopped responding on the way, and the production build was redone once.</p>
 <ul>
 <li><b>We built all 229,751 modules of the repository.</b> The commit is the one of December 1, 2026 (<code>b74053fd</code>), and Lean is 4.36.0. The sources are 2.19 GB and 43.45 million lines: 203,047 files in <code>CFSG</code>, 26,699 files in <code>Certificates</code> (certificates that are checked by computation), and 5 other files. The repository also contains 14.9 GB of data files for the certificates. The dependencies are Mathlib and TauCeti. For Mathlib we fetched the prebuilt cache, and for TauCeti we built from source the 1,941 modules that the project uses. The README of the repository describes the formalization as free of <code>sorry</code> and using only the standard axioms (no <code>native_decide</code>).</li>

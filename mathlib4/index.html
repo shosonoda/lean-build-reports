@@ -92,6 +92,7 @@ li{margin:3px 0}
 <h1>mathlib4 ビルドレポート</h1>
 <p class="sub">連絡先: Sho Sonoda (RIKEN / CyberAgent) ・ <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（全工程が正常終了）</span></p>
+<p class="related">関連ページ: <a href="proofnet.html">証明ネットワーク →</a>（依存グラフの統計と可視化）</p>
 <div class="lead"><p>Lean の数学ライブラリ Mathlib（<a href="https://github.com/leanprover-community/mathlib4">leanprover-community/mathlib4</a>、2026-12-09 時点の master、Lean 4.37.0-rc2）を、RIKYU の計算ノード 1 台（144 コア）でソースからビルドした記録です。Mathlib の 8,769 モジュール（約 240 万行）を、ビルド済みキャッシュ（<code>lake exe cache get</code>）を使わずにすべてコンパイルしました。2026-12-10 の実行で、全モジュールがエラーなくビルドできました。</p>
 <ul>
 <li><b>ジョブ全体は 19 分 50 秒、費用は 397 円でした。</b> Mathlib のコンパイルは 12 分 33 秒です（見本の 200 モジュールが 25 秒、残りの 8,569 モジュールが 12 分 08 秒）。ほかは、Lean ツールチェーンのダウンロードが 5 分 47 秒、ソースと依存パッケージの取得が約 30 秒、依存パッケージの用意が 22 秒、ビルド方法の確認が 31 秒です。ツールチェーンのダウンロードは、この版を計算機に初めて入れたためにかかった時間です。</li>
@@ -153,6 +154,7 @@ li{margin:3px 0}
 <h1>mathlib4 build report</h1>
 <p class="sub">Contact: Sho Sonoda (RIKEN / CyberAgent) · <a href="mailto:sho.sonoda@riken.jp">sho.sonoda@riken.jp</a></p>
 <p><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all phases finished normally)</span></p>
+<p class="related">Related page: <a href="proofnet.html">Proof network →</a> (Statistics and visualization of the dependency graphs)</p>
 <div class="lead"><p>This is a record of building Mathlib, the mathematical library of Lean (<a href="https://github.com/leanprover-community/mathlib4">leanprover-community/mathlib4</a>, master as of 2026-12-09, Lean 4.37.0-rc2), from source on one compute node of RIKYU (144 cores). All 8,769 modules of Mathlib (about 2.4 million lines) were compiled without using the prebuilt cache (<code>lake exe cache get</code>). The run was on 2026-12-10, and every module built without errors.</p>
 <ul>
 <li><b>The whole job took 19 min 50 s and cost 397 JPY.</b> Compiling Mathlib took 12 min 33 s (25 s for the 200 sample modules and 12 min 08 s for the remaining 8,569). The rest is 5 min 47 s to download the Lean toolchain, about 30 s to fetch the source and the dependency packages, 22 s to prepare the dependency packages, and 31 s to check the build method. The toolchain download took this long because this version was being installed on the machine for the first time.</li>
