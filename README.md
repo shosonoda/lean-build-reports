@@ -6,6 +6,7 @@ Site: https://shosonoda.github.io/lean-build-reports/?lang=en (switch between Ja
 
 | Project | Run date | Project modules | Cost | Scope |
 |---|---|---|---|---|
+| [formal-papers-all](https://shosonoda.github.io/lean-build-reports/formal-papers-all/) · [proof network](https://shosonoda.github.io/lean-build-reports/formal-papers-all/proofnet.html) | 2026-12-22 | 215,028 | 20,781 JPY | Build only |
 | [openai-math-20261219](https://shosonoda.github.io/lean-build-reports/openai-math-20261219/) · [proof network](https://shosonoda.github.io/lean-build-reports/openai-math-20261219/proofnet.html) | 2026-12-21 | 20,505 | 2,055 JPY | Build only |
 | [openai-math-20261212](https://shosonoda.github.io/lean-build-reports/openai-math-20261212/) · [proof network](https://shosonoda.github.io/lean-build-reports/openai-math-20261212/proofnet.html) | 2026-12-13 | 22,359 | 2,565 JPY | Build only |
 | [openai-math](https://shosonoda.github.io/lean-build-reports/openai-math/) · [proof network](https://shosonoda.github.io/lean-build-reports/openai-math/proofnet.html) | 2026-12-11 | 191,169 | 19,015 JPY | Build only |
@@ -43,6 +44,7 @@ Lean 4 のプロジェクトを計算機 RIKYU でソースからビルドし、
 
 | プロジェクト | 実行日 | 本体のモジュール | 費用 | 範囲 |
 |---|---|---|---|---|
+| [formal-papers-all](https://shosonoda.github.io/lean-build-reports/formal-papers-all/) ・ [証明ネットワーク](https://shosonoda.github.io/lean-build-reports/formal-papers-all/proofnet.html) | 2026-12-22 | 215,028 | 20,781 円 | ビルドのみ |
 | [openai-math-20261219](https://shosonoda.github.io/lean-build-reports/openai-math-20261219/) ・ [証明ネットワーク](https://shosonoda.github.io/lean-build-reports/openai-math-20261219/proofnet.html) | 2026-12-21 | 20,505 | 2,055 円 | ビルドのみ |
 | [openai-math-20261212](https://shosonoda.github.io/lean-build-reports/openai-math-20261212/) ・ [証明ネットワーク](https://shosonoda.github.io/lean-build-reports/openai-math-20261212/proofnet.html) | 2026-12-13 | 22,359 | 2,565 円 | ビルドのみ |
 | [openai-math](https://shosonoda.github.io/lean-build-reports/openai-math/) ・ [証明ネットワーク](https://shosonoda.github.io/lean-build-reports/openai-math/proofnet.html) | 2026-12-11 | 191,169 | 19,015 円 | ビルドのみ |

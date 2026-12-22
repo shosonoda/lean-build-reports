@@ -68,6 +68,13 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>依存パッケージにビルド済みキャッシュを使ったかどうかは、各レポートの「何をビルドしたか」に書いてあります。</li>
 <li>各カードの「範囲」は、その記録がどこまでを含むかです。「ビルドのみ」は、ソースをコンパイルして全モジュールが通ることを確かめた記録で、Comparator（定理の文・使われている公理・証明を、ビルドとは別に検査するツール）による検証は含みません。Comparator まで行ったものは「ビルド ＋ Comparator 検証」と書いています。</li>
 </ul>
+<article class="card">
+<div class="head"><h2><a href="formal-papers-all/">formal-papers-all</a></h2><span class="status"><span class="dot" style="background:var(--warn)"></span>213,629 / 215,028 モジュールをビルド（224 本の論文はソースが固定した依存と合わず未完）</span><span class="scope">範囲: ビルドのみ</span></div>
+<p class="sub">ソース: <a href="https://github.com/google-deepmind">google-deepmind</a>（tar 配布・1 アーカイブ） ・ Lean 4.36.0 ・ 2026-12-22 実行</p>
+<div class="stats"><div><span class="l">本体のモジュール</span><span class="v">215,028<small>個</small></span><span class="d">依存パッケージ 244 個もソースからビルド</span></div><div><span class="l">行数</span><span class="v">1.89 億<small>行</small></span></div><div><span class="l">ジョブが動いていた時間</span><span class="v">7 時間 32 分</span><span class="d">8 ジョブ ・ 最大 2 ノード</span></div><div><span class="l">費用</span><span class="v">20,781<small>円</small></span><span class="d">69.3 GPU 時間</span></div></div>
+<p class="method">方法: 最大 2 ノード。分散直接ビルド（1 つの依存グラフを全ノードに動的に割り当て。途中の成果物を引き継ぎながら 2 区間に分けて実行）</p>
+<p><a class="more" href="formal-papers-all/">レポートを開く →</a><a class="more" href="formal-papers-all/proofnet.html">証明ネットワークを開く →</a></p>
+</article>
 <section class="group"><div class="ghead"><h2>openai/math</h2><p>同じリポジトリ openai/math の、3 つの時点のビルドです。2026-12-11 に全体（12 月 4 日のコミット、191,169 モジュール）をビルドし、2026-12-13 に、12 月 12 日の更新で追加された 12 本の論文の形式化（22,359 モジュール）を、前回の成果物を引き継いでビルドしました。2026-12-21 に、12 月 14 日と 19 日の更新で追加された 8 つの主結果の形式化（20,505 モジュール）をビルドしました。</p></div>
 <article class="card">
 <div class="head"><h2><a href="openai-math-20261219/">openai-math-20261219</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>ビルド成功（対象の 20,505 モジュールをすべてコンパイル）</span><span class="scope">範囲: ビルドのみ</span></div>
@@ -168,7 +175,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">入手元と環境、ビルド、Comparator による検証の記録です（日本語・英語）。別のページで公開しています。</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">レポートを開く（別のページ） →</a></p>
 </article>
-<footer>最終更新: 2026-12-22</footer>
+<footer>最終更新: 2026-12-23</footer>
 </main>
 <template id="alt-en">
 <h1>Build reports of Lean projects</h1>
@@ -180,6 +187,13 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <li>Whether prebuilt caches were used for dependency packages is stated under “What was built” in each report.</li>
 <li>The “Scope” on each card says how far the record goes. “Build only” means that the source was compiled and all modules were confirmed to build; it does not include verification with Comparator (a tool that checks the theorem statements, the axioms used and the proofs, separately from the build). Records that include it are marked “Build + Comparator verification”.</li>
 </ul>
+<article class="card">
+<div class="head"><h2><a href="formal-papers-all/">formal-papers-all</a></h2><span class="status"><span class="dot" style="background:var(--warn)"></span>Built 213,629 of 215,028 modules (224 papers incomplete: sources do not match their pinned dependencies)</span><span class="scope">Scope: Build only</span></div>
+<p class="sub">Source: <a href="https://github.com/google-deepmind">google-deepmind</a> (tar distribution, 1 archive) · Lean 4.36.0 · run on 2026-12-22</p>
+<div class="stats"><div><span class="l">Project modules</span><span class="v">215,028</span><span class="d">plus 244 dependency modules built from source</span></div><div><span class="l">Lines</span><span class="v">189 M</span></div><div><span class="l">Time the jobs were running</span><span class="v">7 h 32 min</span><span class="d">8 jobs · up to 2 nodes</span></div><div><span class="l">Cost</span><span class="v">20,781<small>JPY</small></span><span class="d">69.3 GPU-hours</span></div></div>
+<p class="method">Method: Up to 2 nodes. Distributed direct build (one dependency graph assigned dynamically to all nodes; run in 2 segments, each continuing from the artifacts of the previous one)</p>
+<p><a class="more" href="formal-papers-all/">Open the report →</a><a class="more" href="formal-papers-all/proofnet.html">Open the proof network →</a></p>
+</article>
 <section class="group"><div class="ghead"><h2>openai/math</h2><p>Three builds of the same repository, openai/math, at different commits: the whole repository (the December 4 commit, 191,169 modules) on 2026-12-11; the formalizations of the 12 manuscripts added in the December 12 update (22,359 modules) on 2026-12-13, continuing from the artifacts of the first build; and the formalizations of the eight main results added in the December 14 and 19 updates (20,505 modules) on 2026-12-21.</p></div>
 <article class="card">
 <div class="head"><h2><a href="openai-math-20261219/">openai-math-20261219</a></h2><span class="status"><span class="dot" style="background:var(--good)"></span>Build succeeded (all 20,505 target modules compiled)</span><span class="scope">Scope: Build only</span></div>
@@ -280,7 +294,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:32px}
 <p class="sub">A record of the provenance and environment, the build, and the verification with Comparator (in Japanese and English). Published on a separate page.</p>
 <p style="margin-top:10px"><a class="more" href="https://shosonoda.github.io/lean-rh-alpoge/">Open the report (a separate page) →</a></p>
 </article>
-<footer>Last updated: 2026-12-22</footer>
+<footer>Last updated: 2026-12-23</footer>
 </template>
 <script>const TITLES = {"ja": "Lean ビルドレポート", "en": "Lean build reports"};
 /* 言語の切り替え。優先順位: URL の ?lang= → 前回このサイトで選んだ言語 → ブラウザの言語 (日本語でなければ英語) */
